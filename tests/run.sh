@@ -72,6 +72,9 @@ if printf '%s\n' "$hout" | grep -q '^SKIP'; then echo "SKIP history: no git on t
 v3="$(bash plugin/skills/progress/scripts/progress-history.sh --version | sed "s/^progress-history.sh //")"
 if [ "$v3" = "$v" ]; then ok "progress-history.sh version $v3 matches"; else bad "progress-history.sh version $v3 differs from $v"; fi
 
+# FEAT-010: --line prints the three bars on one line.
+if bash tests/test-line.sh >/dev/null 2>&1; then ok "--line (tests/test-line.sh)"; else bad "--line: run bash tests/test-line.sh"; fi
+
 # FEAT-009: progress-rollup.sh puts several projects side by side.
 if bash tests/test-rollup.sh >/dev/null 2>&1; then ok "roll-up (tests/test-rollup.sh)"; else bad "roll-up: run bash tests/test-rollup.sh"; fi
 v4="$(bash plugin/skills/progress/scripts/progress-rollup.sh --version | sed "s/^progress-rollup.sh //")"
