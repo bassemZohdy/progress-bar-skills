@@ -29,7 +29,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
 | `/progress` | Analyse, create or update `PROGRESS.md`, show the bars, report |
 | `/progress --show` | Show the bars from the current files. No analysis, no write. Without `PROGRESS.md` only bar 1 has data; with a transcribed `## Plan` section, bar 1 is as old as `Updated:`, say so |
 | `/progress --prospect [<focus>]` | As `/progress`, and also look for new prospects (optionally only about `<focus>`) even though the map already has some |
-| `/progress --check` | Run the format check of the map and print its lines. No write |
+| `/progress --check` | Run the format check of the map and print its lines. No write. With `--strict` (passed to the script) a warning fails the check too, as a CI step would want |
 | `--depth N`, `--ascii`, `--items` | Passed to the renderer: levels of sub-sections (default 2), ASCII bars for terminals without block characters, and the tasks and capabilities listed under each sub-section (use it when the user asks what is behind a bar) |
 
 ## Steps
