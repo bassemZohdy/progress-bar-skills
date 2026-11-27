@@ -81,8 +81,8 @@
   - Source: README.md#the-renderer · Evidence: tests/test-items.sh, tests/expected/sample-items.txt
   - Why: the renderer parses every item title (ititle) and never prints one
 - [x] **IDEA-001** · M · HTML status page with the three bars and the items behind them
-  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh, tests/trials/run.sh
-  - Note: as the agent command /progress --show --html, the html trial passed 9 of 9 on 2026-11-27; it does not check that the page goes through a temporary file
+  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh, tests/trials/run.sh, tests/test-trials.sh
+  - Note: as the agent command /progress --show --html, the html trial passed 9 of 9 and the htmlfail trial (a failing renderer, the earlier page kept) 10 of 10 on 2026-11-27; in one htmlfail run the agent tried to call the real renderer behind the failing one, which the trial refuses
   - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
 - [x] **IDEA-004** · S · One-line mode for a status line or a README badge
   - Source: README.md#the-renderer · Evidence: tests/test-line.sh, plugin/skills/progress/scripts/progress.sh
