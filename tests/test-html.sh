@@ -2,7 +2,7 @@
 # FEAT-007: progress.sh --html prints a self-contained status page: the three bars, one collapsible
 # row per sub-section and the items behind it. Checked on tests/fixtures/sample and on small maps.
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 M=tests/fixtures/sample/PROGRESS.md
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# FEAT-001: plugin/skills/progress/scripts/issues-to-plan.sh turns the tab-separated output of
+# FEAT-001: skills/progress/scripts/issues-to-plan.sh turns the tab-separated output of
 #   gh issue list --state all --limit 500 --json number,state,stateReason,milestone,title \
 #     --jq '.[] | [.number, .state, (.stateReason // ""), (.milestone.title // ""), .title] | @tsv'
 # into the "## Plan" section of a progress map. No network: the issue list is a fixture written here.
 cd "$(dirname "$0")/.." || exit 2
-T=plugin/skills/progress/scripts/issues-to-plan.sh
-S=plugin/skills/progress/scripts/progress.sh
+T=skills/progress/scripts/issues-to-plan.sh
+S=skills/progress/scripts/progress.sh
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
 bad() { failed=$((failed + 1)); echo "FAIL $1"; }

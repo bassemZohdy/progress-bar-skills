@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Tests for plugin/skills/progress/scripts/progress.sh. Run from anywhere: bash tests/run.sh
+# Tests for skills/progress/scripts/progress.sh. Run from anywhere: bash tests/run.sh
 # Each case compares the script's output (and exit code) with a file in tests/expected.
 # UPDATE=1 bash tests/run.sh rewrites the expected files: read the diff before committing it.
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 F=tests/fixtures
 pass=0; failed=0
 
@@ -52,10 +52,10 @@ rm -rf "$tmp"
 # The script holds no carriage return and its version matches the plugin manifest.
 if grep -q $'\r' "$S"; then bad "CR byte in $S"; else ok "no CR in script"; fi
 v="$(bash "$S" --version | sed 's/^progress.sh //')"
-if grep -q "\"version\": \"$v\"" plugin/.claude-plugin/plugin.json; then ok "version $v matches the manifest"; else bad "version $v differs from plugin.json"; fi
+if grep -q "\"version\": \"$v\"" .claude-plugin/plugin.json; then ok "version $v matches the manifest"; else bad "version $v differs from plugin.json"; fi
 # Every marker and check code the skill documents exists in the script.
 for code in C1 C2 C3 C4 C5 C6 C7 W1 W2 W3 W4; do grep -q "$code" "$S" || bad "check $code missing from script"; done
-for code in W1 W3; do grep -q "$code" plugin/skills/progress/SKILL.md || bad "SKILL.md no longer mentions $code"; done
+for code in W1 W3; do grep -q "$code" skills/progress/SKILL.md || bad "SKILL.md no longer mentions $code"; done
 
 # FEAT-004: --items lists the tasks and capabilities under each sub-section.
 if bash tests/test-items.sh >/dev/null 2>&1; then ok "--items (tests/test-items.sh)"; else bad "--items: run bash tests/test-items.sh"; fi
@@ -69,7 +69,7 @@ if printf '%s\n' "$jout" | grep -q '^SKIP'; then echo "SKIP --json: the document
 hout="$(bash tests/test-history.sh 2>&1)"; hrc=$?
 if [ "$hrc" -eq 0 ]; then ok "history (tests/test-history.sh)"; else bad "history: run bash tests/test-history.sh"; fi
 if printf '%s\n' "$hout" | grep -q '^SKIP'; then echo "SKIP history: no git on this machine"; fi
-v3="$(bash plugin/skills/progress/scripts/progress-history.sh --version | sed "s/^progress-history.sh //")"
+v3="$(bash skills/progress/scripts/progress-history.sh --version | sed "s/^progress-history.sh //")"
 if [ "$v3" = "$v" ]; then ok "progress-history.sh version $v3 matches"; else bad "progress-history.sh version $v3 differs from $v"; fi
 
 # FEAT-010: --line prints the three bars on one line.
@@ -77,7 +77,7 @@ if bash tests/test-line.sh >/dev/null 2>&1; then ok "--line (tests/test-line.sh)
 
 # FEAT-009: progress-rollup.sh puts several projects side by side.
 if bash tests/test-rollup.sh >/dev/null 2>&1; then ok "roll-up (tests/test-rollup.sh)"; else bad "roll-up: run bash tests/test-rollup.sh"; fi
-v4="$(bash plugin/skills/progress/scripts/progress-rollup.sh --version | sed "s/^progress-rollup.sh //")"
+v4="$(bash skills/progress/scripts/progress-rollup.sh --version | sed "s/^progress-rollup.sh //")"
 if [ "$v4" = "$v" ]; then ok "progress-rollup.sh version $v4 matches"; else bad "progress-rollup.sh version $v4 differs from $v"; fi
 
 # FEAT-007: --html prints a self-contained status page.
@@ -88,9 +88,9 @@ if bash tests/test-strict.sh >/dev/null 2>&1; then ok "--strict (tests/test-stri
 
 # FEAT-001: a GitHub issue list becomes the Plan section of a map (its own script, counted as one case here).
 if bash tests/test-issues.sh >/dev/null 2>&1; then ok "issues-to-plan (tests/test-issues.sh)"; else bad "issues-to-plan: run bash tests/test-issues.sh"; fi
-v2="$(bash plugin/skills/progress/scripts/issues-to-plan.sh --version | sed "s/^issues-to-plan.sh //")"
+v2="$(bash skills/progress/scripts/issues-to-plan.sh --version | sed "s/^issues-to-plan.sh //")"
 if [ "$v2" = "$v" ]; then ok "issues-to-plan.sh version $v2 matches"; else bad "issues-to-plan.sh version $v2 differs from $v"; fi
-if tr -d "\r" < plugin/skills/progress/scripts/issues-to-plan.sh | cmp -s - plugin/skills/progress/scripts/issues-to-plan.sh; then ok "no CR in issues-to-plan.sh"; else bad "CR byte in issues-to-plan.sh"; fi
+if tr -d "\r" < skills/progress/scripts/issues-to-plan.sh | cmp -s - skills/progress/scripts/issues-to-plan.sh; then ok "no CR in issues-to-plan.sh"; else bad "CR byte in issues-to-plan.sh"; fi
 
 # TASK-002, TASK-011: the trial harness parses, lists its cases and refuses a name it does not know;
 # the trials themselves start an agent and are not run here.
@@ -106,9 +106,21 @@ tout="$(bash tests/test-trials.sh 2>&1)"; trc3=$?
 if [ "$trc3" -eq 0 ]; then ok "trial assertions (tests/test-trials.sh)"; else bad "trial assertions: run bash tests/test-trials.sh"; fi
 if printf '%s\n' "$tout" | grep -q '^SKIP'; then echo "SKIP trial assertions of the history trial: no git on this machine"; fi
 
+# TASK-015: the plugin is the repository itself, the layout the installers of the other agents read:
+# the skill at skills/progress, the Claude manifest at .claude-plugin/plugin.json, and the
+# marketplace entry with the source "./". No file of the project still names the plugin/ folder it
+# came from; the changelog and the backlog, which are history, and this test are not looked at.
+# A trial builds its own copy of the plugin at $tmp/plugin: those two ways of writing it are taken
+# out of a line before it is searched, so that an old path beside one of them still shows.
+old="$(grep -rn 'plugin' README.md PROGRESS.md LICENSE .claude-plugin skills tests 2>/dev/null | grep -v '^tests/run\.sh:' \
+  | sed 's#\$tmp/plugin/##g; s#! -path \./plugin/##g' | grep -E '(^|[^-[:alnum:]])plugin/|cp -r plugin|validate plugin|cd plugin|"\./plugin"' \
+  | cut -d: -f1 | sort -u | tr '\n' ' ')"
+if [ -f skills/progress/SKILL.md ] && [ -f .claude-plugin/plugin.json ] && [ ! -e plugin ] && grep -q '"source": "\./"' .claude-plugin/marketplace.json && [ -z "$old" ]; then ok "the plugin is at the root of the repository"
+else bad "the plugin is not at the root of the repository, or a file still names plugin/: $old"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
-  if claude plugin validate plugin >/dev/null 2>&1 && claude plugin validate . >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
+  if claude plugin validate .claude-plugin/plugin.json >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
 else
   echo "SKIP plugin manifests validate (no claude CLI)"
 fi

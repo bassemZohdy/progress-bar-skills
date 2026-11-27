@@ -2,7 +2,7 @@
 # FEAT-010: progress.sh --line prints the three bars on one line, 8 cells each: for a shell prompt,
 # a tmux bar or a status line. Checked on the fixtures.
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 F=tests/fixtures
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }

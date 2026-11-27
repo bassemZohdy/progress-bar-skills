@@ -2,8 +2,8 @@
 # FEAT-009: progress-rollup.sh prints one row per project with its three bars, for the folders or
 # maps given on the command line, and a total line. Checked on the three fixture projects.
 cd "$(dirname "$0")/.." || exit 2
-U=plugin/skills/progress/scripts/progress-rollup.sh
-S=plugin/skills/progress/scripts/progress.sh
+U=skills/progress/scripts/progress-rollup.sh
+S=skills/progress/scripts/progress.sh
 F=tests/fixtures
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }

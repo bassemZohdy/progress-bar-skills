@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/trials/run.sh - trials of the agent side of /progress. A headless Claude Code session runs the
-# skill from this repository (a copy of plugin/, loaded with --plugin-dir) on a copy of
+# skill from this repository (a copy of its manifest and skills, loaded with --plugin-dir) on a copy of
 # tests/fixtures/sample, and what it leaves behind (the map, the status page, or its reply) is
 # checked with shell assertions.
 #
@@ -87,7 +87,7 @@ if [ "$trial" = "history" ] && ! command -v git >/dev/null 2>&1; then echo "cann
 limit=""
 if command -v timeout >/dev/null 2>&1; then limit="timeout ${TRIAL_TIMEOUT:-900}"; fi
 
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
 bad() { failed=$((failed + 1)); echo "FAIL $1"; }
@@ -126,7 +126,7 @@ trap 'echo "interrupted, kept: $tmp"; exit 2' INT TERM
 cannot() { echo "cannot run: $1"; if [ -n "${2:-}" ] && [ -f "$2" ]; then cat "$2"; fi; rm -rf "$tmp"; exit 2; }
 proj="$tmp/notes-cli"
 cp -r tests/fixtures/sample "$proj"
-cp -r plugin "$tmp/plugin"
+mkdir "$tmp/plugin" && cp -r .claude-plugin skills "$tmp/plugin/"
 before="$tmp/before.md"
 cp "$proj/PROGRESS.md" "$before"
 others "$proj" > "$tmp/others-before.txt"
@@ -427,7 +427,7 @@ fi
 
 if [ "$trial" = "history" ]; then
   echo "trial history: /progress --history on a copy of tests/fixtures/sample with three commits ($starts)"
-  H=plugin/skills/progress/scripts/progress-history.sh
+  H=skills/progress/scripts/progress-history.sh
   # Three commits: one task and one capability fewer; then the task done; then the capability built.
   # The git settings of this machine (signing, hooks, line ends) stay out of it.
   g() { git -C "$proj" -c user.name=trial -c user.email=trial@example.invalid -c core.autocrlf=false -c commit.gpgsign=false -c core.hooksPath=/dev/null "$@"; }
@@ -469,7 +469,7 @@ fi
 
 if [ "$trial" = "rollup" ]; then
   echo "trial rollup: /progress --rollup on copies of three fixtures ($starts)"
-  U=plugin/skills/progress/scripts/progress-rollup.sh
+  U=skills/progress/scripts/progress-rollup.sh
   cp -r tests/fixtures/roadmap "$tmp/roadmap"
   cp -r tests/fixtures/snapshot "$tmp/snapshot"
   for d in notes-cli roadmap snapshot; do allfiles "$tmp/$d" | sed "s|^|$d |"; done > "$tmp/all-before.txt"

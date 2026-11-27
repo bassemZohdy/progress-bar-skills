@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "progress-bar-skills",
-      "source": "./plugin",
+      "source": "./",
       "description": "Three progress bars with sub-sections: plan, documented but not planned, and undocumented potential. The capability map lives in PROGRESS.md."
     }
   ]

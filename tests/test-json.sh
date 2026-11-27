@@ -2,7 +2,7 @@
 # FEAT-005: progress.sh --json prints the three bars with their sub-sections, counts, weights and
 # percentages as one JSON document. Checked on tests/fixtures/sample and on small maps built here.
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 M=tests/fixtures/sample/PROGRESS.md
 pass=0; failed=0; skipped=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
