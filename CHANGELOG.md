@@ -6,3 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- **FEAT-001** (feat): Read a GitHub issue list into the Plan section of the map on request: scripts/issues-to-plan.sh turns the tab-separated output of gh issue list into checkbox tasks grouped by milestone, and SKILL.md step 2 names the gh command. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/test-issues.sh`. Docs: updated README.md.
