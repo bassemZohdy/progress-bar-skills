@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **FEAT-008** (feat): Add progress-history.sh: the three bars over time, one row per commit of the map or its plan sources where a number changed, plus the working tree; /progress --history shows it. Ref: README.md#the-renderer. Validated: `bash tests/test-history.sh`. Docs: updated README.md.
 - **FEAT-007** (feat): Add --html to the renderer: a self-contained status page with the three bars, a collapsible row per sub-section and the items behind it, in light and dark; /progress --html writes it to a file. Ref: README.md#the-renderer. Validated: `bash tests/test-html.sh`. Docs: updated README.md.
 - **FEAT-006** (feat): Add --strict to the check: with it a warning fails the run like a failure, so CI can stop on stale evidence or a finished plan item. Ref: README.md#the-renderer. Validated: `bash tests/test-strict.sh`. Docs: updated README.md.
 - **FEAT-005** (feat): Add --json to the renderer: the three bars with their sub-sections, counts, weights and percentages as one JSON document for badges and dashboards. Ref: README.md#the-renderer. Validated: `bash tests/test-json.sh`. Docs: updated README.md.
