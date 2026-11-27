@@ -132,3 +132,14 @@ Check codes: `C1` missing or duplicate ID, `C2` wrong marker, `C3` documented it
 ```bash
 bash tests/run.sh
 ```
+
+`tests/run.sh` covers the two scripts and the manifests; it needs no network and starts no agent.
+
+The agent's side of the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of the sample fixture, and shell assertions check the map it leaves.
+
+```bash
+bash tests/trials/run.sh --list       # the cases
+bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
+```
+
+A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one.

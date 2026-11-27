@@ -61,6 +61,9 @@ v2="$(bash plugin/skills/progress/scripts/issues-to-plan.sh --version | sed "s/^
 if [ "$v2" = "$v" ]; then ok "issues-to-plan.sh version $v2 matches"; else bad "issues-to-plan.sh version $v2 differs from $v"; fi
 if tr -d "\r" < plugin/skills/progress/scripts/issues-to-plan.sh | cmp -s - plugin/skills/progress/scripts/issues-to-plan.sh; then ok "no CR in issues-to-plan.sh"; else bad "CR byte in issues-to-plan.sh"; fi
 
+# TASK-002: the trial harness parses and lists its cases; the trials themselves start an agent and are not run here.
+if bash -n tests/trials/run.sh && [ "$(bash tests/trials/run.sh --list | head -n 1)" = "prospect" ]; then ok "trial harness lists its cases"; else bad "trial harness: bash tests/trials/run.sh --list"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin >/dev/null 2>&1 && claude plugin validate . >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi

@@ -10,3 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **FEAT-001** (feat): Read a GitHub issue list into the Plan section of the map on request: scripts/issues-to-plan.sh turns the tab-separated output of gh issue list into checkbox tasks grouped by milestone, and SKILL.md step 2 names the gh command. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/test-issues.sh`. Docs: updated README.md.
+
+### Changed
+
+- **TASK-002** (test): Test --prospect with a headless trial: tests/trials/run.sh copies the sample fixture, runs /progress --prospect through the claude CLI and asserts the map it leaves. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh prospect`. Docs: updated README.md.
