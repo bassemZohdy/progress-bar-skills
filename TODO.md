@@ -6,8 +6,7 @@
 
 ## 🌳 Task Tree
 
-- [ ] **FEAT-017** · P1 · mid · A script-free edition of the plugin in lite/, for a plugin directory that accepts no script files: the same analysis and capability map, the bars counted and drawn by the agent from the rules, without the status page, the history, the roll-up and the check, and its skill text generated from the full skill so the two cannot drift apart
-  - Done when: lite/ holds only Markdown, JSON and PNG files and none starts with #!, its skill is what the generator makes of the full skill and names no script and no script-only argument, its manifest has the version of the full plugin and validates, and the marketplace lists both plugins; `bash tests/test-lite.sh`
-  - Links: Ref: README.md#install
-  - State: branch todo/FEAT-017-script-free-edition from main; next: start FEAT-017
+- [ ] **TASK-018** · P1 · mid · Make the skill script-free, as its one edition: the agent counts and draws the bars from the rules of the skill, with short inline examples for counting where a shell exists. Remove the scripts and with them the status page, the bars over time, the roll-up, the JSON and one-line output, the item lists and the check (FEAT-001 and FEAT-004 to FEAT-010 of the changelog), their tests and their fixtures
+  - Done when: no script is left under skills/, the skill and the README name no script file and none of the removed arguments, the manifests agree with the skill, and an agent without a shell draws the rows of the sample project with the cells, percentages and counts of tests/expected/sample.txt; `bash tests/trials/run.sh show`
+  - Links: Ref: README.md#use
   - State: branch todo/TASK-018-script-free-skill from main; next: start TASK-018
