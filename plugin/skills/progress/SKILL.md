@@ -1,7 +1,7 @@
 ---
 name: progress
-description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file.
-argument-hint: "[--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii]"
+description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file.
+argument-hint: "[--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii] [--items]"
 ---
 
 # /progress
@@ -30,7 +30,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
 | `/progress --show` | Show the bars from the current files. No analysis, no write. Without `PROGRESS.md` only bar 1 has data; with a transcribed `## Plan` section, bar 1 is as old as `Updated:`, say so |
 | `/progress --prospect [<focus>]` | As `/progress`, and also look for new prospects (optionally only about `<focus>`) even though the map already has some |
 | `/progress --check` | Run the format check of the map and print its lines. No write |
-| `--depth N`, `--ascii` | Passed to the renderer: levels of sub-sections (default 2), ASCII bars for terminals without block characters |
+| `--depth N`, `--ascii`, `--items` | Passed to the renderer: levels of sub-sections (default 2), ASCII bars for terminals without block characters, and the tasks and capabilities listed under each sub-section (use it when the user asks what is behind a bar) |
 
 ## Steps
 
@@ -56,7 +56,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
    - Put each under the area it extends, or a new area when it opens one.
 5. **Write `PROGRESS.md`** in the format below, set `Updated:` to today, and run the check. Fix every `FAIL` before going on; look at each `WARN` and act on the ones that are right.
 6. **Render.** Run the script next to this file and print its output unchanged in a code block:
-   `bash "<this skill's folder>/scripts/progress.sh" [--depth N] [--ascii] <absolute path of PROGRESS.md>` (in Claude Code the folder is `${CLAUDE_SKILL_DIR}`; on Windows use Git Bash). Check with the same script and `--check`. Do not recompute or restyle its numbers.
+   `bash "<this skill's folder>/scripts/progress.sh" [--depth N] [--ascii] [--items] <absolute path of PROGRESS.md>` (in Claude Code the folder is `${CLAUDE_SKILL_DIR}`; on Windows use Git Bash). Check with the same script and `--check`. Do not recompute or restyle its numbers.
 7. **Report**, below the bars and in at most 16 lines (blank lines not counted):
    - What changed since the last run (items that moved stage, items added), or "first analysis", and any documentation you skipped.
    - **Not planned yet:** the largest `[ ]` documented items, up to 5 (equal sizes in ID order), as `ID · title · source`.

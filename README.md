@@ -64,7 +64,7 @@ The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is teste
 | `/progress --show` | Show the bars from the current files, without analysis and without writing |
 | `/progress --prospect [<focus>]` | Also look for new prospects, optionally about one theme |
 | `/progress --check` | Check the format of `PROGRESS.md` |
-| `--depth N`, `--ascii` | Levels of sub-sections (default 2); ASCII bars |
+| `--depth N`, `--ascii`, `--items` | Levels of sub-sections (default 2); ASCII bars; the tasks and capabilities listed under each sub-section |
 
 The skill writes only `PROGRESS.md`. It never edits the plan, the docs or code, never commits, and uses no network.
 
@@ -115,6 +115,21 @@ bash plugin/skills/progress/scripts/progress.sh                 # PROGRESS.md in
 bash plugin/skills/progress/scripts/progress.sh --check         # FAIL and WARN lines for the map
 bash plugin/skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRESS.md
 ```
+
+`--items` adds, under each sub-section, one line for everything it counts: the cell character of the stage, the ID and the title.
+
+```text
+  Sync                        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░    0%  0 built · 2 planned · 1 not planned
+      ▒ DOC-006 Sync notes between devices
+      ░ DOC-007 End-to-end encryption of synced notes
+    Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
+        ▒ DOC-008 Merge concurrent edits without losing text
+```
+
+- Bar 1 lists the leaf tasks, an open one with `(active)` or `(blocked)` when it is, and each `[Unreleased]` changelog entry once, with `(3 tasks)` when it stands for several.
+- Bar 2 lists the documented capabilities. Bar 3 lists only the prospects, since bar 2 already shows the rest.
+- A sub-section's own items come before its nested sub-sections. With a smaller `--depth`, an item hangs on the deepest sub-section still shown.
+- Dropped and cancelled items are listed nowhere. `--check` ignores the flag.
 
 Bar 1 rules:
 

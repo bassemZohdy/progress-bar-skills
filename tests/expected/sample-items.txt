@@ -1,0 +1,47 @@
+PROGRESS  sample  (map updated 2026-11-20)
+
+1 PLAN                        ##############==========   60%  6/10 tasks done · 1 active · 1 blocked
+  sync                        ########================   33%  1/3 · 1 active
+    FEAT-004 Sync notes bet~  ########================   33%  1/3 · 1 active
+        # FEAT-004.1 Change log per note
+        = FEAT-004.2 Merge concurrent edits (active)
+        = FEAT-004.3 Sync command
+  main                        ========================    0%  0/2 · 1 blocked
+      = FIX-005 Search crashes on an empty index (blocked)
+      = FEAT-006 Export notes to PDF
+  shipped (unreleased)        ########################  100%  5/5
+      # FEAT-001 Create, edit and delete notes (3 tasks)
+      # FEAT-002 Full-text search over note text
+      # FIX-003 Keep the tag list sorted
+
+2 DOCS                        ######=========---------   26% built · 37% planned · 37% not planned · 10 items
+  Notes                       ##############----------   60%  2 built · 1 not planned
+      # DOC-001 Create, edit and delete notes from the command line
+      # DOC-002 Tag notes and filter by tag
+      - DOC-003 Attach files to a note
+  Search                      ################--------   67%  1 built · 1 not planned
+      # DOC-004 Full-text search
+      - DOC-005 Search by date range
+  Sync                        ===============---------    0%  0 built · 2 planned · 1 not planned
+      = DOC-006 Sync notes between devices
+      - DOC-007 End-to-end encryption of synced notes
+    Conflicts                 ========================    0%  0 built · 1 planned
+        = DOC-008 Merge concurrent edits without losing text
+  Export                      ================--------    0%  0 built · 1 planned · 1 not planned
+      = DOC-009 Export notes to PDF
+      - DOC-010 Export to Markdown files
+
+3 POTENTIAL                   #####======-----........   20% built · 24% planned · 23% not planned · 33% not documented · 14 items
+  Notes                       ##############----------   60%  2 built · 1 not planned
+  Search                      ########----............   33%  1 built · 1 not planned · 1 prospect
+      . IDEA-002 Semantic search over note text
+  Sync                        =========------.........    0%  0 built · 2 planned · 1 not planned · 1 prospect
+      . IDEA-001 Shared notebooks for teams
+    Conflicts                 ========================    0%  0 built · 1 planned
+  Export                      ================--------    0%  0 built · 1 planned · 1 not planned
+  Integrations                ########................   33%  1 built · 1 prospect
+      . IDEA-003 Editor plug-in that opens notes in place
+      # IDEA-005 Shell completion
+
+# done or built   = planned   - documented, not planned   . prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.
