@@ -41,6 +41,10 @@
 - [x] **DOC-011** · S · A dropped item stays in the file and counts nowhere
   - Source: README.md#the-capability-map · Evidence: tests/fixtures/sample/PROGRESS.md, tests/expected/sample.txt
 
+- [x] **IDEA-007** · S · Strict check for CI that fails on stale evidence
+  - Source: README.md#the-renderer · Evidence: tests/test-strict.sh, plugin/skills/progress/scripts/progress.sh
+  - Why: --check already exits 1 on a FAIL and finds missing evidence paths (W1) and finished plan items (W3)
+
 ### Analysis
 
 - [x] **DOC-012** · L · First analysis extracts capabilities from the docs, verifies them against code and plan, writes the map and reports
@@ -68,16 +72,21 @@
   - Source: README.md#install · Evidence: tests/run.sh, plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json
   - Note: both manifests pass claude plugin validate; never installed through a marketplace
 
+### Output
+
+- [x] **IDEA-002** · S · JSON output for badges and dashboards
+  - Source: README.md#the-renderer · Evidence: tests/test-json.sh, tests/expected/sample-json.txt
+  - Why: the per-section counters in progress.sh (WT_, N_) hold every number a consumer needs
+- [x] **IDEA-003** · S · List the items under each sub-section
+  - Source: README.md#the-renderer · Evidence: tests/test-items.sh, tests/expected/sample-items.txt
+  - Why: the renderer parses every item title (ititle) and never prints one
+
 ## 🔭 Prospects
 
 ### Output
 
 - [?] **IDEA-001** · M · HTML status page with the three bars and the items behind them
   - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
-- [?] **IDEA-002** · S · JSON output for badges and dashboards
-  - Why: the per-section counters in progress.sh (WT_, N_) hold every number a consumer needs
-- [?] **IDEA-003** · S · List the items under each sub-section
-  - Why: the renderer parses every item title (ititle) and never prints one
 - [?] **IDEA-004** · S · One-line mode for a status line or a README badge
   - Why: alloc in progress.sh already draws a bar at any width down to 8 cells
 
@@ -87,11 +96,6 @@
   - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
 - [?] **IDEA-006** · M · Roll-up of several projects in one view
   - Why: progress.sh takes the path of any map and prints one self-contained block per project
-
-### Map
-
-- [?] **IDEA-007** · S · Strict check for CI that fails on stale evidence
-  - Why: --check already exits 1 on a FAIL and finds missing evidence paths (W1) and finished plan items (W3)
 
 ### Integrations
 
