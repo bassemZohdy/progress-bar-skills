@@ -166,7 +166,7 @@ bash plugin/skills/progress/scripts/progress.sh --html > docs/progress.html
 - The three bars as segmented bars, one collapsible row per sub-section, and behind each row the tasks and capabilities it counts with their stage in words.
 - The four stages are four steps of one colour, dark to light, so the order reads without the legend; the browser's dark setting selects its own steps. Every number is also printed as text, and hovering a segment names its stage and share.
 - Titles and labels from the map and the plan are escaped: markup in them is shown, never run.
-- `/progress --html` writes the page for you (see the skill). `--check` ignores the flag.
+- `/progress --html` writes the page for you (see the skill). When the renderer fails, the page that was there stays and the error is reported; the page is not made another way. `--check` ignores the flag.
 
 `--line` prints the three bars on one line, for a shell prompt, a tmux bar or an editor's status line:
 
@@ -247,10 +247,10 @@ bash tests/trials/run.sh --list       # the cases
 bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
 bash tests/trials/run.sh byhand       # /progress --show with no shell: the bars the agent draws by hand match the renderer
 bash tests/trials/run.sh html         # /progress --show --html: the renderer's page at docs/progress.html, no temporary file left, the map untouched
-bash tests/trials/run.sh htmlfail     # /progress --show --html with a renderer that fails on --html: the page that was there is kept, the reply says so
+bash tests/trials/run.sh htmlfail     # /progress --show --html with a renderer that fails on --html: the page that was there is kept, the page is not got another way, the reply says so
 bash tests/trials/run.sh history      # /progress --history: the rows of the script unchanged, at most three lines after them that name no share the rows do not print, nothing written
 bash tests/trials/run.sh rollup       # /progress --rollup on three projects: the rows of the script unchanged, nothing written in any of them
 bash tests/trials/run.sh html history rollup   # several cases, one after another
 ```
 
-A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. The `html` case checks where the page lands and that no temporary file is left; a page redirected straight to its place shows in `htmlfail`, where the page that was there is then lost. What the suite does run is `tests/test-trials.sh`: it gives the history trial replies written by hand (`TRIAL_REPLY=<file>`) and the htmlfail trial a script that plays the agent (`TRIAL_DO=<script>`), both without an agent, to show that their assertions fail when a rule is broken.
+A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. The `html` case checks where the page lands and that no temporary file is left; a page redirected straight to its place shows in `htmlfail`, where the page that was there is then lost. In `htmlfail` the real renderer sits behind the failing one and the agent is free to run it; asking it for the page fails the trial, because the skill says to report a failed render and stop. What the suite does run is `tests/test-trials.sh`: it gives the history trial replies written by hand (`TRIAL_REPLY=<file>`) and the htmlfail trial a script that plays the agent (`TRIAL_DO=<script>`), both without an agent, to show that their assertions fail when a rule is broken.
