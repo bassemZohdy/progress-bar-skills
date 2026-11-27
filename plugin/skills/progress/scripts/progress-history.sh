@@ -32,6 +32,9 @@ while [ $# -gt 0 ]; do
 done
 case "$limit" in ''|*[!0-9]*|0) echo "progress-history.sh: --limit needs a number above 0" >&2; exit 2 ;; esac
 case "$width" in ''|*[!0-9]*) echo "progress-history.sh: --width needs a number" >&2; exit 2 ;; esac
+# Base 10 whatever the leading zeros: "08" is eight, not a broken octal number.
+limit=$((10#$limit)); width=$((10#$width))
+if [ "$limit" -lt 1 ]; then echo "progress-history.sh: --limit needs a number above 0" >&2; exit 2; fi
 if [ "$width" -lt 8 ] || [ "$width" -gt 80 ]; then echo "progress-history.sh: --width must be 8 to 80" >&2; exit 2; fi
 
 ledger="${ledger:-PROGRESS.md}"
