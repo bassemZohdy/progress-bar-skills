@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # progress.sh - render the three progress bars of the progress skill. Read-only: it never writes a file.
-# Usage: bash progress.sh [--check [--strict]] [--ascii] [--items] [--json] [--depth N] [--width N] [PROGRESS.md]
+# Usage: bash progress.sh [--check [--strict]] [--ascii] [--items] [--json | --html] [--depth N] [--width N] [PROGRESS.md]
 #
 #   1 PLAN       counted from the plan sources named on the map's "Plan:" line (checkbox Markdown, and the
 #                [Unreleased] section of a changelog) and from the map's own optional "## Plan" section.
@@ -18,20 +18,24 @@
 #            stage, the ID and the title. Bar 3 lists only the prospects, since bar 2 lists the rest.
 # --json     instead of the text, one JSON document: per bar and per sub-section the counts, the
 #            weights (bars 2 and 3) and the percentages the text prints. --depth applies.
+# --html     instead of the text, a self-contained HTML page on stdout (no script, nothing loaded): the
+#            three bars, a collapsible row per sub-section and the items behind it, light and dark.
+#            Redirect it to a file: bash progress.sh --html > docs/progress.html
 # Exit codes: 0 ok, 1 --check found a FAIL (with --strict: or a WARN), 2 bad usage or awk could not run.
 # Needs only bash, awk, grep, sed and tr.
 progress_skill_version="0.1.0"
 
-check=0; ascii=0; depth=2; width=24; items=0; json=0; strict=0; ledger=""
+check=0; ascii=0; depth=2; width=24; items=0; json=0; strict=0; html=0; ledger=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) echo "progress.sh $progress_skill_version"; exit 0 ;;
-    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --check) check=1 ;;
     --ascii) ascii=1 ;;
     --items) items=1 ;;
     --json) json=1 ;;
     --strict) strict=1 ;;
+    --html) html=1 ;;
     --depth) shift; depth="${1:-}" ;;
     --width) shift; width="${1:-}" ;;
     -*) echo "progress.sh: unknown option $1" >&2; exit 2 ;;
@@ -42,6 +46,7 @@ done
 case "$depth" in ''|*[!0-9]*) echo "progress.sh: --depth needs a number" >&2; exit 2 ;; esac
 case "$width" in ''|*[!0-9]*) echo "progress.sh: --width needs a number" >&2; exit 2 ;; esac
 if [ "$width" -lt 8 ] || [ "$width" -gt 80 ]; then echo "progress.sh: --width must be 8 to 80" >&2; exit 2; fi
+if [ "$json" -eq 1 ] && [ "$html" -eq 1 ]; then echo "progress.sh: --json and --html cannot be combined" >&2; exit 2; fi
 
 ledger="${ledger:-PROGRESS.md}"
 root="$(dirname "$ledger")"
@@ -93,7 +98,7 @@ else g1='█'; g2='▒'; g3='░'; g4='·'; ell='…'; fi
 # Free text reaches awk through the environment: -v would read a backslash in a Windows path as an escape.
 out="$(LC_ALL=C P_PROJECT="$project" P_LOOKED="$looked" P_LEDGER="$ledger" \
   awk -v G1="$g1" -v G2="$g2" -v G3="$g3" -v G4="$g4" -v ELL="$ell" -v MID='·' \
-  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v JSON="$json" -v NSRC="$nsrc" '
+  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v JSON="$json" -v HTML="$html" -v NSRC="$nsrc" '
 function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
 function rep(s, n,    r) { r = ""; while (n-- > 0) r = r s; return r }
 # Display length: bytes that are not UTF-8 continuation bytes (awk runs in the C locale).
@@ -158,10 +163,12 @@ function emitpaths(id, val,    n, a, k, p) {
 }
 # With --items: one line under the sub-section that add() just counted an item into. The text is cut
 # before the suffix, so a long title keeps its "(blocked)" or "(3 tasks)".
-function additem(b, gi, text, suffix,    n) {
-  if (!ITEMS) return
+function additem(b, gi, text, suffix, word,    n) {
+  if (!ITEMS && !HTML) return
   if (text == "") text = "(untitled)"
   n = ++nit[b, LASTKEY]; it[b, LASTKEY, n] = G[gi] " " cut(text, 100) suffix
+  # For the page: the stage as a number and in words, and the text uncut.
+  itg[b, LASTKEY, n] = gi; itt[b, LASTKEY, n] = text; itw[b, LASTKEY, n] = word
 }
 # The ID and the title of a changelog entry, for its item line: the text before the fields a
 # todo-skills entry ends with (Ref, Validated, From, Docs, Includes), without a "(type):" tag.
@@ -326,6 +333,66 @@ function jsections(b, key,    i, n, a, m, p, k) {
   n = nk[b, key]
   for (i = 1; i <= n; i++) jsections(b, kids[b, key, i])
 }
+# --html: text made safe for element content and attribute values.
+function hesc(s,    i, n, ch, o) {
+  o = ""; n = length(s)
+  for (i = 1; i <= n; i++) {
+    ch = substr(s, i, 1)
+    if (ch == "&") o = o "&amp;"
+    else if (ch == "<") o = o "&lt;"
+    else if (ch == ">") o = o "&gt;"
+    else if (ch == "\"") o = o "&quot;"
+    else if (ch < " ") o = o " "
+    else o = o ch
+  }
+  return o
+}
+# --html: the segmented bar of one bar or sub-section. Segments grow by weight; an empty stage draws
+# nothing; the percentages are in the label for a screen reader and in a tooltip on each segment.
+function htrack(b, key, tag, label,    n, i, s, aria) {
+  n = setv(b, key)
+  alloc(n, 100, 1)
+  aria = ""; s = ""
+  for (i = 1; i <= n; i++) {
+    aria = aria (i > 1 ? ", " : "") c[i] "% " hstage[b, i]
+    if (v[i] > 0) s = s "<span class=\"s" i "\" style=\"flex-grow:" v[i] "\" title=\"" hstage[b, i] ": " c[i] "%\"></span>"
+  }
+  return "<" tag " class=\"track\" role=\"img\" aria-label=\"" hesc(label) ": " aria "\">" s "</" tag ">"
+}
+# --html: the numbers of a row, as the text row prints them.
+function hnums(b, key, isroot,    t) {
+  t = rowtext(b, key, isroot)
+  gsub(/  +/, " ", t); t = trim(t)
+  # The text sets the leading percentage apart with two spaces; the page does it with a dot.
+  if (match(t, /^[0-9]+% [0-9]/)) t = substr(t, 1, RLENGTH - 2) " " MID " " substr(t, RLENGTH)
+  return "<span class=\"nums\">" hesc(t) "</span>"
+}
+function hitems(b, key,    j, n) {
+  n = nit[b, key] + 0
+  if (n == 0) return
+  print "<ul class=\"items\">"
+  for (j = 1; j <= n; j++)
+    print "<li><i class=\"s" itg[b, key, j] "\"></i><span class=\"t\">" hesc(itt[b, key, j]) "</span> <span class=\"st\">" hesc(itw[b, key, j]) "</span></li>"
+  print "</ul>"
+}
+# --html: one collapsible row per sub-section, its own items first, then the nested sub-sections.
+function hsection(b, key,    i, n, a, m, k, path, track) {
+  m = split(key, a, SEP)
+  path = jname[b]
+  for (k = 1; k <= m; k++) path = path "/" a[k]
+  track = htrack(b, key, "span", a[m])
+  # "+ 0": an unset array element compared with 0 is a string comparison in busybox awk.
+  n = nk[b, key] + 0
+  # A row with nothing behind it (in bar 3: a sub-section without prospects) does not pretend to open.
+  if (n == 0 && nit[b, key] + 0 == 0) {
+    print "<div class=\"sec\" data-path=\"" hesc(path) "\"><p class=\"srow\"><span class=\"name leaf\">" hesc(a[m]) "</span>" track hnums(b, key, 0) "</p></div>"
+    return
+  }
+  print "<details class=\"sec\" data-path=\"" hesc(path) "\"><summary><span class=\"name\">" hesc(a[m]) "</span>" track hnums(b, key, 0) "</summary>"
+  hitems(b, key)
+  for (i = 1; i <= n; i++) hsection(b, kids[b, key, i])
+  print "</details>"
+}
 function build(b, key, level,    i, n, a, m) {
   if (key != "") {
     m = split(key, a, SEP)
@@ -430,11 +497,11 @@ END {
     mk = tmk[t]
     st = (mk == "x" || mk == "X") ? "done" : (mk == "/" ? "active" : (mk == "!" ? "blocked" : "open"))
     add(1, g (chain == "" ? "" : SEP chain), st, 1); nleaf++
-    additem(1, (st == "done" ? 1 : 2), tlabel[t], (st == "active" ? " (active)" : (st == "blocked" ? " (blocked)" : "")))
+    additem(1, (st == "done" ? 1 : 2), tlabel[t], (st == "active" ? " (active)" : (st == "blocked" ? " (blocked)" : "")), st)
   }
   for (e = 1; e <= nship; e++) {
     for (k = 1; k <= shipleaves[e]; k++) add(1, "shipped (unreleased)", "done", 1)
-    additem(1, 1, shiplabel[e], (shipleaves[e] > 1 ? " (" shipleaves[e] " tasks)" : ""))
+    additem(1, 1, shiplabel[e], (shipleaves[e] > 1 ? " (" shipleaves[e] " tasks)" : ""), "done" (shipleaves[e] > 1 ? ", " shipleaves[e] " tasks" : ""))
   }
 
   # Bars 2 and 3: the capability map.
@@ -474,10 +541,12 @@ END {
       if (nid > 0 && ndone == nid) warn("W3", name ": every plan item it names is finished (" pl "); verify and mark it [x]")
     }
     gi = (st == "built" ? 1 : (st == "planned" ? 2 : (st == "doc" ? 3 : 4)))
-    if (isec[i] == "doc") { add(2, ipath[i], st, w); additem(2, gi, (id != "" ? id " " : "") ititle[i], "") }
+    word = (st == "built" ? "built" : (st == "planned" ? "planned" : (st == "doc" ? "not planned" : "prospect")))
+    label = (id != "" ? id " " : "") (ititle[i] != "" ? ititle[i] : "(untitled)")
+    if (isec[i] == "doc") { add(2, ipath[i], st, w); additem(2, gi, label, "", word) }
     add(3, ipath[i], st, w)
     # Bar 3 lists only what bar 2 does not: the items of the Prospects section.
-    if (isec[i] != "doc") additem(3, gi, (id != "" ? id " " : "") ititle[i], "")
+    if (isec[i] != "doc") additem(3, gi, label, "", word)
   }
 
   if (CHECK) {
@@ -486,8 +555,96 @@ END {
     exit (fails > 0 ? 1 : 0)
   }
 
+  jname[1] = "plan"; jname[2] = "docs"; jname[3] = "potential"
+  if (HTML) {
+    htitle[1] = "Plan"; htitle[2] = "Docs"; htitle[3] = "Potential"
+    hq[1] = "How much of the current plan is done? Counted in tasks."
+    hq[2] = "How much of what the documentation describes is built, planned, or not planned yet? Weighted by size."
+    hq[3] = "How much could the project achieve, and how much of that is not documented yet? An estimate, weighted by size."
+    hstage[1, 1] = "done"; hstage[1, 2] = "not done"
+    for (b = 2; b <= 3; b++) { hstage[b, 1] = "built"; hstage[b, 2] = "planned"; hstage[b, 3] = "not planned"; hstage[b, 4] = "not documented" }
+    print "<!doctype html>"
+    print "<html lang=\"en\">"
+    print "<head>"
+    print "<meta charset=\"utf-8\">"
+    print "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    print "<title>Progress " MID " " hesc(PROJECT) "</title>"
+    print "<style>"
+    print ":root{color-scheme:light dark;--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e7e7e7;--s1:#0f4a96;--s2:#2370cd;--s3:#519ced;--s4:#84b9f3}"
+    print "@media (prefers-color-scheme: dark){:root{--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--s1:#84b9f3;--s2:#519ced;--s3:#2370cd;--s4:#1757ac}}"
+    print "*{box-sizing:border-box}"
+    print "body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}"
+    print "main{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 3rem}"
+    print "h1{font-size:1.5rem;margin:0}"
+    print ".sub{margin:.15rem 0 1rem;color:var(--ink2)}"
+    print ".legend{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:0 0 1.5rem;padding:0;color:var(--ink2);font-size:.87rem}"
+    print ".legend i,.items i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.45rem}"
+    print ".bar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem .6rem;margin:0 0 1rem}"
+    print "h2{font-size:1.05rem;margin:0}"
+    print ".q,.empty,footer{color:var(--ink2);font-size:.87rem}"
+    print ".q{margin:.1rem 0 .8rem}"
+    print ".row,summary,.srow{display:grid;gap:.9rem;align-items:center}"
+    print ".row>*,summary>*,.srow>*{min-width:0}"
+    print ".row{grid-template-columns:minmax(6rem,1fr) minmax(12rem,24rem);padding-bottom:.7rem}"
+    print "summary,.srow{grid-template-columns:minmax(8rem,15rem) minmax(6rem,1fr) minmax(12rem,24rem);padding:.45rem 0;margin:0}"
+    print "summary{cursor:pointer;list-style:none}"
+    print ".name.leaf::before{content:\"\"}"
+    print "summary::-webkit-details-marker{display:none}"
+    print ".name{display:flex;align-items:baseline;overflow-wrap:anywhere;min-width:0}"
+    print ".name::before{content:\"\\25B8\";flex:0 0 1.1em;color:var(--ink2)}"
+    print "details[open]>summary .name::before{content:\"\\25BE\"}"
+    print ".track{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;min-width:0}"
+    print ".track span{min-width:2px}"
+    print ".s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}"
+    print ".nums{color:var(--ink2);font-size:.87rem;font-variant-numeric:tabular-nums}"
+    print ".row .nums{color:var(--ink)}"
+    print ".sec{border-top:1px solid var(--line)}"
+    print ".sec .sec{margin-left:1.25rem}"
+    print ".items{list-style:none;margin:0 0 .6rem 1.1rem;padding:0;font-size:.9rem}"
+    print ".items li{padding:.12rem 0;overflow-wrap:anywhere}"
+    print ".st{color:var(--ink2);font-size:.82rem;margin-left:.35rem}"
+    print "footer{margin-top:1.25rem}"
+    print "@media (max-width:42rem){.row,summary,.srow{grid-template-columns:1fr;gap:.3rem}}"
+    print "</style>"
+    print "</head>"
+    print "<body>"
+    print "<main>"
+    print "<header>"
+    print "<h1>" hesc(PROJECT) "</h1>"
+    print "<p class=\"sub\">Progress in three horizons" (updated != "" ? " " MID " map updated " hesc(updated) : "") "</p>"
+    print "<ul class=\"legend\">"
+    print "<li class=\"key\"><i class=\"s1\"></i>done or built</li>"
+    print "<li class=\"key\"><i class=\"s2\"></i>planned</li>"
+    print "<li class=\"key\"><i class=\"s3\"></i>documented, not planned</li>"
+    print "<li class=\"key\"><i class=\"s4\"></i>prospect, not documented</li>"
+    print "</ul>"
+    print "</header>"
+    for (b = 1; b <= 3; b++) {
+      print "<section class=\"bar\" id=\"" jname[b] "\">"
+      print "<h2>" b " " htitle[b] "</h2>"
+      print "<p class=\"q\">" hq[b] "</p>"
+      setv(b, "")
+      total = v[1] + v[2] + v[3] + (b == 3 ? v[4] : 0)
+      if (b == 1 && v[1] + v[2] == 0) print "<p class=\"empty\">No plan found" (LOOKED != "" ? " (looked for " hesc(LOOKED) ")" : "") ".</p>"
+      else if (b > 1 && !hasledger) print "<p class=\"empty\">Not analysed yet: run /progress to build the map.</p>"
+      else if (b > 1 && total == 0) print "<p class=\"empty\">Nothing here yet.</p>"
+      else {
+        print "<div class=\"row\">" htrack(b, "", "div", htitle[b]) hnums(b, "", 1) "</div>"
+        hitems(b, "")
+        n = nk[b, ""]
+        for (i = 1; i <= n; i++) hsection(b, kids[b, "", i])
+        if (b == 3) print "<p class=\"q\">The documented capabilities are listed under 2 Docs; here only the prospects are.</p>"
+      }
+      print "</section>"
+    }
+    if (fails > 0) print "<footer><p>The map has " fails " format " (fails == 1 ? "problem" : "problems") ", so these numbers may be off: run progress.sh --check.</p></footer>"
+    print "<footer><p>Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate. Written by progress.sh --html.</p></footer>"
+    print "</main>"
+    print "</body>"
+    print "</html>"
+    exit 0
+  }
   if (JSON) {
-    jname[1] = "plan"; jname[2] = "docs"; jname[3] = "potential"
     print "{"
     print "  \"project\": " jstr(PROJECT) ","
     print "  \"updated\": " (updated != "" ? jstr(updated) : "null") ","

@@ -64,9 +64,10 @@ The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is teste
 | `/progress --show` | Show the bars from the current files, without analysis and without writing |
 | `/progress --prospect [<focus>]` | Also look for new prospects, optionally about one theme |
 | `/progress --check` | Check the format of `PROGRESS.md` |
+| `/progress --html [<path>]` | As `/progress`, and also write a self-contained status page: `docs/progress.html` when the project has a `docs/` folder, else `progress.html` beside the map |
 | `--depth N`, `--ascii`, `--items` | Levels of sub-sections (default 2); ASCII bars; the tasks and capabilities listed under each sub-section |
 
-The skill writes only `PROGRESS.md`. It never edits the plan, the docs or code, never commits, and uses no network.
+The skill writes only `PROGRESS.md`, and with `--html` the status page. It never edits the plan, the docs or code, never commits, and uses no network.
 
 ## The capability map
 
@@ -152,6 +153,18 @@ The example is shortened: the real document holds all three bars and every sub-s
 - `state` is `ok`, `no plan` (bar 1 found no task), `not analysed` (bars 2 and 3 without a map) or `empty` (a map that holds no counted item for that bar).
 - `count` is in items, `weight` in size points (bars 2 and 3), `percent` is what the text prints. Bar 3 adds `not_documented`.
 - `path` is the sub-section's place in the tree, with the full label; `--depth` limits the levels. `--check` ignores the flag.
+
+`--html` prints the same as a status page, to open in a browser or commit next to the docs:
+
+```bash
+bash plugin/skills/progress/scripts/progress.sh --html > docs/progress.html
+```
+
+- One file with its style inline: no script, no font, no image, nothing loaded from the network.
+- The three bars as segmented bars, one collapsible row per sub-section, and behind each row the tasks and capabilities it counts with their stage in words.
+- The four stages are four steps of one colour, dark to light, so the order reads without the legend; the browser's dark setting selects its own steps. Every number is also printed as text, and hovering a segment names its stage and share.
+- Titles and labels from the map and the plan are escaped: markup in them is shown, never run.
+- `/progress --html` writes the page for you (see the skill). `--check` ignores the flag.
 
 Bar 1 rules:
 

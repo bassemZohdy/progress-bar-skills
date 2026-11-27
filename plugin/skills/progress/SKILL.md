@@ -1,7 +1,7 @@
 ---
 name: progress
-description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file.
-argument-hint: "[--show] [--prospect [<focus>]] [--check] [--depth N] [--ascii] [--items]"
+description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--html [<path>]] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file, except the status page with --html.
+argument-hint: "[--show] [--prospect [<focus>]] [--html [<path>]] [--check] [--depth N] [--ascii] [--items]"
 ---
 
 # /progress
@@ -19,7 +19,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
 ## Files
 
 - **Reads:** `README.md`, `docs/`, other documentation, the plan files, `CHANGELOG.md`, and the source and tests needed to verify what is built.
-- **Writes:** only `PROGRESS.md` in the project root (the capability map). Never edits the plan, the docs, the changelog or code, and never commits. A changed `PROGRESS.md` is the user's to commit.
+- **Writes:** only `PROGRESS.md` in the project root (the capability map), and with `--html` the status page. Never edits the plan, the docs, the changelog or code, and never commits. A changed `PROGRESS.md` is the user's to commit.
 - No network, and no build or test runs, unless the user asks. Evidence is a path you read, not a command you ran.
 
 ## Arguments
@@ -29,6 +29,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
 | `/progress` | Analyse, create or update `PROGRESS.md`, show the bars, report |
 | `/progress --show` | Show the bars from the current files. No analysis, no write. Without `PROGRESS.md` only bar 1 has data; with a transcribed `## Plan` section, bar 1 is as old as `Updated:`, say so |
 | `/progress --prospect [<focus>]` | As `/progress`, and also look for new prospects (optionally only about `<focus>`) even though the map already has some |
+| `/progress --html [<path>]` | As `/progress`, and after the report write the status page (rule below). With `--show` only the page is written, not the map |
 | `/progress --check` | Run the format check of the map and print its lines. No write. With `--strict` (passed to the script) a warning fails the check too, as a CI step would want |
 | `--depth N`, `--ascii`, `--items` | Passed to the renderer: levels of sub-sections (default 2), ASCII bars for terminals without block characters, and the tasks and capabilities listed under each sub-section (use it when the user asks what is behind a bar) |
 
@@ -63,6 +64,18 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
    - **Prospects:** the largest open ones, up to 5, as `ID · title · why` in a few words.
    - One line that bar 3 is an estimate and that the user can drop any item by marking it `[-]`.
    - If a planning command exists in this session and fits this project's plan format (for example `/todo-add <title> --ref <source>` for a todo-skills backlog), name it once. Do not plan, document or build anything yourself.
+
+## The status page (`--html`)
+
+The script prints the page; you put it in a file, without ever leaving a broken or empty page behind.
+
+1. **Path.** The `<path>` the user gave; else `docs/progress.html` when the project has a `docs/` folder; else `progress.html` beside the map. Do not create a folder for the default; for a given `<path>` whose folder is missing, ask first.
+2. **Write to a temporary file in the same folder, then rename.** Never redirect straight to the page:
+   `bash "<this skill's folder>/scripts/progress.sh" --html <absolute path of PROGRESS.md> > <path>.tmp`
+   When that command exits 0 and the file ends with `</html>`: `mv <path>.tmp <path>`. Otherwise remove `<path>.tmp`, keep the page that was there and report the error.
+3. **Say** where the page is, that it is a snapshot of this run (rerun `/progress --html` to refresh it) and that committing it is the user's choice. Do not paste the page into the reply.
+
+The page shows what the script shows: nothing in it is yours to edit by hand.
 
 ## Capabilities
 

@@ -65,6 +65,9 @@ jout="$(bash tests/test-json.sh 2>&1)"; jrc=$?
 if [ "$jrc" -eq 0 ]; then ok "--json (tests/test-json.sh)"; else bad "--json: run bash tests/test-json.sh"; fi
 if printf '%s\n' "$jout" | grep -q '^SKIP'; then echo "SKIP --json: the document was not parsed (no jq and no node on this machine)"; fi
 
+# FEAT-007: --html prints a self-contained status page.
+if bash tests/test-html.sh >/dev/null 2>&1; then ok "--html (tests/test-html.sh)"; else bad "--html: run bash tests/test-html.sh"; fi
+
 # FEAT-006: --check --strict fails on a warning.
 if bash tests/test-strict.sh >/dev/null 2>&1; then ok "--strict (tests/test-strict.sh)"; else bad "--strict: run bash tests/test-strict.sh"; fi
 
