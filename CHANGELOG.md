@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-013** (test): Test the rule that a failed render leaves the status page as it was: a trial case where the renderer fails on --html and the page that was there must survive. Ref: plugin/skills/progress/SKILL.md#the-status-page---html. From: TASK-011. Validated: `bash tests/trials/run.sh htmlfail`. Docs: updated README.md.
 - **TASK-011** (test): Test --html, --history and --rollup as agent commands: three trial cases that run each one headless and assert the page or the reply, and that nothing else was written. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh html history rollup`. Docs: updated README.md.
 - **TASK-003** (test): Test the bars drawn by hand: a trial case where the agent may not run the script and its bars are compared with the output of the renderer. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh byhand`. Docs: updated README.md.
 - **TASK-002** (test): Test --prospect with a headless trial: tests/trials/run.sh copies the sample fixture, runs /progress --prospect through the claude CLI and asserts the map it leaves. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh prospect`. Docs: updated README.md.

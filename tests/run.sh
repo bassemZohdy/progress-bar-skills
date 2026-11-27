@@ -96,14 +96,15 @@ if tr -d "\r" < plugin/skills/progress/scripts/issues-to-plan.sh | cmp -s - plug
 # the trials themselves start an agent and are not run here.
 bash tests/trials/run.sh no-such-case >/dev/null 2>&1; trc=$?
 bash tests/trials/run.sh "html history" >/dev/null 2>&1; trc2=$?
-if bash -n tests/trials/run.sh && [ "$(bash tests/trials/run.sh --list | tr '\n' ' ')" = "prospect byhand html history rollup " ] && [ "$trc" -eq 2 ] && [ "$trc2" -eq 2 ]; then ok "trial harness lists its cases and refuses an unknown name"; else bad "trial harness: --list, or an unknown name is not refused (exit $trc, $trc2)"; fi
+if bash -n tests/trials/run.sh && [ "$(bash tests/trials/run.sh --list | tr '\n' ' ')" = "prospect byhand html htmlfail history rollup " ] && [ "$trc" -eq 2 ] && [ "$trc2" -eq 2 ]; then ok "trial harness lists its cases and refuses an unknown name"; else bad "trial harness: --list, or an unknown name is not refused (exit $trc, $trc2)"; fi
 # Its usage is its whole header comment, down to the last line.
-if [ "$(bash tests/trials/run.sh | tr -d '\r' | tail -n 1)" = "tests/test-trials.sh uses it." ]; then ok "trial harness prints its whole usage"; else bad "trial harness: the usage is cut short"; fi
+if [ "$(bash tests/trials/run.sh | tr -d '\r' | tail -n 1)" = "reply (html, htmlfail). tests/test-trials.sh uses both." ]; then ok "trial harness prints its whole usage"; else bad "trial harness: the usage is cut short"; fi
 
-# FIX-012: the assertions of the history trial hold on replies written by hand (no agent starts; needs git).
+# FIX-012, TASK-013: the assertions of the history and htmlfail trials hold without an agent: on
+# replies written by hand and with a script that plays the agent (the history part needs git).
 tout="$(bash tests/test-trials.sh 2>&1)"; trc3=$?
 if [ "$trc3" -eq 0 ]; then ok "trial assertions (tests/test-trials.sh)"; else bad "trial assertions: run bash tests/test-trials.sh"; fi
-if printf '%s\n' "$tout" | grep -q '^SKIP'; then echo "SKIP trial assertions: no git on this machine"; fi
+if printf '%s\n' "$tout" | grep -q '^SKIP'; then echo "SKIP trial assertions of the history trial: no git on this machine"; fi
 
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then

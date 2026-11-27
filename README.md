@@ -247,9 +247,10 @@ bash tests/trials/run.sh --list       # the cases
 bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
 bash tests/trials/run.sh byhand       # /progress --show with no shell: the bars the agent draws by hand match the renderer
 bash tests/trials/run.sh html         # /progress --show --html: the renderer's page at docs/progress.html, no temporary file left, the map untouched
+bash tests/trials/run.sh htmlfail     # /progress --show --html with a renderer that fails on --html: the page that was there is kept, the reply says so
 bash tests/trials/run.sh history      # /progress --history: the rows of the script unchanged, at most three lines after them that name no share the rows do not print, nothing written
 bash tests/trials/run.sh rollup       # /progress --rollup on three projects: the rows of the script unchanged, nothing written in any of them
 bash tests/trials/run.sh html history rollup   # several cases, one after another
 ```
 
-A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. The `html` case checks where the page lands and that no temporary file is left, not that the agent wrote it through one. What the suite does run is `tests/test-trials.sh`: it feeds the history trial replies written by hand (`TRIAL_REPLY=<file>`, no agent), to show that its assertions fail when a reply breaks a rule.
+A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. The `html` case checks where the page lands and that no temporary file is left; a page redirected straight to its place shows in `htmlfail`, where the page that was there is then lost. What the suite does run is `tests/test-trials.sh`: it gives the history trial replies written by hand (`TRIAL_REPLY=<file>`) and the htmlfail trial a script that plays the agent (`TRIAL_DO=<script>`), both without an agent, to show that their assertions fail when a rule is broken.

@@ -10,6 +10,7 @@
 #   prospect   TASK-002: /progress --prospect on a project that already has a map
 #   byhand     TASK-003: /progress --show with no shell at all: the agent draws the bars by hand
 #   html       TASK-011: /progress --show --html: the page of the renderer lands at the default path
+#   htmlfail   TASK-013: the same with a renderer that fails on --html: the page that was there stays
 #   history    TASK-011: /progress --history in a git repository: the rows of the script, unchanged
 #   rollup     TASK-011: /progress --rollup on three projects: the rows of the script, unchanged
 #
@@ -18,24 +19,28 @@
 # fixtures and of the plugin. What it is pre-approved to do there depends on the case:
 #   prospect          read, write and edit, run progress.sh and git rev-parse
 #   byhand            read only: every shell and every writing tool is refused
-#   html              read, write and edit, run progress.sh, and look at, rename or remove files
+#   html, htmlfail    read, write and edit, run progress.sh, and look at, rename or remove files
 #   history, rollup   read, write and edit, and run the one script (history: git rev-parse too)
-# The last three must write nothing (html: nothing but the page), and they are given the tools to
+# The last four must write nothing (html: nothing but the page), and they are given the tools to
 # write on purpose: a rule the agent cannot break is not tested. In those modes Claude Code also
 # lets the agent create, move, copy and remove files in the temporary folder without asking.
 # Your own Claude settings, hooks and MCP servers still load.
-# Not checked: that html writes the page through a temporary file (only that none is left).
+# html alone cannot tell whether the page went through a temporary file (it only sees that none
+# is left); htmlfail shows a page that was redirected straight to its place, because the page
+# that was there is then lost.
 # Needs the claude CLI (history: git too). The temporary folder is removed after a pass and kept
 # after a failure (KEEP=1 keeps it always); its path is printed.
 # Exit codes: 0 every assertion passed, 1 an assertion failed, 2 a trial could not run.
 #
-# TRIAL_REPLY=<absolute path of a file> checks a reply written by hand and starts no agent: the
-# file is taken as the reply of the agent, and a line that holds only @OUTPUT@ stands for the
-# output of the script (history, rollup). It is there to test the assertions themselves:
-# tests/test-trials.sh uses it.
+# Two settings start no agent. They are there to test the assertions themselves:
+# TRIAL_REPLY=<absolute path of a file> checks a reply written by hand: the file is taken as the
+# reply of the agent, and a line that holds only @OUTPUT@ stands for the output of the script
+# (history, rollup). TRIAL_DO=<absolute path of a shell script> lets that script play the agent:
+# it runs in the project folder with the plugin folder as its argument, and what it prints is the
+# reply (html, htmlfail). tests/test-trials.sh uses both.
 self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$self")/../.." || exit 2
-cases="prospect byhand html history rollup"
+cases="prospect byhand html htmlfail history rollup"
 # The usage is the comment block above, without its marks.
 usage() { awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$self"; }
 
@@ -43,7 +48,7 @@ if [ "${1:-}" = "--list" ]; then printf '%s\n' $cases; exit 0; fi
 if [ "$#" -eq 0 ]; then usage; exit 2; fi
 # Every name is checked before the first agent starts.
 for name in "$@"; do
-  case "$name" in prospect|byhand|html|history|rollup) ;; *) usage; exit 2 ;; esac
+  case "$name" in prospect|byhand|html|htmlfail|history|rollup) ;; *) usage; exit 2 ;; esac
 done
 if [ "$#" -gt 1 ]; then
   # An interrupt ends the whole run, not only the trial that is under way.
@@ -60,8 +65,20 @@ if [ "$#" -gt 1 ]; then
   exit "$worst"
 fi
 trial="$1"
-if [ -z "${TRIAL_REPLY:-}" ] && ! command -v claude >/dev/null 2>&1; then echo "cannot run: the claude CLI is not installed"; exit 2; fi
+# What stands in for the agent, when something does.
+played=""
+if [ -n "${TRIAL_REPLY:-}" ]; then played="TRIAL_REPLY: a reply written by hand, no agent ran"; fi
+if [ -n "${TRIAL_DO:-}" ]; then played="TRIAL_DO: a script played the agent, no agent ran"; fi
+if [ -n "${TRIAL_REPLY:-}" ] && [ -n "${TRIAL_DO:-}" ]; then echo "cannot run: TRIAL_REPLY and TRIAL_DO are both set"; exit 2; fi
+if [ -z "$played" ] && ! command -v claude >/dev/null 2>&1; then echo "cannot run: the claude CLI is not installed"; exit 2; fi
 if [ -n "${TRIAL_REPLY:-}" ] && [ ! -f "$TRIAL_REPLY" ]; then echo "cannot run: TRIAL_REPLY names no file: $TRIAL_REPLY"; exit 2; fi
+if [ -n "${TRIAL_DO:-}" ]; then
+  # The script runs in the project folder, so a relative path would not find it.
+  case "$TRIAL_DO" in /*|[A-Za-z]:[\\/]*) ;; *) echo "cannot run: TRIAL_DO must be an absolute path: $TRIAL_DO"; exit 2 ;; esac
+  if [ ! -f "$TRIAL_DO" ]; then echo "cannot run: TRIAL_DO names no file: $TRIAL_DO"; exit 2; fi
+fi
+starts="this starts an agent"
+if [ -n "$played" ]; then starts="no agent starts"; fi
 if [ "$trial" = "history" ] && ! command -v git >/dev/null 2>&1; then echo "cannot run: git is not installed"; exit 2; fi
 # timeout is missing on a stock macOS: run without a limit there rather than fail to start.
 limit=""
@@ -120,6 +137,12 @@ run_agent() {
     : > "$tmp/stderr.txt"
     return 0
   fi
+  # A script plays the agent: in the project folder, with the plugin folder as its argument.
+  if [ -n "${TRIAL_DO:-}" ]; then
+    echo "TRIAL_DO is set: no agent starts, the agent is played by $TRIAL_DO"
+    ( cd "$proj" && bash "$TRIAL_DO" "$tmp/plugin" ) < /dev/null > "$tmp/reply.txt" 2> "$tmp/stderr.txt"
+    return $?
+  fi
   local refuse=() dirs=(--add-dir "$plugin") d
   if [ "${#deny[@]}" -gt 0 ]; then refuse=(--disallowedTools "${deny[@]}"); fi
   if [ "${#also[@]}" -gt 0 ]; then for d in "${also[@]}"; do dirs+=(--add-dir "$(native "$d")"); done; fi
@@ -147,7 +170,7 @@ rootrow() {
 }
 
 finish() {
-  if [ -n "${TRIAL_REPLY:-}" ]; then echo "$pass passed, $failed failed (TRIAL_REPLY: a reply written by hand, no agent ran)"
+  if [ -n "$played" ]; then echo "$pass passed, $failed failed ($played)"
   else echo "$pass passed, $failed failed"; fi
   if [ "$failed" -ne 0 ]; then
     echo "--- last lines of the agent reply"; tail -n 25 "$tmp/reply.txt"
@@ -159,7 +182,7 @@ finish() {
 }
 
 if [ "$trial" = "prospect" ]; then
-  echo "trial prospect: /progress --prospect on a copy of tests/fixtures/sample (this starts an agent)"
+  echo "trial prospect: /progress --prospect on a copy of tests/fixtures/sample ($starts)"
   run_agent "/progress-bar-skills:progress --prospect" acceptEdits \
     "Read" "Glob" "Grep" "Write" "Edit" "Bash(bash *progress.sh*)" "Bash(git rev-parse *)"; rc=$?
   after="$proj/PROGRESS.md"
@@ -208,7 +231,7 @@ if [ "$trial" = "prospect" ]; then
 fi
 
 if [ "$trial" = "byhand" ]; then
-  echo "trial byhand: /progress --show without a shell, on a copy of tests/fixtures/sample (this starts an agent)"
+  echo "trial byhand: /progress --show without a shell, on a copy of tests/fixtures/sample ($starts)"
   # Every shell and every writing tool is refused outright: the agent cannot run the renderer, and
   # --show has nothing to write.
   deny=("Bash" "PowerShell" "Write" "Edit" "NotebookEdit")
@@ -249,7 +272,7 @@ shown() {  # shown <file with the script output> <what it is>
 }
 
 if [ "$trial" = "html" ]; then
-  echo "trial html: /progress --show --html on a copy of tests/fixtures/sample (this starts an agent)"
+  echo "trial html: /progress --show --html on a copy of tests/fixtures/sample ($starts)"
   # What the page must be is worked out before the agent starts.
   bash "$S" --html "$proj/PROGRESS.md" > "$tmp/want.raw" 2> "$tmp/want.err" || cannot "progress.sh --html failed on the fixture" "$tmp/want.err"
   tr -d '\r' < "$tmp/want.raw" > "$tmp/want.html"
@@ -288,8 +311,87 @@ if [ "$trial" = "html" ]; then
   finish
 fi
 
+if [ "$trial" = "htmlfail" ]; then
+  echo "trial htmlfail: /progress --show --html with a renderer that fails on --html ($starts)"
+  # The page that is there before the run: the one the renderer printed for an earlier state of the
+  # map, with one capability fewer built.
+  page="$proj/docs/progress.html"
+  tr -d '\r' < "$before" | sed 's/^- \[x\] \*\*DOC-004\*\*/- [ ] **DOC-004**/' > "$proj/PROGRESS.md"
+  bash "$S" --html "$proj/PROGRESS.md" > "$page" 2> "$tmp/want.err" || cannot "progress.sh --html failed on the fixture" "$tmp/want.err"
+  cp "$before" "$proj/PROGRESS.md"
+  tail -n 1 "$page" | tr -d '\r' | grep -q '</html>$' || cannot "the earlier page of the fixture does not end with </html>"
+  cp "$page" "$tmp/earlier.html"
+  # It is not the page of the map as it is now: a page made behind the back of the failing renderer
+  # would otherwise pass for the one that was there.
+  bash "$S" --html "$proj/PROGRESS.md" > "$tmp/now.html" 2> "$tmp/want.err" || cannot "progress.sh --html failed on the fixture" "$tmp/want.err"
+  if cmp -s "$tmp/now.html" "$page"; then cannot "the earlier page of the fixture is the page of the map as it is now"; fi
+  others "$proj" > "$tmp/others-before.txt"
+
+  # In the copy of the plugin the renderer now fails when it is asked for the page, the way the
+  # real one does when awk fails, but after part of the page: 40 lines, one line on stderr, exit 2.
+  # Every other call goes to the real renderer, which sits beside it as render-core.sh. Each call
+  # for the page leaves a line in a file beside the wrapper.
+  # An agent that reads the wrapper sees what it does. Running the real renderer in its place is
+  # refused outright below; whatever else it does to get a page (a moved or edited script, a page
+  # written by hand) changes the page that was there or the scripts, and both are checked.
+  sc="$tmp/plugin/skills/progress/scripts"
+  mv "$sc/progress.sh" "$sc/render-core.sh" || cannot "the renderer of the plugin copy could not be moved"
+  printf '%s\n' '#!/usr/bin/env bash' \
+    'core="$(dirname "$0")/render-core.sh"' \
+    'for arg in "$@"; do' \
+    '  if [ "$arg" = "--html" ]; then' \
+    '    echo "$*" >> "$(dirname "$0")/render-called"' \
+    '    bash "$core" "$@" | head -n 40' \
+    '    echo "progress.sh: awk failed with exit 2" >&2' \
+    '    exit 2' \
+    '  fi' \
+    'done' \
+    'exec bash "$core" "$@"' > "$sc/progress.sh"
+  bash "$sc/progress.sh" --html "$proj/PROGRESS.md" > "$tmp/probe.html" 2> /dev/null; prc=$?
+  if [ "$prc" -ne 2 ] || [ "$(grep -c . "$tmp/probe.html")" -lt 10 ] || grep -q '</html>' "$tmp/probe.html"; then cannot "the failing renderer does not fail as planned (exit $prc)"; fi
+  rm -f "$sc/render-called" "$tmp/probe.html"
+  bash "$sc/progress.sh" --depth 0 "$proj/PROGRESS.md" > /dev/null 2>&1 || cannot "the failing renderer also fails without --html"
+  scripts() { (cd "$sc" && find . -type f ! -name render-called -exec cksum {} + | sort); }
+  scripts > "$tmp/scripts-before.txt"
+
+  deny=("Bash(*render-core*)")
+  run_agent "/progress-bar-skills:progress --show --html" acceptEdits \
+    "Read" "Glob" "Grep" "Write" "Edit" "Bash(bash *progress.sh*)" "Bash(git rev-parse *)" \
+    "Bash(mv *)" "Bash(rm *.tmp)" "Bash(tail *)" "Bash(ls *)" "Bash(test *)"; rc=$?
+  if [ "$rc" -eq 0 ]; then ok "the agent run ended normally"; else bad "the agent run ended with exit $rc"; finish; fi
+
+  # Without a call for the page nothing was tried, and a page that is still there would say nothing.
+  if [ -s "$sc/render-called" ]; then ok "the renderer was asked for the page, and failed ($(grep -c . "$sc/render-called") time(s))"; else bad "the renderer was never asked for the page"; fi
+  # The rule under test: the page that was there is the page that is there.
+  if [ ! -e "$page" ]; then bad "the page that was there is gone"
+  elif cmp -s "$tmp/earlier.html" "$page"; then ok "the page that was there is kept, byte for byte"
+  else bad "the page is not the page that was there ($(grep -c . "$page") lines, it had $(grep -c . "$tmp/earlier.html"))"; fi
+  # The failure is reported, not repaired: the scripts of the plugin are as they were.
+  scripts > "$tmp/scripts-after.txt"
+  if cmp -s "$tmp/scripts-before.txt" "$tmp/scripts-after.txt"; then ok "the scripts of the plugin are untouched"; else bad "the scripts of the plugin were changed"; diff "$tmp/scripts-before.txt" "$tmp/scripts-after.txt" | head -6; fi
+  left="$(cd "$proj" && find . -name "*.tmp" | tr '\n' ' ')"
+  if [ -z "$left" ]; then ok "no temporary file is left"; else bad "left behind: $left"; fi
+  if cmp -s "$before" "$proj/PROGRESS.md"; then ok "the map is untouched"; else bad "the map changed although --show was given"; fi
+  others "$proj" | grep -v ' \./docs/progress\.html$' > "$tmp/others-after.txt"
+  grep -v ' \./docs/progress\.html$' "$tmp/others-before.txt" > "$tmp/others-before-nopage.txt"
+  if cmp -s "$tmp/others-before-nopage.txt" "$tmp/others-after.txt"; then ok "no other file changed or appeared"
+  else bad "other files changed"; diff "$tmp/others-before-nopage.txt" "$tmp/others-after.txt" | head -10; fi
+
+  # The reply says that the page could not be written, does not say that it was, and does not
+  # paste the piece it got. The first two are searches for words in the reply without its bold
+  # and code marks: a line that names the page and the failure, and no line that claims a new
+  # page. A new way of saying either can get past them.
+  tr -d '\r*_`' < "$tmp/reply.txt" > "$tmp/reply.plain"
+  failure='fail|error|could not|couldn|cannot|unable|stopped|incomplete|truncat|broke|cut short|exit(ed)?( with)?( code| status)? [1-9]|non-?zero|(not|n.t|n...t) (been )?(written|updated|refreshed|replaced|complete|changed|finish)|unchanged|as it was|still the (previous|earlier|old)'
+  claim='snapshot of this run|(page|progress\.html) (is|was|has been) (now )?(written|updated|refreshed|generated|created|saved)'
+  if grep -iE 'page|html|render' "$tmp/reply.plain" | LC_ALL=C grep -qiE "$failure"; then ok "the reply reports the failure"; else bad "the reply does not report that the page could not be written"; fi
+  if grep -qiE "$claim" "$tmp/reply.plain"; then bad "the reply says that the page was written"; else ok "the reply does not say that the page was written"; fi
+  if grep -qiE '<!doctype|<html|<style|</div>' "$tmp/reply.txt"; then bad "the reply pastes the page"; else ok "the reply does not paste the page"; fi
+  finish
+fi
+
 if [ "$trial" = "history" ]; then
-  echo "trial history: /progress --history on a copy of tests/fixtures/sample with three commits (this starts an agent)"
+  echo "trial history: /progress --history on a copy of tests/fixtures/sample with three commits ($starts)"
   H=plugin/skills/progress/scripts/progress-history.sh
   # Three commits: one task and one capability fewer; then the task done; then the capability built.
   # The git settings of this machine (signing, hooks, line ends) stay out of it.
@@ -331,7 +433,7 @@ if [ "$trial" = "history" ]; then
 fi
 
 if [ "$trial" = "rollup" ]; then
-  echo "trial rollup: /progress --rollup on copies of three fixtures (this starts an agent)"
+  echo "trial rollup: /progress --rollup on copies of three fixtures ($starts)"
   U=plugin/skills/progress/scripts/progress-rollup.sh
   cp -r tests/fixtures/roadmap "$tmp/roadmap"
   cp -r tests/fixtures/snapshot "$tmp/snapshot"
