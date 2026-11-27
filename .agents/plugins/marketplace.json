@@ -1,0 +1,11 @@
+{
+  "name": "progress-bar-skills",
+  "plugins": [
+    {
+      "name": "progress-bar-skills",
+      "source": { "source": "local", "path": "./plugin" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

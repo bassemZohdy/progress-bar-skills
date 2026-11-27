@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/trials/run.sh - trials of /progress. A headless Claude Code session runs the skill from this
-# repository (a copy of its manifest and skills, loaded with --plugin-dir) on a copy of
+# repository (a copy of plugin/, loaded with --plugin-dir) on a copy of
 # tests/fixtures/sample, and what it leaves behind (its reply, the map) is checked with shell
 # assertions. The skill ships no script, so a trial is the only test of what an agent does with it.
 #
@@ -120,7 +120,7 @@ trap 'echo "interrupted, kept: $tmp"; exit 2' INT TERM
 cannot() { echo "cannot run: $1"; if [ -n "${2:-}" ] && [ -f "$2" ]; then cat "$2"; fi; rm -rf "$tmp"; exit 2; }
 proj="$tmp/notes-cli"
 cp -r tests/fixtures/sample "$proj"
-mkdir "$tmp/plugin" && cp -r .claude-plugin skills "$tmp/plugin/"
+cp -r plugin "$tmp/plugin"
 before="$tmp/before.md"
 cp "$proj/PROGRESS.md" "$before"
 others "$proj" > "$tmp/others-before.txt"

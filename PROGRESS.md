@@ -1,7 +1,7 @@
 # Progress Map
 
 - Plan: TODO.md, CHANGELOG.md
-- Docs: README.md, skills/progress/SKILL.md
+- Docs: README.md, plugin/skills/progress/SKILL.md
 - Updated: 2026-11-28
 
 ## 📚 Documented
@@ -9,14 +9,14 @@
 ### Bars
 
 - [x] **DOC-001** · M · Bar 1 counts leaf tasks live from checkbox plan files
-  - Source: README.md#how-the-bars-are-made · Evidence: skills/progress/SKILL.md, tests/trials/run.sh, tests/expected/sample.txt
+  - Source: README.md#how-the-bars-are-made · Evidence: plugin/skills/progress/SKILL.md, tests/trials/run.sh, tests/expected/sample.txt
   - Note: counted by the agent from the rules of the skill since TASK-018; the show trial passed 7 of 7 on 2026-11-28, every row of the sample project matching the reference
 - [x] **DOC-002** · S · Plan sub-sections by lane or heading, then root tasks with children
-  - Source: skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/trials/run.sh, tests/expected/sample.txt
+  - Source: plugin/skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-003** · S · Unreleased changelog entries count as finished tasks
-  - Source: skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
+  - Source: plugin/skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
 - [ ] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
-  - Source: skills/progress/SKILL.md#steps
+  - Source: plugin/skills/progress/SKILL.md#steps
   - Note: written, unverified since TASK-018 removed the fixture that showed it
 - [x] **DOC-005** · M · Bar 2 shows built, planned and not planned capabilities, weighted by size
   - Source: README.md#the-capability-map · Evidence: tests/trials/run.sh, tests/expected/sample.txt
@@ -32,7 +32,7 @@
   - Source: README.md#how-the-bars-are-made · Evidence: tests/run.sh, tests/trials/run.sh
   - Note: the show trial refuses every shell and every writing tool to the agent
 - [ ] **DOC-023** · S · Three inline awk examples that check a count where a shell exists
-  - Source: skills/progress/SKILL.md#counting-with-a-shell
+  - Source: plugin/skills/progress/SKILL.md#counting-with-a-shell
   - Note: written, unverified by a test; run by hand on the sample project and on one made-up input on 2026-11-28
 
 - [-] **IDEA-010** · S · Same bars for Windows line endings and for paths with spaces
@@ -46,7 +46,7 @@
 ### Map
 
 - [x] **DOC-009** · M · Capability map in PROGRESS.md with stages, permanent IDs, sizes and cited sources
-  - Source: README.md#the-capability-map · Evidence: skills/progress/SKILL.md, tests/fixtures/sample/PROGRESS.md, tests/trials/run.sh
+  - Source: README.md#the-capability-map · Evidence: plugin/skills/progress/SKILL.md, tests/fixtures/sample/PROGRESS.md, tests/trials/run.sh
 - [-] **DOC-010** · M · Format check with seven failure codes and four warning codes
   - Source: README.md#how-the-bars-are-made
   - Note: no longer documented, 2026-11-28: the check went with the scripts; the agent reads the map against its format instead
@@ -61,9 +61,9 @@
 ### Analysis
 
 - [x] **DOC-012** · L · First analysis extracts capabilities from the docs, verifies them against code and plan, writes the map and reports
-  - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/SKILL.md, PROGRESS.md
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/SKILL.md, PROGRESS.md
 - [x] **DOC-013** · M · Prospect pass proposes undocumented capabilities, each anchored in the repository
-  - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/SKILL.md, tests/trials/run.sh
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/SKILL.md, tests/trials/run.sh
 - [x] **DOC-014** · S · --show renders the current files without analysis or writing
   - Source: README.md#use · Evidence: tests/trials/run.sh, tests/test-trials.sh
   - Note: the show trial passed 7 of 7 on 2026-11-28 and checks that no file changed
@@ -74,19 +74,19 @@
   - Source: README.md#use · Evidence: tests/trials/run.sh
   - Note: the prospect trial passed 11 of 11 on 2026-11-28; a trial is run by hand, not by the suite
 - [ ] **DOC-017** · S · An issue tracker as the plan source, on request
-  - Source: skills/progress/SKILL.md#steps
+  - Source: plugin/skills/progress/SKILL.md#steps
   - Note: written, unverified: since TASK-018 the agent transcribes the issues by hand, and no run shows it
 - [-] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
-  - Source: skills/progress/SKILL.md#drawing-the-bars
+  - Source: plugin/skills/progress/SKILL.md#drawing-the-bars
   - Note: no longer documented as a fallback, 2026-11-28: drawing by the rules is the one way now, see DOC-001
 
 ### Distribution
 
 - [x] **DOC-019** · S · Install as a Claude Code plugin from the marketplace manifest
-  - Source: README.md#install · Evidence: tests/run.sh, .claude-plugin/plugin.json, .claude-plugin/marketplace.json
+  - Source: README.md#install · Evidence: tests/run.sh, plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json
   - Note: both manifests pass claude plugin validate --strict; installed from the GitHub repository in a configuration of its own on 2026-11-27, with the earlier version that had scripts
 - [x] **IDEA-009** · S · Packages for other agents such as Codex
-  - Source: README.md#install · Evidence: tests/test-package.sh, plugin.json, gemini-extension.json
+  - Source: README.md#install · Evidence: tests/test-package.sh, plugin/plugin.json, plugin/.codex-plugin/plugin.json
   - Note: tried on 2026-11-27 with the earlier version that had scripts: Codex installed the plugin, gemini extensions validate accepted the repository and the Copilot CLI install passed the intake test of github/awesome-copilot#6644; the npx skills and Cursor installs were not tried
   - Why: the skill is one Markdown file and one bash script, and the repository holds only a Claude manifest
 
