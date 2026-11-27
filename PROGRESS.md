@@ -52,15 +52,15 @@
 - [x] **DOC-015** · M · A later run updates the map in place and moves items between stages as the evidence changes
   - Source: README.md#how-honest-each-bar-is · Evidence: PROGRESS.md
   - Note: exercised once, by the author on this repository on 2026-11-27, not yet by a cold agent
-- [>] **DOC-016** · S · --prospect adds new prospects, optionally about one theme
-  - Source: README.md#use · Plan: TASK-002
-  - Note: written, unverified
+- [x] **DOC-016** · S · --prospect adds new prospects, optionally about one theme
+  - Source: README.md#use · Evidence: tests/trials/run.sh
+  - Note: the prospect trial passed 11 of 11 on 2026-11-27; a trial is run by hand, not by the suite
 - [x] **DOC-017** · S · An issue tracker as the plan source, on request
   - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/scripts/issues-to-plan.sh, tests/test-issues.sh
   - Note: proven on a fixture issue list, not yet against a live tracker
-- [>] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
-  - Source: plugin/skills/progress/SKILL.md#bars-without-the-script · Plan: TASK-003
-  - Note: written, unverified
+- [x] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
+  - Source: plugin/skills/progress/SKILL.md#bars-without-the-script · Evidence: tests/trials/run.sh
+  - Note: the byhand trial passed 6 of 6 on 2026-11-27; a trial is run by hand, not by the suite
 
 ### Distribution
 
