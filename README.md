@@ -48,29 +48,28 @@ So that bars 2 and 3 do not jump around between runs, the agent keeps its findin
 
 ## Install
 
-The skill is one folder, `skills/progress`, in the [Agent Skills](https://agentskills.io) format, and this repository is a plugin for the agents that install plugins. Use the row for your agent:
+The plugin is the folder `plugin/` of this repository: the skill, `plugin/skills/progress`, in the [Agent Skills](https://agentskills.io) format, and a manifest for each kind of agent. Use the row for your agent:
 
 | Agent | Install |
 |---|---|
 | Claude Code | `/plugin install progress-bar-skills --marketplace bassemZohdy/progress-bar-skills` |
 | Codex | `codex plugin marketplace add bassemZohdy/progress-bar-skills`, then `codex plugin add progress-bar-skills@progress-bar-skills` |
-| Gemini CLI | `gemini extensions install https://github.com/bassemZohdy/progress-bar-skills` |
-| GitHub Copilot CLI | `copilot plugin install bassemZohdy/progress-bar-skills` |
-| Any agent that reads skills | `npx skills add bassemZohdy/progress-bar-skills`, or `gh skill install bassemZohdy/progress-bar-skills progress` |
-| Cursor, OpenCode and others, by hand | Copy `skills/progress` into the skills folder the agent reads: `~/.agents/skills/` for Codex, Gemini CLI, Copilot, Cursor and OpenCode, `~/.claude/skills/` for Claude Code |
+| GitHub Copilot CLI | `copilot plugin marketplace add bassemZohdy/progress-bar-skills`, then `copilot plugin install progress-bar-skills@progress-bar-skills` |
+| Any agent that reads skills | `npx skills add bassemZohdy/progress-bar-skills` |
+| Gemini CLI, Cursor, OpenCode and others, by hand | Copy `plugin/skills/progress` into the skills folder the agent reads: `~/.agents/skills/` for Codex, Gemini CLI, Copilot, Cursor and OpenCode, `~/.claude/skills/` for Claude Code |
 
 By hand, for Claude Code:
 
 ```bash
 git clone https://github.com/bassemZohdy/progress-bar-skills
-mkdir -p ~/.claude/skills && cp -r progress-bar-skills/skills/progress ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/.claude/skills/
 ```
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
 - In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the arguments of the table below as words.
-- What was tried, each with its own CLI: the Claude Code and the Codex install and the Gemini extension check. The Copilot CLI install passed the install test of the awesome-copilot marketplace intake, and `gh skill publish --dry-run` accepts the skill. That was with the earlier version of the skill, which came with scripts. The `npx skills` command follows its documentation and was not run here; Cursor reads the same `plugin.json`, and its install was not tried either.
+- What was tried, each with its own CLI: the Claude Code and the Codex install of this folder. The Copilot and the `npx skills` commands follow their documentation and were not run here; with an earlier layout of this repository the Copilot CLI install passed the install test of the awesome-copilot marketplace intake.
 
-The skill is one Markdown file and ships no script, so there is nothing to set up: no shell, no interpreter and no tool has to exist on the machine.
+The skill is one Markdown file and ships no script, so there is nothing to set up: no shell, no interpreter and no tool has to exist on the machine. The folder `plugin/` holds Markdown, JSON and an icon only; the tests are outside it.
 
 ## Use
 
@@ -119,7 +118,7 @@ The skill writes only `PROGRESS.md`. It never edits the plan, the docs or code, 
 | `[?]` | Prospect: in no document yet | Bar 3 |
 | `[-]` | Dropped: kept so it is not proposed again | Nowhere |
 
-`###` headings are the sub-sections, deeper headings nest inside them, and the same heading under both sections is one sub-section of bar 3. Sizes weigh the bars: `S` 1, `M` 2, `L` 3, `XL` 5. You can edit the file by hand: change a size, drop an item, move it to another area. The full rules are in [skills/progress/SKILL.md](skills/progress/SKILL.md).
+`###` headings are the sub-sections, deeper headings nest inside them, and the same heading under both sections is one sub-section of bar 3. Sizes weigh the bars: `S` 1, `M` 2, `L` 3, `XL` 5. You can edit the file by hand: change a size, drop an item, move it to another area. The full rules are in [plugin/skills/progress/SKILL.md](plugin/skills/progress/SKILL.md).
 
 ## How the bars are made
 
