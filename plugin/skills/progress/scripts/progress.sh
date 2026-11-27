@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # progress.sh - render the three progress bars of the progress skill. Read-only: it never writes a file.
-# Usage: bash progress.sh [--check] [--ascii] [--depth N] [--width N] [PROGRESS.md]
+# Usage: bash progress.sh [--check] [--ascii] [--items] [--depth N] [--width N] [PROGRESS.md]
 #
 #   1 PLAN       counted from the plan sources named on the map's "Plan:" line (checkbox Markdown, and the
 #                [Unreleased] section of a changelog) and from the map's own optional "## Plan" section.
@@ -13,17 +13,20 @@
 # todo-skills backlog ("# Active Backlog"). Paths are relative to the folder of the map.
 # --check prints "FAIL C<n>: ..." and "WARN W<n>: ..." lines for the map instead of the bars.
 # --depth N  levels of sub-sections under each bar (default 2, 0 for the three bars alone).
+# --items    under each sub-section, list the tasks and capabilities it counts: the cell character of the
+#            stage, the ID and the title. Bar 3 lists only the prospects, since bar 2 lists the rest.
 # Exit codes: 0 ok, 1 --check found a FAIL, 2 bad usage.
 # Needs only bash, awk, grep, sed and tr.
 progress_skill_version="0.1.0"
 
-check=0; ascii=0; depth=2; width=24; ledger=""
+check=0; ascii=0; depth=2; width=24; items=0; ledger=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) echo "progress.sh $progress_skill_version"; exit 0 ;;
-    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --check) check=1 ;;
     --ascii) ascii=1 ;;
+    --items) items=1 ;;
     --depth) shift; depth="${1:-}" ;;
     --width) shift; width="${1:-}" ;;
     -*) echo "progress.sh: unknown option $1" >&2; exit 2 ;;
@@ -85,7 +88,7 @@ else g1='█'; g2='▒'; g3='░'; g4='·'; ell='…'; fi
 # Free text reaches awk through the environment: -v would read a backslash in a Windows path as an escape.
 out="$(LC_ALL=C P_PROJECT="$project" P_LOOKED="$looked" P_LEDGER="$ledger" \
   awk -v G1="$g1" -v G2="$g2" -v G3="$g3" -v G4="$g4" -v ELL="$ell" -v MID='·' \
-  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v NSRC="$nsrc" '
+  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v NSRC="$nsrc" '
 function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
 function rep(s, n,    r) { r = ""; while (n-- > 0) r = r s; return r }
 # Display length: bytes that are not UTF-8 continuation bytes (awk runs in the C locale).
@@ -128,6 +131,7 @@ function add(b, path, stage, w,    n, a, i, key, parent) {
     if (!((b, key) in seen)) { seen[b, key] = 1; kids[b, parent, ++nk[b, parent]] = key }
     bump(b, key, stage, w)
   }
+  LASTKEY = key
 }
 function field(det, key,    i, v, j, tag) {
   tag = " " MID " " key ":"
@@ -146,6 +150,29 @@ function emitpaths(id, val,    n, a, k, p) {
     sub(/#.*$/, "", p); sub(/:[0-9]+(-[0-9]+)?$/, "", p)
     if (p != "") print "@PATH\t" id "\t" p
   }
+}
+# With --items: one line under the sub-section that add() just counted an item into. The text is cut
+# before the suffix, so a long title keeps its "(blocked)" or "(3 tasks)".
+function additem(b, gi, text, suffix,    n) {
+  if (!ITEMS) return
+  if (text == "") text = "(untitled)"
+  n = ++nit[b, LASTKEY]; it[b, LASTKEY, n] = G[gi] " " cut(text, 100) suffix
+}
+# The ID and the title of a changelog entry, for its item line: the text before the fields a
+# todo-skills entry ends with (Ref, Validated, From, Docs, Includes), without a "(type):" tag.
+function entrylabel(s,    id, j, k, key, nkeys, keys) {
+  sub(/^[-*+] +/, "", s); id = ""
+  if (match(s, /^\*\*[^*]+\*\*/)) {
+    id = substr(s, 3, RLENGTH - 4); s = substr(s, RLENGTH + 1)
+    sub(/^ *\([^)]*\)/, "", s); sub(/^ *: */, "", s)
+  }
+  nkeys = split("Ref:|Validated:|From:|Docs:|Includes:", keys, "|")
+  for (k = 1; k <= nkeys; k++) {
+    j = index(s, ". " keys[k]); if (j) s = substr(s, 1, j - 1)
+    j = index(s, "; " keys[k]); if (j) s = substr(s, 1, j - 1)
+  }
+  s = trim(s); sub(/\.$/, "", s)
+  return trim((id != "" ? id " " : "") s)
 }
 # One changelog entry: remember its IDs as finished; in [Unreleased] it also counts as shipped work.
 function flushentry(    s, inc, i, j, n, ids, k, m, isparent, leaves) {
@@ -169,6 +196,7 @@ function flushentry(    s, inc, i, j, n, ids, k, m, isparent, leaves) {
   }
   if (n == 0) leaves = 1
   shipped += leaves
+  shiplabel[++nship] = entrylabel(s); shipleaves[nship] = leaves
 }
 # One line of a plan source, or of the "## Plan" section of the map: a checkbox is a task, nested by indentation.
 # (No apostrophes anywhere in this awk program: it sits inside single quotes.)
@@ -182,8 +210,12 @@ function planline(    ws, ind, mk, rest, t, id, n, x) {
     tind[t] = ind; tmk[t] = mk; thead[t] = heading; ttodo[t] = todofmt; tsrc[t] = (kind == "ledger" ? "plan" : FILENAME)
     id = ""
     if (match(rest, /^\*\*[^*]+\*\*/)) { id = substr(rest, 3, RLENGTH - 4); rest = substr(rest, RLENGTH + 1) }
-    n = split(rest, f, " " MID " ")
-    tlabel[t] = (id != "" ? id " " : "") trim(f[n])
+    # The title is what follows the header fields of a todo-skills task (priority, complexity, size).
+    n = split(rest, f, " " MID " "); x = 1
+    while (x < n && (trim(f[x]) == "" || trim(f[x]) ~ /^(P[0-9]|low|mid|high|S|M|L|XL)$/)) x++
+    rest = f[x]
+    for (x++; x <= n; x++) rest = rest " " MID " " f[x]
+    tlabel[t] = (id != "" ? id " " : "") trim(rest)
     while (sp > 0 && tind[stk[sp]] >= ind) sp--
     tpar[t] = (sp > 0 ? stk[sp] : 0)
     if (tpar[t]) tkids[tpar[t]]++
@@ -259,7 +291,7 @@ function rowtext(b, key, isroot,    n, i, t, done, total, built, items) {
 function build(b, key, level,    i, n, a, m) {
   if (key != "") {
     m = split(key, a, SEP)
-    nrow++; rb[nrow] = b; rk[nrow] = key; rroot[nrow] = 0
+    nrow++; rb[nrow] = b; rk[nrow] = key; rroot[nrow] = 0; rlev[nrow] = level
     rlab[nrow] = rep("  ", level) cut(a[m], 24)
   }
   n = nk[b, key]
@@ -360,8 +392,12 @@ END {
     mk = tmk[t]
     st = (mk == "x" || mk == "X") ? "done" : (mk == "/" ? "active" : (mk == "!" ? "blocked" : "open"))
     add(1, g (chain == "" ? "" : SEP chain), st, 1); nleaf++
+    additem(1, (st == "done" ? 1 : 2), tlabel[t], (st == "active" ? " (active)" : (st == "blocked" ? " (blocked)" : "")))
   }
-  for (k = 1; k <= shipped; k++) add(1, "shipped (unreleased)", "done", 1)
+  for (e = 1; e <= nship; e++) {
+    for (k = 1; k <= shipleaves[e]; k++) add(1, "shipped (unreleased)", "done", 1)
+    additem(1, 1, shiplabel[e], (shipleaves[e] > 1 ? " (" shipleaves[e] " tasks)" : ""))
+  }
 
   # Bars 2 and 3: the capability map.
   if (hasledger && !hasdoc) fail("C7", "no \"## Documented\" section")
@@ -399,8 +435,11 @@ END {
       }
       if (nid > 0 && ndone == nid) warn("W3", name ": every plan item it names is finished (" pl "); verify and mark it [x]")
     }
-    if (isec[i] == "doc") add(2, ipath[i], st, w)
+    gi = (st == "built" ? 1 : (st == "planned" ? 2 : (st == "doc" ? 3 : 4)))
+    if (isec[i] == "doc") { add(2, ipath[i], st, w); additem(2, gi, (id != "" ? id " " : "") ititle[i], "") }
     add(3, ipath[i], st, w)
+    # Bar 3 lists only what bar 2 does not: the items of the Prospects section.
+    if (isec[i] != "doc") additem(3, gi, (id != "" ? id " " : "") ititle[i], "")
   }
 
   if (CHECK) {
@@ -427,6 +466,7 @@ END {
       if (b > 1 && !hasledger) { print pad(rlab[i], labw) "  not analysed yet: " LEDGER " is missing, run /progress"; continue }
     }
     print pad(rlab[i], labw) "  " barstr(b, rk[i]) "  " rowtext(b, rk[i], rroot[i])
+    for (j = 1; j <= nit[b, rk[i]]; j++) print rep(" ", 2 * rlev[i] + 4) it[b, rk[i], j]
   }
   print ""
   print G[1] " done or built   " G[2] " planned   " G[3] " documented, not planned   " G[4] " prospect, not documented"

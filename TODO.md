@@ -7,10 +7,6 @@
 ## 🌳 Task Tree
 
 
-- [ ] **FEAT-004** · P1 · mid · Add --items to the renderer: under each sub-section list the tasks and capabilities it counts, each with the cell character of its stage, its ID and its title
-  - Done when: the sample fixture with --items lists every counted task and map item once under its own sub-section and a dropped item nowhere; `bash tests/test-items.sh`
-  - Links: Ref: README.md#the-renderer
-  - State: branch todo/FEAT-004-add-items-renderer-under from main; next: start FEAT-004
 - [ ] **FEAT-005** · P1 · mid · Add --json to the renderer: the three bars with their sub-sections, counts, weights and percentages as one JSON document for badges and dashboards
   - Done when: the JSON of the sample fixture carries the same counts and percentages as the text bars, parses as JSON, and a title with a quote or backslash stays valid; `bash tests/test-json.sh`
   - Links: Ref: README.md#the-renderer
