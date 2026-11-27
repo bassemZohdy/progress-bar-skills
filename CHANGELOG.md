@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **FEAT-006** (feat): Add --strict to the check: with it a warning fails the run like a failure, so CI can stop on stale evidence or a finished plan item. Ref: README.md#the-renderer. Validated: `bash tests/test-strict.sh`. Docs: updated README.md.
 - **FEAT-005** (feat): Add --json to the renderer: the three bars with their sub-sections, counts, weights and percentages as one JSON document for badges and dashboards. Ref: README.md#the-renderer. Validated: `bash tests/test-json.sh`. Docs: updated README.md.
 - **FEAT-004** (feat): Add --items to the renderer: under each sub-section list the tasks and capabilities it counts, each with the cell character of its stage, its ID and its title. Ref: README.md#the-renderer. Validated: `bash tests/test-items.sh`. Docs: updated README.md.
 - **FEAT-001** (feat): Read a GitHub issue list into the Plan section of the map on request: scripts/issues-to-plan.sh turns the tab-separated output of gh issue list into checkbox tasks grouped by milestone, and SKILL.md step 2 names the gh command. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/test-issues.sh`. Docs: updated README.md.
