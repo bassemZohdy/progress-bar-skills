@@ -64,6 +64,7 @@ The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is teste
 | `/progress --show` | Show the bars from the current files, without analysis and without writing |
 | `/progress --prospect [<focus>]` | Also look for new prospects, optionally about one theme |
 | `/progress --history` | Show the three bars over time, from the git history. No analysis, no write |
+| `/progress --rollup <folder>...` | Show several projects side by side with a total. No analysis, no write |
 | `/progress --check` | Check the format of `PROGRESS.md` |
 | `/progress --html [<path>]` | As `/progress`, and also write a self-contained status page: `docs/progress.html` when the project has a `docs/` folder, else `progress.html` beside the map |
 | `--depth N`, `--ascii`, `--items` | Levels of sub-sections (default 2); ASCII bars; the tasks and capabilities listed under each sub-section |
@@ -184,6 +185,30 @@ now         worktree  ████████████ 100% 4/4      ██�
 - `--limit N` looks at the newest N commits (default 30), `--daily` at the last commit of each day (the limit then counts days), `--width N` and `--ascii` as in the renderer.
 - A map in a sub-folder with its plan elsewhere in the repository works (`Plan: ../TODO.md`). A plan source outside the repository has no history: only `now` counts it, and a note says so.
 - It is read-only (`git log` and `git show` only) and needs git. Each commit costs one run of the renderer, so a long history takes a while: about a second per commit on Windows.
+
+`progress-rollup.sh` puts several projects side by side, one row each, for the folders (or maps) you name:
+
+```bash
+bash plugin/skills/progress/scripts/progress-rollup.sh ~/Code/notes-cli ~/Code/notes-web ~/Code/notes-docs
+```
+
+```text
+PROGRESS ROLL-UP  (3 projects)
+
+project     1 PLAN                       2 DOCS                       3 POTENTIAL
+notes-cli   ███████▒▒▒▒▒  60% 6/10       ███▒▒▒▒▒░░░░  26% 10         ██▒▒▒░░░····  20% 14
+notes-web   ██████▒▒▒▒▒▒  50% 3/6        -                            -
+notes-docs  ██████▒▒▒▒▒▒  50% 2/4        █████▒▒▒▒▒▒▒  40% 3          █████▒▒▒▒▒▒▒  40% 3
+
+TOTAL  3 projects   plan 11/20 tasks (55%)   docs 29% built of 13 items   potential 23% built of 17 items
+1 of 3 projects without a map: only the plan is counted there, by the default rules (checkboxes of
+TODO.md and ROADMAP.md). Run /progress in a project to map it and to read a plan that is not a checkbox list.
+```
+
+- The total adds tasks and size weights across the projects. It does not average their percentages, so a large project counts for more than a small one.
+- A project without `PROGRESS.md` shows only its plan, counted by the default rules; a folder that is not there is reported in its row.
+- A target is a folder or a map (a `.md` file). Other files are skipped, so a glob such as `~/Code/*` is fine, and a project named twice appears once. A map with format problems is named in a note.
+- It only reads, and needs no git. `--width N` and `--ascii` as in the renderer.
 
 Bar 1 rules:
 

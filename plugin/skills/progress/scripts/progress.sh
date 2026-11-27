@@ -45,6 +45,8 @@ while [ $# -gt 0 ]; do
 done
 case "$depth" in ''|*[!0-9]*) echo "progress.sh: --depth needs a number" >&2; exit 2 ;; esac
 case "$width" in ''|*[!0-9]*) echo "progress.sh: --width needs a number" >&2; exit 2 ;; esac
+# Base 10 whatever the leading zeros: "08" is eight, not a broken octal number.
+depth=$((10#$depth)); width=$((10#$width))
 if [ "$width" -lt 8 ] || [ "$width" -gt 80 ]; then echo "progress.sh: --width must be 8 to 80" >&2; exit 2; fi
 if [ "$json" -eq 1 ] && [ "$html" -eq 1 ]; then echo "progress.sh: --json and --html cannot be combined" >&2; exit 2; fi
 
