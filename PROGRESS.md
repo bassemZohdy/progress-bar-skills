@@ -91,8 +91,8 @@
 ### Trend
 
 - [x] **IDEA-005** · M · Progress over time from the git history of the map
-  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh, tests/trials/run.sh
-  - Note: as the agent command /progress --history, the history trial passed 6 of 6 on 2026-11-27
+  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh, tests/trials/run.sh, tests/test-trials.sh
+  - Note: as the agent command /progress --history, the history trial passed 7 of 7 on 2026-11-27, after FIX-012 stopped its comment from reading shares off the cells
   - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
 - [x] **IDEA-006** · M · Roll-up of several projects in one view
   - Source: README.md#the-renderer · Evidence: tests/test-rollup.sh, plugin/skills/progress/scripts/progress-rollup.sh, tests/trials/run.sh
