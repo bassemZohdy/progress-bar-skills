@@ -48,11 +48,27 @@ So that bars 2 and 3 do not jump around between runs, the agent keeps its findin
 
 ## Install
 
+The skill is one folder, `skills/progress`, in the [Agent Skills](https://agentskills.io) format, and this repository is a plugin for the agents that install plugins. Use the row for your agent:
+
+| Agent | Install |
+|---|---|
+| Claude Code | `/plugin install progress-bar-skills --marketplace bassemZohdy/progress-bar-skills` |
+| Codex | `codex plugin marketplace add bassemZohdy/progress-bar-skills`, then `codex plugin add progress-bar-skills@progress-bar-skills` |
+| Gemini CLI | `gemini extensions install https://github.com/bassemZohdy/progress-bar-skills` |
+| GitHub Copilot CLI | `copilot plugin install bassemZohdy/progress-bar-skills` |
+| Any agent that reads skills | `npx skills add bassemZohdy/progress-bar-skills`, or `gh skill install bassemZohdy/progress-bar-skills progress` |
+| Cursor, OpenCode and others, by hand | Copy `skills/progress` into the skills folder the agent reads: `~/.agents/skills/` for Codex, Gemini CLI, Copilot, Cursor and OpenCode, `~/.claude/skills/` for Claude Code |
+
+By hand, for Claude Code:
+
 ```bash
-mkdir -p ~/.claude/skills && cp -r skills/progress ~/.claude/skills/
+git clone https://github.com/bassemZohdy/progress-bar-skills
+mkdir -p ~/.claude/skills && cp -r progress-bar-skills/skills/progress ~/.claude/skills/
 ```
 
-Or as a Claude Code plugin, from a clone: `/plugin marketplace add <path to this repository>`, then `/plugin install progress-bar-skills`.
+- Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
+- In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the arguments of the table below as words.
+- What was tried: the Claude Code and the Codex install, a run of the skill in Codex that printed the bars of the renderer, and the Gemini extension check, each with its own CLI. The Copilot, `npx skills` and `gh skill` commands follow their documentation and were not run here; Cursor reads the same `plugin.json`, and its install was not tried either.
 
 The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is tested with gawk, mawk, busybox awk and BWK awk (the family macOS ships), and it reads files with Windows line endings and paths with spaces.
 

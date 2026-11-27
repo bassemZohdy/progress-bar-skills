@@ -118,6 +118,12 @@ old="$(grep -rn 'plugin' README.md PROGRESS.md LICENSE .claude-plugin skills tes
 if [ -f skills/progress/SKILL.md ] && [ -f .claude-plugin/plugin.json ] && [ ! -e plugin ] && grep -q '"source": "\./"' .claude-plugin/marketplace.json && [ -z "$old" ]; then ok "the plugin is at the root of the repository"
 else bad "the plugin is not at the root of the repository, or a file still names plugin/: $old"; fi
 
+# FEAT-016: the manifests for Claude Code, for the Agent Plugins format and for Gemini CLI agree,
+# the skill keeps to the Agent Skills specification, and the README has an install line per agent.
+pout="$(bash tests/test-package.sh 2>&1)"; prc=$?
+if [ "$prc" -eq 0 ]; then ok "packages (tests/test-package.sh)"; else bad "packages: run bash tests/test-package.sh"; fi
+if printf '%s\n' "$pout" | grep -q '^SKIP'; then echo "SKIP packages: the Gemini extension was not validated (no gemini CLI)"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate .claude-plugin/plugin.json >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi

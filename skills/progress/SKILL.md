@@ -1,7 +1,10 @@
 ---
 name: progress
 description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--html [<path>]] [--history] [--rollup <folder>...] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file, except the status page with --html.
-argument-hint: "[--show] [--prospect [<focus>]] [--html [<path>]] [--history] [--rollup <folder>...] [--check] [--depth N] [--ascii] [--items]"
+license: MIT
+compatibility: Needs bash and awk for the bars (Git Bash on Windows); without them the agent draws the bars by hand. --history also needs git. No network, unless an issue tracker is asked for as the plan.
+metadata:
+  argument-hint: "[--show] [--prospect [<focus>]] [--html [<path>]] [--history] [--rollup <folder>...] [--check] [--depth N] [--ascii] [--items]"
 ---
 
 # /progress
