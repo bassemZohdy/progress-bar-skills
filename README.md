@@ -168,6 +168,15 @@ bash plugin/skills/progress/scripts/progress.sh --html > docs/progress.html
 - Titles and labels from the map and the plan are escaped: markup in them is shown, never run.
 - `/progress --html` writes the page for you (see the skill). `--check` ignores the flag.
 
+`--line` prints the three bars on one line, for a shell prompt, a tmux bar or an editor's status line:
+
+```text
+notes-cli  plan █████▒▒▒ 60% · docs ██▒▒▒░░░ 26% · potential █▒▒░░··· 20%
+```
+
+- Per bar: its cells (8, or `--width N`) and the percentage done or built. A bar with nothing prints a dash, as in `plan - · docs - · potential -`.
+- For any folder it is exactly one line and exit 0, also with no plan and no map, so a prompt does not break on it. A malformed map adds `· map: 3 format problems` to the end of the line. Only bad usage or a missing awk gives exit 2, with nothing on standard output. It runs the renderer once: about half a second in Git Bash on Windows, less elsewhere.
+
 `progress-history.sh`, next to the renderer, shows the three bars over time. It reads the git history, draws the bars from the files as they were in each commit, and prints a row where a number changed:
 
 ```text

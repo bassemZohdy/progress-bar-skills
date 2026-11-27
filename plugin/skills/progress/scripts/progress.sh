@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # progress.sh - render the three progress bars of the progress skill. Read-only: it never writes a file.
-# Usage: bash progress.sh [--check [--strict]] [--ascii] [--items] [--json | --html] [--depth N] [--width N] [PROGRESS.md]
+# Usage: bash progress.sh [--check [--strict]] [--ascii] [--items] [--json | --html | --line] [--depth N] [--width N] [PROGRESS.md]
 #
 #   1 PLAN       counted from the plan sources named on the map's "Plan:" line (checkbox Markdown, and the
 #                [Unreleased] section of a changelog) and from the map's own optional "## Plan" section.
@@ -21,34 +21,39 @@
 # --html     instead of the text, a self-contained HTML page on stdout (no script, nothing loaded): the
 #            three bars, a collapsible row per sub-section and the items behind it, light and dark.
 #            Redirect it to a file: bash progress.sh --html > docs/progress.html
+# --line     instead of the text, one line for a prompt or a status line: the project, then per bar
+#            its cells (8 unless --width says otherwise) and the percentage done or built.
 # Exit codes: 0 ok, 1 --check found a FAIL (with --strict: or a WARN), 2 bad usage or awk could not run.
 # Needs only bash, awk, grep, sed and tr.
 progress_skill_version="0.1.0"
 
-check=0; ascii=0; depth=2; width=24; items=0; json=0; strict=0; html=0; ledger=""
+check=0; ascii=0; depth=2; width=""; items=0; json=0; strict=0; html=0; line=0; ledger=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) echo "progress.sh $progress_skill_version"; exit 0 ;;
-    -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --check) check=1 ;;
     --ascii) ascii=1 ;;
     --items) items=1 ;;
     --json) json=1 ;;
     --strict) strict=1 ;;
     --html) html=1 ;;
+    --line) line=1 ;;
     --depth) shift; depth="${1:-}" ;;
-    --width) shift; width="${1:-}" ;;
+    --width) shift; width="${1:-missing}" ;;
     -*) echo "progress.sh: unknown option $1" >&2; exit 2 ;;
     *) ledger="$1" ;;
   esac
   shift
 done
+# Without --width a bar has 24 cells, and 8 on the one line of --line.
+if [ -z "$width" ]; then if [ "$line" -eq 1 ]; then width=8; else width=24; fi; fi
 case "$depth" in ''|*[!0-9]*) echo "progress.sh: --depth needs a number" >&2; exit 2 ;; esac
 case "$width" in ''|*[!0-9]*) echo "progress.sh: --width needs a number" >&2; exit 2 ;; esac
 # Base 10 whatever the leading zeros: "08" is eight, not a broken octal number.
 depth=$((10#$depth)); width=$((10#$width))
 if [ "$width" -lt 8 ] || [ "$width" -gt 80 ]; then echo "progress.sh: --width must be 8 to 80" >&2; exit 2; fi
-if [ "$json" -eq 1 ] && [ "$html" -eq 1 ]; then echo "progress.sh: --json and --html cannot be combined" >&2; exit 2; fi
+if [ $((json + html + line)) -gt 1 ]; then echo "progress.sh: --json, --html and --line cannot be combined" >&2; exit 2; fi
 
 ledger="${ledger:-PROGRESS.md}"
 root="$(dirname "$ledger")"
@@ -100,7 +105,7 @@ else g1='█'; g2='▒'; g3='░'; g4='·'; ell='…'; fi
 # Free text reaches awk through the environment: -v would read a backslash in a Windows path as an escape.
 out="$(LC_ALL=C P_PROJECT="$project" P_LOOKED="$looked" P_LEDGER="$ledger" \
   awk -v G1="$g1" -v G2="$g2" -v G3="$g3" -v G4="$g4" -v ELL="$ell" -v MID='·' \
-  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v JSON="$json" -v HTML="$html" -v NSRC="$nsrc" '
+  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v JSON="$json" -v HTML="$html" -v LINE="$line" -v NSRC="$nsrc" '
 function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
 function rep(s, n,    r) { r = ""; while (n-- > 0) r = r s; return r }
 # Display length: bytes that are not UTF-8 continuation bytes (awk runs in the C locale).
@@ -558,6 +563,22 @@ END {
   }
 
   jname[1] = "plan"; jname[2] = "docs"; jname[3] = "potential"
+  # --line: the project, then per bar its name, its cells and the percentage done or built; a dash
+  # for a bar with nothing (no plan, no map, an empty map).
+  if (LINE) {
+    out = PROJECT " "
+    for (b = 1; b <= 3; b++) {
+      n = setv(b, "")
+      total = v[1] + v[2] + (b > 1 ? v[3] : 0) + (b == 3 ? v[4] : 0)
+      if (total == 0 || (b > 1 && !hasledger)) seg = jname[b] " -"
+      else { bar = barstr(b, ""); alloc(n, 100, 1); seg = jname[b] " " bar " " c[1] "%" }
+      out = out (b == 1 ? " " : " " MID " ") seg
+    }
+    # Still one line: a malformed map is said in a few words at its end.
+    if (fails > 0) out = out " " MID " map: " fails " format " (fails == 1 ? "problem" : "problems")
+    print out
+    exit 0
+  }
   if (HTML) {
     htitle[1] = "Plan"; htitle[2] = "Docs"; htitle[3] = "Potential"
     hq[1] = "How much of the current plan is done? Counted in tasks."
