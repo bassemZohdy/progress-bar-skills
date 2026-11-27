@@ -55,6 +55,12 @@ if grep -q "\"version\": \"$v\"" plugin/.claude-plugin/plugin.json; then ok "ver
 for code in C1 C2 C3 C4 C5 C6 C7 W1 W2 W3 W4; do grep -q "$code" "$S" || bad "check $code missing from script"; done
 for code in W1 W3; do grep -q "$code" plugin/skills/progress/SKILL.md || bad "SKILL.md no longer mentions $code"; done
 
+# FEAT-001: a GitHub issue list becomes the Plan section of a map (its own script, counted as one case here).
+if bash tests/test-issues.sh >/dev/null 2>&1; then ok "issues-to-plan (tests/test-issues.sh)"; else bad "issues-to-plan: run bash tests/test-issues.sh"; fi
+v2="$(bash plugin/skills/progress/scripts/issues-to-plan.sh --version | sed "s/^issues-to-plan.sh //")"
+if [ "$v2" = "$v" ]; then ok "issues-to-plan.sh version $v2 matches"; else bad "issues-to-plan.sh version $v2 differs from $v"; fi
+if tr -d "\r" < plugin/skills/progress/scripts/issues-to-plan.sh | cmp -s - plugin/skills/progress/scripts/issues-to-plan.sh; then ok "no CR in issues-to-plan.sh"; else bad "CR byte in issues-to-plan.sh"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin >/dev/null 2>&1 && claude plugin validate . >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
