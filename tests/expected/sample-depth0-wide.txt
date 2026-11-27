@@ -1,0 +1,10 @@
+PROGRESS  sample  (map updated 2026-11-20)
+
+1 PLAN        ████████████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   60%  6/10 tasks done · 1 active · 1 blocked
+
+2 DOCS        ██████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░   26% built · 37% planned · 37% not planned · 10 items
+
+3 POTENTIAL   ████████▒▒▒▒▒▒▒▒▒▒░░░░░░░░░·············   20% built · 23% planned · 23% not planned · 34% not documented · 14 items
+
+█ done or built   ▒ planned   ░ documented, not planned   · prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.

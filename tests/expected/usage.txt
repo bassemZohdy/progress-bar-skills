@@ -1,0 +1,1 @@
+progress.sh: unknown option --bogus

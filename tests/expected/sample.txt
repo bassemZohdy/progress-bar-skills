@@ -1,0 +1,25 @@
+PROGRESS  sample  (map updated 2026-11-20)
+
+1 PLAN                        ██████████████▒▒▒▒▒▒▒▒▒▒   60%  6/10 tasks done · 1 active · 1 blocked
+  sync                        ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   33%  1/3 · 1 active
+    FEAT-004 Sync notes bet…  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   33%  1/3 · 1 active
+  main                        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0/2 · 1 blocked
+  shipped (unreleased)        ████████████████████████  100%  5/5
+
+2 DOCS                        ██████▒▒▒▒▒▒▒▒▒░░░░░░░░░   26% built · 37% planned · 37% not planned · 10 items
+  Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
+  Search                      ████████████████░░░░░░░░   67%  1 built · 1 not planned
+  Sync                        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░    0%  0 built · 2 planned · 1 not planned
+    Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
+  Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
+
+3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 23% planned · 23% not planned · 34% not documented · 14 items
+  Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
+  Search                      ████████░░░░············   33%  1 built · 1 not planned · 1 prospect
+  Sync                        ▒▒▒▒▒▒▒▒▒░░░░░░·········    0%  0 built · 2 planned · 1 not planned · 1 prospect
+    Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
+  Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
+  Integrations                ████████················   33%  1 built · 1 prospect
+
+█ done or built   ▒ planned   ░ documented, not planned   · prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.

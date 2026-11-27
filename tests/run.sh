@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Tests for plugin/skills/progress/scripts/progress.sh. Run from anywhere: bash tests/run.sh
+# Each case compares the script's output (and exit code) with a file in tests/expected.
+# UPDATE=1 bash tests/run.sh rewrites the expected files: read the diff before committing it.
+cd "$(dirname "$0")/.." || exit 2
+S=plugin/skills/progress/scripts/progress.sh
+F=tests/fixtures
+pass=0; failed=0
+
+ok() { pass=$((pass + 1)); echo "ok   $1"; }
+bad() { failed=$((failed + 1)); echo "FAIL $1"; }
+
+# case <name> <expected exit code> <args...>
+case_() {
+  local name="$1" want="$2"; shift 2
+  local got rc
+  got="$(bash "$S" "$@" 2>&1)"; rc=$?
+  if [ "${UPDATE:-0}" = "1" ]; then printf '%s\n' "$got" > "tests/expected/$name.txt"; fi
+  if [ "$rc" -ne "$want" ]; then bad "$name: exit $rc, expected $want"; return; fi
+  if [ "$got" = "$(cat "tests/expected/$name.txt" 2>/dev/null)" ]; then ok "$name"
+  else bad "$name: output differs"; diff <(printf '%s\n' "$got") "tests/expected/$name.txt" | head -20; fi
+}
+
+case_ sample 0 "$F/sample/PROGRESS.md"
+case_ sample-ascii-depth1 0 --ascii --depth 1 "$F/sample/PROGRESS.md"
+case_ sample-depth0-wide 0 --depth 0 --width 40 "$F/sample/PROGRESS.md"
+case_ sample-check 0 --check "$F/sample/PROGRESS.md"
+case_ bad-check 1 --check "$F/bad/PROGRESS.md"
+case_ bad-bars 0 --ascii "$F/bad/PROGRESS.md"
+case_ snapshot 0 --ascii "$F/snapshot/PROGRESS.md"
+case_ snapshot-check 0 --check "$F/snapshot/PROGRESS.md"
+case_ roadmap-no-map 0 --ascii --depth 3 "$F/roadmap/PROGRESS.md"
+case_ no-map-check 1 --check "$F/roadmap/PROGRESS.md"
+case_ usage 2 --bogus
+
+# CRLF input gives the same bars as LF input.
+tmp="$(mktemp -d)"
+cp -r "$F/sample" "$tmp/sample"
+for f in PROGRESS.md TODO.md CHANGELOG.md; do sed 's/$/\r/' "$F/sample/$f" > "$tmp/sample/$f"; done
+if [ "$(bash "$S" "$tmp/sample/PROGRESS.md")" = "$(cat tests/expected/sample.txt)" ]; then ok "crlf input"; else bad "crlf input"; fi
+# A path with a space works.
+mkdir -p "$tmp/my project" && cp -r "$F/sample/." "$tmp/my project/"
+if bash "$S" "$tmp/my project/PROGRESS.md" | grep -q '6/10 tasks done'; then ok "path with a space"; else bad "path with a space"; fi
+# The script never writes into the project.
+before="$(cd "$tmp/sample" && ls -lR | cksum)"
+bash "$S" "$tmp/sample/PROGRESS.md" >/dev/null; bash "$S" --check "$tmp/sample/PROGRESS.md" >/dev/null
+if [ "$before" = "$(cd "$tmp/sample" && ls -lR | cksum)" ]; then ok "read-only"; else bad "read-only"; fi
+rm -rf "$tmp"
+
+# The script holds no carriage return and its version matches the plugin manifest.
+if grep -q $'\r' "$S"; then bad "CR byte in $S"; else ok "no CR in script"; fi
+v="$(bash "$S" --version | sed 's/^progress.sh //')"
+if grep -q "\"version\": \"$v\"" plugin/.claude-plugin/plugin.json; then ok "version $v matches the manifest"; else bad "version $v differs from plugin.json"; fi
+# Every marker and check code the skill documents exists in the script.
+for code in C1 C2 C3 C4 C5 C6 C7 W1 W2 W3 W4; do grep -q "$code" "$S" || bad "check $code missing from script"; done
+for code in W1 W3; do grep -q "$code" plugin/skills/progress/SKILL.md || bad "SKILL.md no longer mentions $code"; done
+
+# The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
+if command -v claude >/dev/null 2>&1; then
+  if claude plugin validate plugin >/dev/null 2>&1 && claude plugin validate . >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
+else
+  echo "SKIP plugin manifests validate (no claude CLI)"
+fi
+
+echo "$pass passed, $failed failed"
+[ "$failed" -eq 0 ]

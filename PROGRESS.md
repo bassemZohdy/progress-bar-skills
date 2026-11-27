@@ -1,0 +1,104 @@
+# Progress Map
+
+- Plan: none
+- Docs: README.md, plugin/skills/progress/SKILL.md
+- Updated: 2026-11-27
+
+## 📚 Documented
+
+### Bars
+
+- [x] **DOC-001** · M · Bar 1 counts leaf tasks live from checkbox plan files
+  - Source: README.md#the-renderer · Evidence: plugin/skills/progress/scripts/progress.sh, tests/expected/sample.txt
+- [x] **DOC-002** · S · Plan sub-sections by lane or heading, then root tasks with children
+  - Source: README.md#the-renderer · Evidence: tests/expected/sample.txt, tests/expected/roadmap-no-map.txt
+- [x] **DOC-003** · S · Unreleased changelog entries count as finished tasks
+  - Source: README.md#the-renderer · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
+- [x] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
+  - Source: README.md#the-renderer · Evidence: tests/fixtures/snapshot/PROGRESS.md, tests/expected/snapshot.txt
+- [x] **DOC-005** · M · Bar 2 shows built, planned and not planned capabilities, weighted by size
+  - Source: README.md#the-capability-map · Evidence: plugin/skills/progress/scripts/progress.sh, tests/expected/sample.txt
+- [x] **DOC-006** · M · Bar 3 adds prospects and merges an area named under both sections
+  - Source: README.md#the-capability-map · Evidence: plugin/skills/progress/scripts/progress.sh, tests/expected/sample.txt
+- [x] **DOC-007** · S · Nested sub-sections with --depth and ASCII bars with --ascii
+  - Source: README.md#use · Evidence: tests/expected/sample-ascii-depth1.txt, tests/expected/sample-depth0-wide.txt
+- [x] **DOC-008** · S · The renderer runs without the agent, read-only, with only bash and awk
+  - Source: README.md#the-renderer · Evidence: tests/run.sh
+
+- [x] **IDEA-010** · S · Same bars for Windows line endings and for paths with spaces
+  - Source: README.md#install · Evidence: tests/run.sh
+  - Why: the script strips carriage returns and passes paths through the environment
+- [x] **DOC-020** · S · Runs on gawk, mawk, busybox awk and BWK awk
+  - Source: README.md#install · Evidence: tests/run.sh, plugin/skills/progress/scripts/progress.sh
+  - Note: the suite was run by hand under each awk in containers, not in CI
+
+### Map
+
+- [x] **DOC-009** · M · Capability map in PROGRESS.md with stages, permanent IDs, sizes and cited sources
+  - Source: README.md#the-capability-map · Evidence: plugin/skills/progress/scripts/progress.sh, tests/fixtures/sample/PROGRESS.md
+- [x] **DOC-010** · M · Format check with seven failure codes and four warning codes
+  - Source: README.md#the-renderer · Evidence: tests/expected/bad-check.txt, tests/fixtures/bad/PROGRESS.md
+- [x] **DOC-011** · S · A dropped item stays in the file and counts nowhere
+  - Source: README.md#the-capability-map · Evidence: tests/fixtures/sample/PROGRESS.md, tests/expected/sample.txt
+
+### Analysis
+
+- [x] **DOC-012** · L · First analysis extracts capabilities from the docs, verifies them against code and plan, writes the map and reports
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/SKILL.md, PROGRESS.md
+- [x] **DOC-013** · M · Prospect pass proposes undocumented capabilities, each anchored in the repository
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/SKILL.md, PROGRESS.md
+- [x] **DOC-014** · S · --show renders the current files without analysis or writing
+  - Source: README.md#use · Evidence: plugin/skills/progress/SKILL.md, plugin/skills/progress/scripts/progress.sh
+- [x] **DOC-015** · M · A later run updates the map in place and moves items between stages as the evidence changes
+  - Source: README.md#how-honest-each-bar-is · Evidence: PROGRESS.md
+  - Note: exercised once, by the author on this repository on 2026-11-27, not yet by a cold agent
+- [ ] **DOC-016** · S · --prospect adds new prospects, optionally about one theme
+  - Source: README.md#use
+  - Note: written, unverified
+- [ ] **DOC-017** · S · An issue tracker as the plan source, on request
+  - Source: plugin/skills/progress/SKILL.md#steps
+  - Note: one sentence, with no rule for how a tracker is read or transcribed
+- [ ] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
+  - Source: plugin/skills/progress/SKILL.md#bars-without-the-script
+  - Note: written, unverified
+
+### Distribution
+
+- [x] **DOC-019** · S · Install as a Claude Code plugin from the marketplace manifest
+  - Source: README.md#install · Evidence: tests/run.sh, plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json
+  - Note: both manifests pass claude plugin validate; never installed through a marketplace
+
+## 🔭 Prospects
+
+### Output
+
+- [?] **IDEA-001** · M · HTML status page with the three bars and the items behind them
+  - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
+- [?] **IDEA-002** · S · JSON output for badges and dashboards
+  - Why: the per-section counters in progress.sh (WT_, N_) hold every number a consumer needs
+- [?] **IDEA-003** · S · List the items under each sub-section
+  - Why: the renderer parses every item title (ititle) and never prints one
+- [?] **IDEA-004** · S · One-line mode for a status line or a README badge
+  - Why: alloc in progress.sh already draws a bar at any width down to 8 cells
+
+### Trend
+
+- [?] **IDEA-005** · M · Progress over time from the git history of the map
+  - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
+- [?] **IDEA-006** · M · Roll-up of several projects in one view
+  - Why: progress.sh takes the path of any map and prints one self-contained block per project
+
+### Map
+
+- [?] **IDEA-007** · S · Strict check for CI that fails on stale evidence
+  - Why: --check already exits 1 on a FAIL and finds missing evidence paths (W1) and finished plan items (W3)
+
+### Integrations
+
+- [?] **IDEA-008** · M · Promote a not-planned item into the backlog in one step
+  - Why: every Documented item carries a Source and a size, the fields a todo-skills task takes as Ref and size, while SKILL.md step 7 only names the command
+
+### Distribution
+
+- [?] **IDEA-009** · S · Packages for other agents such as Codex
+  - Why: the skill is one Markdown file and one bash script, and plugin/ holds only a Claude manifest

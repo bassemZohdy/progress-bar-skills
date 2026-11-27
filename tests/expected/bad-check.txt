@@ -1,0 +1,14 @@
+WARN W4: plan source not found: MISSING.md
+WARN W1: DOC-001: path not found: README.md
+FAIL C4: DOC-001: a built item needs Evidence:
+FAIL C5: DOC-002: a planned item needs Plan:
+FAIL C3: DOC-003: a documented item needs Source:
+FAIL C2: DOC-004: [?] belongs under Prospects; a documented item without a plan is [ ]
+FAIL C2: DOC-005: unknown marker [z] (use x, >, space, ? or -)
+FAIL C1: DOC-001: duplicate ID (lines 7 and 16)
+FAIL C1: line 18: item has no **ID**
+WARN W3: DOC-006: every plan item it names is finished (FEAT-001); verify and mark it [x]
+WARN W2: DOC-007: Plan: FEAT-099 is not in the plan sources
+FAIL C6: IDEA-001: a prospect needs Why:
+FAIL C1: PROSPECT-1: an ID is DOC-NNN or IDEA-NNN, three digits or more
+check: failed (11 map items, 2 plan tasks, 7 cited paths)

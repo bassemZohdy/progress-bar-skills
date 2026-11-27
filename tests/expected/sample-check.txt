@@ -1,0 +1,1 @@
+check: ok (15 map items, 10 plan tasks, 15 cited paths)

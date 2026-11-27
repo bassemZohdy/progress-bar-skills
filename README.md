@@ -1,0 +1,133 @@
+# progress-bar-skills
+
+A skill that lets a coding agent analyse a project and show how far it is, as three progress bars with sub-sections. Each bar looks at a wider horizon than the one before:
+
+| Bar | Question it answers | Where the numbers come from |
+|---|---|---|
+| **1 PLAN** | How much of the current plan is done? | Counted live from the plan files: a `TODO.md` task tree, a roadmap, the `[Unreleased]` section of the changelog |
+| **2 DOCS** | How much of what the documentation describes is built, planned, or **not planned yet**? | The agent reads the docs, extracts capabilities and verifies each against the code and the plan |
+| **3 POTENTIAL** | How much could the project achieve, and how much of that is **not documented yet**? | The documented capabilities plus prospects the agent proposes, each anchored in something the repository already has |
+
+```text
+PROGRESS  notes-cli  (map updated 2026-11-20)
+
+1 PLAN                        ██████████████▒▒▒▒▒▒▒▒▒▒   60%  6/10 tasks done · 1 active · 1 blocked
+  sync                        ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   33%  1/3 · 1 active
+    FEAT-004 Sync notes bet…  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   33%  1/3 · 1 active
+  main                        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0/2 · 1 blocked
+  shipped (unreleased)        ████████████████████████  100%  5/5
+
+2 DOCS                        ██████▒▒▒▒▒▒▒▒▒░░░░░░░░░   26% built · 37% planned · 37% not planned · 10 items
+  Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
+  Search                      ████████████████░░░░░░░░   67%  1 built · 1 not planned
+  Sync                        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░    0%  0 built · 2 planned · 1 not planned
+    Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
+  Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
+
+3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 23% planned · 23% not planned · 34% not documented · 14 items
+  Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
+  Search                      ████████░░░░············   33%  1 built · 1 not planned · 1 prospect
+  Sync                        ▒▒▒▒▒▒▒▒▒░░░░░░·········    0%  0 built · 2 planned · 1 not planned · 1 prospect
+    Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
+  Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
+  Integrations                ████████················   33%  1 built · 1 prospect
+
+█ done or built   ▒ planned   ░ documented, not planned   · prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.
+```
+
+The output above is the test fixture in `tests/fixtures/sample`.
+
+## How honest each bar is
+
+- **Bar 1 is a count.** The script reads the checkboxes; the agent does not estimate anything.
+- **Bar 2 is an extraction.** Every item cites the document it comes from, and a built item cites the code that proves it. You can check each line.
+- **Bar 3 is an estimate.** Its size is the agent's judgment of what the project could become. Every prospect must name what in the repository makes it feasible, and you can drop any of them.
+
+So that bars 2 and 3 do not jump around between runs, the agent keeps its findings in one Markdown file in your project, `PROGRESS.md` (the capability map). Later runs update that file instead of starting over: items keep their IDs, move from prospect to documented to planned to built as the evidence changes, and an item you mark `[-]` stays dropped.
+
+## Install
+
+```bash
+mkdir -p ~/.claude/skills && cp -r plugin/skills/progress ~/.claude/skills/
+```
+
+Or as a Claude Code plugin, from a clone: `/plugin marketplace add <path to this repository>`, then `/plugin install progress-bar-skills`.
+
+The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is tested with gawk, mawk, busybox awk and BWK awk (the family macOS ships), and it reads files with Windows line endings and paths with spaces.
+
+## Use
+
+| Call | Does |
+|---|---|
+| `/progress` | Analyse the project, create or update `PROGRESS.md`, show the bars and a short report |
+| `/progress --show` | Show the bars from the current files, without analysis and without writing |
+| `/progress --prospect [<focus>]` | Also look for new prospects, optionally about one theme |
+| `/progress --check` | Check the format of `PROGRESS.md` |
+| `--depth N`, `--ascii` | Levels of sub-sections (default 2); ASCII bars |
+
+The skill writes only `PROGRESS.md`. It never edits the plan, the docs or code, never commits, and uses no network.
+
+## The capability map
+
+```markdown
+# Progress Map
+
+- Plan: TODO.md, CHANGELOG.md
+- Docs: README.md, docs/
+- Updated: 2026-11-27
+
+## 📚 Documented
+
+### Sync
+
+- [x] **DOC-001** · M · Sync notes between two devices
+  - Source: docs/sync.md#overview · Evidence: src/sync/client.ts, tests/sync.test.ts
+- [>] **DOC-002** · L · Merge concurrent edits without losing text
+  - Source: docs/sync.md#conflicts · Plan: FEAT-004.2
+- [ ] **DOC-003** · L · End-to-end encryption of synced notes
+  - Source: docs/sync.md#encryption
+
+## 🔭 Prospects
+
+### Sync
+
+- [?] **IDEA-001** · XL · Shared notebooks for teams
+  - Why: the change log (src/sync/log.ts) already records an author for every edit
+```
+
+| Marker | Stage | Counts in |
+|---|---|---|
+| `[x]` | Built: the code exists and something shows it works | Bars 2 and 3 |
+| `[>]` | Planned: an open plan item covers it | Bars 2 and 3 |
+| `[ ]` | Documented, not planned | Bars 2 and 3 |
+| `[?]` | Prospect: in no document yet | Bar 3 |
+| `[-]` | Dropped: kept so it is not proposed again | Nowhere |
+
+`###` headings are the sub-sections, deeper headings nest inside them, and the same heading under both sections is one sub-section of bar 3. Sizes weigh the bars: `S` 1, `M` 2, `L` 3, `XL` 5. You can edit the file by hand: change a size, drop an item, move it to another area. The full rules are in [plugin/skills/progress/SKILL.md](plugin/skills/progress/SKILL.md).
+
+## The renderer
+
+`plugin/skills/progress/scripts/progress.sh` draws the bars and is read-only. It works without the agent:
+
+```bash
+bash plugin/skills/progress/scripts/progress.sh                 # PROGRESS.md in the current folder
+bash plugin/skills/progress/scripts/progress.sh --check         # FAIL and WARN lines for the map
+bash plugin/skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRESS.md
+```
+
+Bar 1 rules:
+
+- A task is a Markdown checkbox, and only leaf tasks count (a checkbox without checkbox children). `[x]` is done, `[/]` active, `[!]` blocked, `[-]` cancelled and not counted, anything else open. Checkboxes inside code fences are ignored.
+- Sub-sections are the lanes of a [todo-skills](https://github.com/bassemZohdy/todo-skills) backlog (`Lane:`), otherwise the heading above the task; below them come the root tasks that have children.
+- In a changelog, each entry of `## [Unreleased]` counts as one finished task, or as the leaf IDs after its `Includes:`. Released sections are not counted: the bar is about the current cycle.
+- The files come from the map's `Plan:` line. Without one: `TODO.md` and `ROADMAP.md`, plus `CHANGELOG.md` for a todo-skills backlog.
+- A plan that is not a checkbox list (a ledger with `status:` fields, a table, a tracker export) is transcribed by the agent into a `## Plan` section of `PROGRESS.md`, with `Plan: none` on the header line. The script counts that section the same way; the agent rewrites it from the plan on every `/progress` run.
+
+Check codes: `C1` missing or duplicate ID, `C2` wrong marker, `C3` documented item without `Source:`, `C4` built item without `Evidence:`, `C5` planned item without `Plan:`, `C6` prospect without `Why:`, `C7` missing section; warnings `W1` a cited path does not exist, `W2` a `Plan:` ID that is in no plan source, `W3` a planned item whose plan items are all finished, `W4` a missing plan source.
+
+## Tests
+
+```bash
+bash tests/run.sh
+```

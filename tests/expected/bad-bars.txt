@@ -1,0 +1,14 @@
+PROGRESS  bad
+
+1 PLAN        ############============   50%  1/2 tasks done
+  TODO.md     ############============   50%  1/2
+
+2 DOCS        ###=========------------   13% built · 37% planned · 50% not planned · 8 items
+  General     ###=========------------   13%  1 built · 3 planned · 4 not planned
+
+3 POTENTIAL   ##=======----------.....   10% built · 30% planned · 40% not planned · 20% not documented · 10 items
+  General     ##=======----------.....   10%  1 built · 3 planned · 4 not planned · 2 prospects
+
+# done or built   = planned   - documented, not planned   . prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.
+The map has 9 format problems: run progress.sh --check

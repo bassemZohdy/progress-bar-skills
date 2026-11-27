@@ -1,0 +1,14 @@
+PROGRESS  roadmap
+
+1 PLAN        ############============   50%  3/6 tasks done
+  v1.0        ################========   67%  2/3
+    Printer   ############============   50%  1/2
+  v1.1        ########================   33%  1/3
+    Plugins   ############============   50%  1/2
+
+2 DOCS        not analysed yet: tests/fixtures/roadmap/PROGRESS.md is missing, run /progress
+
+3 POTENTIAL   not analysed yet: tests/fixtures/roadmap/PROGRESS.md is missing, run /progress
+
+# done or built   = planned   - documented, not planned   . prospect, not documented
+Plan counts tasks. Docs and Potential count capabilities weighted by size (S 1, M 2, L 3, XL 5). Potential is an estimate.
