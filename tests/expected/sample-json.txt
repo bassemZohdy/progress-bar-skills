@@ -1,0 +1,27 @@
+{
+  "project": "sample",
+  "updated": "2026-11-20",
+  "bars": [
+    {"id":1,"name":"plan","unit":"task","state":"ok","count":{"done":6,"active":1,"blocked":1,"open":2},"percent":{"done":60,"not_done":40},"sections":[
+      {"path":["sync"],"count":{"done":1,"active":1,"blocked":0,"open":1},"percent":{"done":33,"not_done":67}},
+      {"path":["sync","FEAT-004 Sync notes between devices"],"count":{"done":1,"active":1,"blocked":0,"open":1},"percent":{"done":33,"not_done":67}},
+      {"path":["main"],"count":{"done":0,"active":0,"blocked":1,"open":1},"percent":{"done":0,"not_done":100}},
+      {"path":["shipped (unreleased)"],"count":{"done":5,"active":0,"blocked":0,"open":0},"percent":{"done":100,"not_done":0}}
+    ]},
+    {"id":2,"name":"docs","unit":"capability","state":"ok","count":{"built":3,"planned":3,"not_planned":4},"weight":{"built":5,"planned":7,"not_planned":7},"percent":{"built":26,"planned":37,"not_planned":37},"sections":[
+      {"path":["Notes"],"count":{"built":2,"planned":0,"not_planned":1},"weight":{"built":3,"planned":0,"not_planned":2},"percent":{"built":60,"planned":0,"not_planned":40}},
+      {"path":["Search"],"count":{"built":1,"planned":0,"not_planned":1},"weight":{"built":2,"planned":0,"not_planned":1},"percent":{"built":67,"planned":0,"not_planned":33}},
+      {"path":["Sync"],"count":{"built":0,"planned":2,"not_planned":1},"weight":{"built":0,"planned":5,"not_planned":3},"percent":{"built":0,"planned":63,"not_planned":37}},
+      {"path":["Sync","Conflicts"],"count":{"built":0,"planned":1,"not_planned":0},"weight":{"built":0,"planned":2,"not_planned":0},"percent":{"built":0,"planned":100,"not_planned":0}},
+      {"path":["Export"],"count":{"built":0,"planned":1,"not_planned":1},"weight":{"built":0,"planned":2,"not_planned":1},"percent":{"built":0,"planned":67,"not_planned":33}}
+    ]},
+    {"id":3,"name":"potential","unit":"capability","state":"ok","count":{"built":4,"planned":3,"not_planned":4,"not_documented":3},"weight":{"built":6,"planned":7,"not_planned":7,"not_documented":10},"percent":{"built":20,"planned":24,"not_planned":23,"not_documented":33},"sections":[
+      {"path":["Notes"],"count":{"built":2,"planned":0,"not_planned":1,"not_documented":0},"weight":{"built":3,"planned":0,"not_planned":2,"not_documented":0},"percent":{"built":60,"planned":0,"not_planned":40,"not_documented":0}},
+      {"path":["Search"],"count":{"built":1,"planned":0,"not_planned":1,"not_documented":1},"weight":{"built":2,"planned":0,"not_planned":1,"not_documented":3},"percent":{"built":33,"planned":0,"not_planned":17,"not_documented":50}},
+      {"path":["Sync"],"count":{"built":0,"planned":2,"not_planned":1,"not_documented":1},"weight":{"built":0,"planned":5,"not_planned":3,"not_documented":5},"percent":{"built":0,"planned":39,"not_planned":23,"not_documented":38}},
+      {"path":["Sync","Conflicts"],"count":{"built":0,"planned":1,"not_planned":0,"not_documented":0},"weight":{"built":0,"planned":2,"not_planned":0,"not_documented":0},"percent":{"built":0,"planned":100,"not_planned":0,"not_documented":0}},
+      {"path":["Export"],"count":{"built":0,"planned":1,"not_planned":1,"not_documented":0},"weight":{"built":0,"planned":2,"not_planned":1,"not_documented":0},"percent":{"built":0,"planned":67,"not_planned":33,"not_documented":0}},
+      {"path":["Integrations"],"count":{"built":1,"planned":0,"not_planned":0,"not_documented":1},"weight":{"built":1,"planned":0,"not_planned":0,"not_documented":2},"percent":{"built":33,"planned":0,"not_planned":0,"not_documented":67}}
+    ]}
+  ]
+}
