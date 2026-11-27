@@ -134,4 +134,18 @@ The map is the memory that keeps bars 2 and 3 comparable between runs. Change it
 
 ## Bars without the script
 
-When bash or awk is missing, apply the same rules by hand and say that you did: a bar is 24 cells; each stage gets cells in proportion to its weight (`█` done or built, `▒` planned, `░` documented and not planned, `·` prospect), every stage that is not empty keeps at least one cell, and the percentages add up to 100. Bar 1 counts leaf tasks: a checkbox without checkbox children, `[x]` done, `[/]` active, `[!]` blocked, `[-]` cancelled and not counted, anything else open; checkboxes inside code fences are ignored; each `[Unreleased]` changelog entry counts as one finished task, or as the leaf IDs after its `Includes:`. Sub-sections of bar 1 are lanes (`Lane:`), else the heading above the task, then the root tasks that have children.
+When bash or awk is missing, apply the same rules by hand and say that you did. Print one row per bar and sub-section in the script's layout, the bar as one unbroken run of cells:
+
+```text
+1 PLAN       ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒   45%  9/20 tasks done
+2 DOCS       ████████████▒▒▒▒▒░░░░░░░   50% built · 19% planned · 31% not planned · 4 items
+3 POTENTIAL  ████████▒▒▒░░░░░········   33% built · 13% planned · 21% not planned · 33% not documented · 6 items
+```
+
+(An example with made-up numbers: weights 8, 3 and 5 in bar 2, plus 8 of prospects in bar 3.)
+
+- A bar is 24 cells, in stage order: `█` done or built, `▒` planned (in bar 1: every task not done), `░` documented and not planned, `·` prospect.
+- Cells: each stage's share is its weight × 24 ÷ the total weight (bar 1: task counts; bars 2 and 3: sizes S 1, M 2, L 3, XL 5, no size 2). Round every share down, then hand out the cells still missing one at a time to the stages with the largest remainders, the earlier stage on a tie. A stage that is not empty and got no cell takes one from the stage with the most (the earlier one on a tie).
+- Percentages: the same calculation with 100 in place of 24, so they add up to 100.
+
+Bar 1 counts leaf tasks: a checkbox without checkbox children, `[x]` done, `[/]` active, `[!]` blocked, `[-]` cancelled and not counted, anything else open; checkboxes inside code fences are ignored; each `[Unreleased]` changelog entry counts as one finished task, or as the leaf IDs after its `Includes:`. Sub-sections of bar 1 are lanes (`Lane:`), else the heading above the task, then the root tasks that have children.

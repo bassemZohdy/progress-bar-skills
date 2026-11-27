@@ -204,7 +204,8 @@ function alloc(n, cells, minone,    i, sum, used, bi, bf, k) {
   for (i = 1; i <= n; i++) { q[i] = v[i] * cells / sum; c[i] = int(q[i] + 0.0000001); fr[i] = q[i] - c[i]; used += c[i] }
   while (used < cells) {
     bi = 0; bf = -2
-    for (i = 1; i <= n; i++) if (fr[i] > bf) { bf = fr[i]; bi = i }
+    # Largest remainder first; on a tie the earlier stage, whatever the floating point noise says.
+    for (i = 1; i <= n; i++) if (fr[i] > bf + 0.000001) { bf = fr[i]; bi = i }
     c[bi]++; fr[bi] = -1; used++
   }
   if (minone) for (i = 1; i <= n; i++) if (v[i] > 0 && c[i] == 0) {
