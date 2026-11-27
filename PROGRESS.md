@@ -84,6 +84,12 @@
   - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh
   - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
 
+### Trend
+
+- [x] **IDEA-005** · M · Progress over time from the git history of the map
+  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh
+  - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
+
 ## 🔭 Prospects
 
 ### Output
@@ -93,8 +99,6 @@
 
 ### Trend
 
-- [?] **IDEA-005** · M · Progress over time from the git history of the map
-  - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
 - [?] **IDEA-006** · M · Roll-up of several projects in one view
   - Why: progress.sh takes the path of any map and prints one self-contained block per project
 
