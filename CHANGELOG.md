@@ -27,4 +27,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **FIX-014** (fix): After a failed render the agent tried to get the status page another way, from the real renderer behind the failing one: the skill now says to report the error and stop, and the htmlfail trial leaves that way open so that taking it fails the trial. Ref: plugin/skills/progress/SKILL.md#the-status-page---html. From: TASK-013. Validated: `bash tests/trials/run.sh htmlfail`. Docs: updated README.md.
 - **FIX-012** (fix): The comment lines of /progress --history claimed a change of the planned share that the numbers do not show: tell the agent to comment only on what the rows print. Ref: plugin/skills/progress/SKILL.md. From: TASK-011. Validated: `bash tests/trials/run.sh history`. Docs: updated README.md.
