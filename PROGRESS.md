@@ -89,6 +89,9 @@
 - [x] **IDEA-005** · M · Progress over time from the git history of the map
   - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh
   - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
+- [x] **IDEA-006** · M · Roll-up of several projects in one view
+  - Source: README.md#the-renderer · Evidence: tests/test-rollup.sh, plugin/skills/progress/scripts/progress-rollup.sh
+  - Why: progress.sh takes the path of any map and prints one self-contained block per project
 
 ## 🔭 Prospects
 
@@ -96,11 +99,6 @@
 
 - [?] **IDEA-004** · S · One-line mode for a status line or a README badge
   - Why: alloc in progress.sh already draws a bar at any width down to 8 cells
-
-### Trend
-
-- [?] **IDEA-006** · M · Roll-up of several projects in one view
-  - Why: progress.sh takes the path of any map and prints one self-contained block per project
 
 ### Integrations
 
