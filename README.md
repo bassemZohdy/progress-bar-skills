@@ -113,6 +113,7 @@ The skill writes only `PROGRESS.md`. It never edits the plan, the docs or code, 
 ```bash
 bash plugin/skills/progress/scripts/progress.sh                 # PROGRESS.md in the current folder
 bash plugin/skills/progress/scripts/progress.sh --check         # FAIL and WARN lines for the map
+bash plugin/skills/progress/scripts/progress.sh --check --strict   # a warning fails too: for CI
 bash plugin/skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRESS.md
 ```
 
@@ -160,6 +161,8 @@ Bar 1 rules:
 - The files come from the map's `Plan:` line. Without one: `TODO.md` and `ROADMAP.md`, plus `CHANGELOG.md` for a todo-skills backlog.
 - A plan that is not a checkbox list (a ledger with `status:` fields, a table, a tracker export) is transcribed by the agent into a `## Plan` section of `PROGRESS.md`, with `Plan: none` on the header line. The script counts that section the same way; the agent rewrites it from the plan on every `/progress` run.
 - GitHub issues can be the plan when you ask for it: `plugin/skills/progress/scripts/issues-to-plan.sh` turns the tab-separated output of `gh issue list` into that `## Plan` section, one sub-section per milestone, with closed issues done and issues closed as not planned left out of the count. The `gh` command is in the script's header and in the skill.
+
+`--check` exits 1 when it finds a failure. With `--strict` a warning fails the run as well, so a CI step can stop when the map has gone stale: evidence that was deleted, a plan reference that leads nowhere, a capability still marked planned although its plan item is finished, a plan source that is missing. The last line then reads `check: failed (strict: 2 warnings; …)`.
 
 Check codes: `C1` missing or duplicate ID, `C2` wrong marker, `C3` documented item without `Source:`, `C4` built item without `Evidence:`, `C5` planned item without `Plan:`, `C6` prospect without `Why:`, `C7` missing section; warnings `W1` a cited path does not exist, `W2` a `Plan:` ID that is in no plan source, `W3` a planned item whose plan items are all finished, `W4` a missing plan source.
 

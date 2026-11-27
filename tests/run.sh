@@ -65,6 +65,9 @@ jout="$(bash tests/test-json.sh 2>&1)"; jrc=$?
 if [ "$jrc" -eq 0 ]; then ok "--json (tests/test-json.sh)"; else bad "--json: run bash tests/test-json.sh"; fi
 if printf '%s\n' "$jout" | grep -q '^SKIP'; then echo "SKIP --json: the document was not parsed (no jq and no node on this machine)"; fi
 
+# FEAT-006: --check --strict fails on a warning.
+if bash tests/test-strict.sh >/dev/null 2>&1; then ok "--strict (tests/test-strict.sh)"; else bad "--strict: run bash tests/test-strict.sh"; fi
+
 # FEAT-001: a GitHub issue list becomes the Plan section of a map (its own script, counted as one case here).
 if bash tests/test-issues.sh >/dev/null 2>&1; then ok "issues-to-plan (tests/test-issues.sh)"; else bad "issues-to-plan: run bash tests/test-issues.sh"; fi
 v2="$(bash plugin/skills/progress/scripts/issues-to-plan.sh --version | sed "s/^issues-to-plan.sh //")"

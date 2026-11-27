@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # progress.sh - render the three progress bars of the progress skill. Read-only: it never writes a file.
-# Usage: bash progress.sh [--check] [--ascii] [--items] [--json] [--depth N] [--width N] [PROGRESS.md]
+# Usage: bash progress.sh [--check [--strict]] [--ascii] [--items] [--json] [--depth N] [--width N] [PROGRESS.md]
 #
 #   1 PLAN       counted from the plan sources named on the map's "Plan:" line (checkbox Markdown, and the
 #                [Unreleased] section of a changelog) and from the map's own optional "## Plan" section.
@@ -12,24 +12,26 @@
 # Without a "Plan:" line the sources are TODO.md and ROADMAP.md, plus CHANGELOG.md when TODO.md is a
 # todo-skills backlog ("# Active Backlog"). Paths are relative to the folder of the map.
 # --check prints "FAIL C<n>: ..." and "WARN W<n>: ..." lines for the map instead of the bars.
+# --strict   with --check: a WARN fails the run like a FAIL (exit 1). Without --check it does nothing.
 # --depth N  levels of sub-sections under each bar (default 2, 0 for the three bars alone).
 # --items    under each sub-section, list the tasks and capabilities it counts: the cell character of the
 #            stage, the ID and the title. Bar 3 lists only the prospects, since bar 2 lists the rest.
 # --json     instead of the text, one JSON document: per bar and per sub-section the counts, the
 #            weights (bars 2 and 3) and the percentages the text prints. --depth applies.
-# Exit codes: 0 ok, 1 --check found a FAIL, 2 bad usage or awk could not run.
+# Exit codes: 0 ok, 1 --check found a FAIL (with --strict: or a WARN), 2 bad usage or awk could not run.
 # Needs only bash, awk, grep, sed and tr.
 progress_skill_version="0.1.0"
 
-check=0; ascii=0; depth=2; width=24; items=0; json=0; ledger=""
+check=0; ascii=0; depth=2; width=24; items=0; json=0; strict=0; ledger=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) echo "progress.sh $progress_skill_version"; exit 0 ;;
-    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --check) check=1 ;;
     --ascii) ascii=1 ;;
     --items) items=1 ;;
     --json) json=1 ;;
+    --strict) strict=1 ;;
     --depth) shift; depth="${1:-}" ;;
     --width) shift; width="${1:-}" ;;
     -*) echo "progress.sh: unknown option $1" >&2; exit 2 ;;
@@ -546,20 +548,26 @@ if [ "$check" -eq 0 ]; then
 fi
 
 if [ ! -f "$ledger" ]; then echo "FAIL C0: $ledger not found"; exit 1; fi
-[ -n "$missing" ] && echo "WARN W4: plan source not found: $missing"
-npaths=0; summary=""
+npaths=0; nwarn=0; summary=""
+if [ -n "$missing" ]; then echo "WARN W4: plan source not found: $missing"; nwarn=$((nwarn + 1)); fi
 while IFS= read -r l; do
   case "$l" in
     "@PATH"*)
       id="$(printf '%s' "$l" | cut -f2)"; p="$(printf '%s' "$l" | cut -f3)"
       npaths=$((npaths + 1))
-      [ -e "$root/$p" ] || echo "WARN W1: $id: path not found: $p" ;;
+      if [ ! -e "$root/$p" ]; then echo "WARN W1: $id: path not found: $p"; nwarn=$((nwarn + 1)); fi ;;
     "@COUNT"*) summary="$(printf '%s' "$l" | cut -f2) map items, $(printf '%s' "$l" | cut -f3) plan tasks" ;;
     "") ;;
+    "WARN "*) echo "$l"; nwarn=$((nwarn + 1)) ;;
     *) echo "$l" ;;
   esac
 done <<< "$out"
 summary="$summary, $npaths cited paths"
-if [ "$rc" -eq 0 ]; then echo "check: ok ($summary)"; exit 0; fi
-echo "check: failed ($summary)"
-exit 1
+if [ "$rc" -ne 0 ]; then echo "check: failed ($summary)"; exit 1; fi
+# --strict: a warning fails the run too, so a CI step can stop on a stale map.
+if [ "$strict" -eq 1 ] && [ "$nwarn" -gt 0 ]; then
+  if [ "$nwarn" -eq 1 ]; then echo "check: failed (strict: 1 warning; $summary)"; else echo "check: failed (strict: $nwarn warnings; $summary)"; fi
+  exit 1
+fi
+echo "check: ok ($summary)"
+exit 0
