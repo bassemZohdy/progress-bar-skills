@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **FEAT-010** (feat): Add --line to the renderer: the three bars on one line, 8 cells each, for a shell prompt or a status line. Ref: README.md#the-renderer. Validated: `bash tests/test-line.sh`. Docs: updated README.md.
 - **FEAT-009** (feat): Add progress-rollup.sh: one row per project with its three bars, for folders or maps given on the command line, and a total line; /progress --rollup shows it. Ref: README.md#the-renderer. Validated: `bash tests/test-rollup.sh`. Docs: updated README.md.
 - **FEAT-008** (feat): Add progress-history.sh: the three bars over time, one row per commit of the map or its plan sources where a number changed, plus the working tree; /progress --history shows it. Ref: README.md#the-renderer. Validated: `bash tests/test-history.sh`. Docs: updated README.md.
 - **FEAT-007** (feat): Add --html to the renderer: a self-contained status page with the three bars, a collapsible row per sub-section and the items behind it, in light and dark; /progress --html writes it to a file. Ref: README.md#the-renderer. Validated: `bash tests/test-html.sh`. Docs: updated README.md.
