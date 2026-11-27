@@ -238,14 +238,18 @@ Check codes: `C1` missing or duplicate ID, `C2` wrong marker, `C3` documented it
 bash tests/run.sh
 ```
 
-`tests/run.sh` covers the two scripts and the manifests; it needs no network and starts no agent.
+`tests/run.sh` covers the four scripts and the manifests; it needs no network and starts no agent.
 
-The agent's side of the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of the sample fixture, and shell assertions check the map it leaves.
+The agent's side of the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of the sample fixture, and shell assertions check what it leaves: the map, the status page, or its reply.
 
 ```bash
 bash tests/trials/run.sh --list       # the cases
 bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
 bash tests/trials/run.sh byhand       # /progress --show with no shell: the bars the agent draws by hand match the renderer
+bash tests/trials/run.sh html         # /progress --show --html: the renderer's page at docs/progress.html, no temporary file left, the map untouched
+bash tests/trials/run.sh history      # /progress --history: the rows of the script unchanged, at most three lines after them, nothing written
+bash tests/trials/run.sh rollup       # /progress --rollup on three projects: the rows of the script unchanged, nothing written in any of them
+bash tests/trials/run.sh html history rollup   # several cases, one after another
 ```
 
-A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one.
+A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. The `html` case checks where the page lands and that no temporary file is left, not that the agent wrote it through one.
