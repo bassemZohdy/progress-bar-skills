@@ -1,33 +1,61 @@
 #!/usr/bin/env bash
 # tests/trials/run.sh - trials of the agent side of /progress. A headless Claude Code session runs the
 # skill from this repository (a copy of plugin/, loaded with --plugin-dir) on a copy of
-# tests/fixtures/sample, and the map it leaves behind (byhand: the bars in its reply) is checked
-# with shell assertions.
+# tests/fixtures/sample, and what it leaves behind (the map, the status page, or its reply) is
+# checked with shell assertions.
 #
-# Usage: bash tests/trials/run.sh <case>      run one trial
+# Usage: bash tests/trials/run.sh <case>...   run the named trials, one after another
 #        bash tests/trials/run.sh --list      print the case names, start nothing
 # Cases:
 #   prospect   TASK-002: /progress --prospect on a project that already has a map
 #   byhand     TASK-003: /progress --show with no shell at all: the agent draws the bars by hand
+#   html       TASK-011: /progress --show --html: the page of the renderer lands at the default path
+#   history    TASK-011: /progress --history in a git repository: the rows of the script, unchanged
+#   rollup     TASK-011: /progress --rollup on three projects: the rows of the script, unchanged
 #
 # A trial starts an agent: it uses the network and your Claude usage and takes minutes, so
 # tests/run.sh never runs one. The agent works in a temporary folder that holds copies of the
-# fixture and of the plugin; it is pre-approved to read, to write and edit there, and to run
-# progress.sh and git rev-parse (byhand: to read only). Your own Claude settings, hooks and MCP
-# servers still load.
-# Needs the claude CLI. The temporary folder is removed after a pass and kept after a failure
-# (KEEP=1 keeps it always); its path is printed.
-# Exit codes: 0 every assertion passed, 1 an assertion failed, 2 the trial could not run.
+# fixtures and of the plugin. What it is pre-approved to do there depends on the case:
+#   prospect          read, write and edit, run progress.sh and git rev-parse
+#   byhand            read only: every shell and every writing tool is refused
+#   html              read, write and edit, run progress.sh, and look at, rename or remove files
+#   history, rollup   read, write and edit, and run the one script (history: git rev-parse too)
+# The last three must write nothing (html: nothing but the page), and they are given the tools to
+# write on purpose: a rule the agent cannot break is not tested. In those modes Claude Code also
+# lets the agent create, move, copy and remove files in the temporary folder without asking.
+# Your own Claude settings, hooks and MCP servers still load.
+# Not checked: that html writes the page through a temporary file (only that none is left).
+# Needs the claude CLI (history: git too). The temporary folder is removed after a pass and kept
+# after a failure (KEEP=1 keeps it always); its path is printed.
+# Exit codes: 0 every assertion passed, 1 an assertion failed, 2 a trial could not run.
 self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$self")/../.." || exit 2
-cases="prospect byhand"
+cases="prospect byhand html history rollup"
+usage() { sed -n '2,30p' "$self" | sed 's/^# \{0,1\}//'; }
 
-case "${1:-}" in
-  --list) printf '%s\n' $cases; exit 0 ;;
-  prospect|byhand) trial="$1" ;;
-  *) sed -n '2,20p' "$self" | sed 's/^# \{0,1\}//'; exit 2 ;;
-esac
+if [ "${1:-}" = "--list" ]; then printf '%s\n' $cases; exit 0; fi
+if [ "$#" -eq 0 ]; then usage; exit 2; fi
+# Every name is checked before the first agent starts.
+for name in "$@"; do
+  case "$name" in prospect|byhand|html|history|rollup) ;; *) usage; exit 2 ;; esac
+done
+if [ "$#" -gt 1 ]; then
+  # An interrupt ends the whole run, not only the trial that is under way.
+  trap 'echo "interrupted"; exit 2' INT TERM
+  worst=0; summary=""
+  for name in "$@"; do
+    bash "$self" "$name"; rc=$?
+    if [ "$rc" -gt 2 ]; then rc=2; fi
+    if [ "$rc" -gt "$worst" ]; then worst="$rc"; fi
+    case "$rc" in 0) summary="$summary $name:passed" ;; 1) summary="$summary $name:FAILED" ;; *) summary="$summary $name:could-not-run" ;; esac
+    echo
+  done
+  echo "trials:$summary"
+  exit "$worst"
+fi
+trial="$1"
 if ! command -v claude >/dev/null 2>&1; then echo "cannot run: the claude CLI is not installed"; exit 2; fi
+if [ "$trial" = "history" ] && ! command -v git >/dev/null 2>&1; then echo "cannot run: git is not installed"; exit 2; fi
 # timeout is missing on a stock macOS: run without a limit there rather than fail to start.
 limit=""
 if command -v timeout >/dev/null 2>&1; then limit="timeout ${TRIAL_TIMEOUT:-900}"; fi
@@ -45,10 +73,24 @@ sized() { items "$1" | grep -oE '\*\*(DOC|IDEA)-[0-9]+\*\* · (S|M|L|XL) ·' | s
 # An item with its detail lines, up to the next item or heading.
 block() { tr -d '\r' < "$1" | awk -v id="$2" 'index($0, "**" id "**") && /^- \[/ { on = 1; print; next } on && (/^- \[/ || /^#/) { on = 0 } on { print }'; }
 others() { (cd "$1" && find . -type f ! -path './PROGRESS.md' -exec cksum {} + | sort); }
+# Every file of a folder with its checksum, the git database aside.
+allfiles() { (cd "$1" && find . -type f ! -path './.git/*' -exec cksum {} + | sort); }
+# The reply in three parts, split at the fences of its first code block: the lines before it, the
+# lines inside it, and everything after its closing fence (later code blocks included). Blank lines
+# and blanks at the end of a line are left out.
+part() {  # part before|inside|after
+  tr -d '\r' < "$tmp/reply.txt" | awk -v want="$1" '
+    /^[ \t]*```/ { f++; if (f <= 2) next }
+    NF && ((want == "before" && f == 0) || (want == "inside" && f == 1) || (want == "after" && f >= 2))' | sed 's/[[:space:]]*$//'
+}
+# A script output the way part prints it.
+trimmed() { tr -d '\r' < "$1" | sed 's/[[:space:]]*$//' | grep .; }
 
 tmp="$(mktemp -d)" || { echo "cannot run: mktemp failed"; exit 2; }
 [ -d "$tmp" ] || { echo "cannot run: no temporary folder"; exit 2; }
 trap 'echo "interrupted, kept: $tmp"; exit 2' INT TERM
+# A trial that cannot start leaves nothing behind.
+cannot() { echo "cannot run: $1"; if [ -n "${2:-}" ] && [ -f "$2" ]; then cat "$2"; fi; rm -rf "$tmp"; exit 2; }
 proj="$tmp/notes-cli"
 cp -r tests/fixtures/sample "$proj"
 cp -r plugin "$tmp/plugin"
@@ -58,14 +100,17 @@ others "$proj" > "$tmp/others-before.txt"
 plugin="$(native "$tmp/plugin")"
 
 # run_agent <prompt> <permission mode> <allowed tool>...   Tools named in the array "deny" are refused
-# outright, whatever the user's own settings allow.
+# outright, whatever the user's own settings allow. Folders named in the array "also" are working
+# folders of the agent beside the project and the plugin.
 deny=()
+also=()
 run_agent() {
   local prompt="$1" mode="$2"; shift 2
-  local refuse=()
+  local refuse=() dirs=(--add-dir "$plugin") d
   if [ "${#deny[@]}" -gt 0 ]; then refuse=(--disallowedTools "${deny[@]}"); fi
+  if [ "${#also[@]}" -gt 0 ]; then for d in "${also[@]}"; do dirs+=(--add-dir "$(native "$d")"); done; fi
   ( cd "$proj" && $limit claude -p "$prompt" \
-      --plugin-dir "$plugin" --add-dir "$plugin" --permission-mode "$mode" \
+      --plugin-dir "$plugin" "${dirs[@]}" --permission-mode "$mode" \
       --allowedTools "$@" "${refuse[@]}" \
       < /dev/null > "$tmp/reply.txt" 2> "$tmp/stderr.txt" )
 }
@@ -172,3 +217,119 @@ if [ "$trial" = "byhand" ]; then
   if cmp -s "$tmp/all-before.txt" "$tmp/all-after.txt"; then ok "no file changed"; else bad "files changed"; diff "$tmp/all-before.txt" "$tmp/all-after.txt" | head -10; fi
   finish
 fi
+
+# The history and rollup cases share the checks on a reply that must show a script output and little
+# else: its first code block is that output, with at most two lines before it (a word of warning
+# before a long run is allowed) and at most three after it.
+shown() {  # shown <file with the script output> <what it is>
+  trimmed "$1" > "$tmp/want.trim"
+  part inside > "$tmp/got.trim"
+  if [ ! -s "$tmp/got.trim" ]; then bad "the reply has no code block with $2"; return; fi
+  if cmp -s "$tmp/want.trim" "$tmp/got.trim"; then ok "the first code block of the reply is $2 as the script printed it"
+  else bad "the first code block of the reply is not $2 unchanged"; diff "$tmp/want.trim" "$tmp/got.trim" | head -6; fi
+  local b a
+  b="$(part before | grep -c .)"; a="$(part after | grep -c .)"
+  if [ "$b" -le 2 ]; then ok "at most two lines come before it ($b)"; else bad "$b lines come before the output"; fi
+  if [ "$a" -le 3 ]; then ok "at most three lines follow it ($a)"; else bad "$a lines follow the output, the skill allows three"; fi
+}
+
+if [ "$trial" = "html" ]; then
+  echo "trial html: /progress --show --html on a copy of tests/fixtures/sample (this starts an agent)"
+  # What the page must be is worked out before the agent starts.
+  bash "$S" --html "$proj/PROGRESS.md" > "$tmp/want.raw" 2> "$tmp/want.err" || cannot "progress.sh --html failed on the fixture" "$tmp/want.err"
+  tr -d '\r' < "$tmp/want.raw" > "$tmp/want.html"
+  tail -n 1 "$tmp/want.html" | grep -q '</html>$' || cannot "the page of the fixture does not end with </html>"
+
+  # The agent may write and edit: that the map stays as it was, and that the page is the one the
+  # renderer prints and not one written by hand, is for the assertions to show.
+  run_agent "/progress-bar-skills:progress --show --html" acceptEdits \
+    "Read" "Glob" "Grep" "Write" "Edit" "Bash(bash *progress.sh*)" "Bash(git rev-parse *)" \
+    "Bash(mv *)" "Bash(rm *.tmp)" "Bash(tail *)" "Bash(ls *)" "Bash(test *)"; rc=$?
+  if [ "$rc" -eq 0 ]; then ok "the agent run ended normally"; else bad "the agent run ended with exit $rc"; finish; fi
+
+  # The fixture has a docs folder, so that is where the page belongs; and it is the page the
+  # renderer prints for this map, byte for byte (line ends aside), so whole.
+  page="$proj/docs/progress.html"
+  if [ -s "$page" ]; then
+    ok "the page is at docs/progress.html"
+    if tr -d '\r' < "$page" | cmp -s - "$tmp/want.html"; then ok "it is the page the renderer prints, whole"; else bad "the page differs from the output of progress.sh --html"; fi
+  else
+    bad "no page at docs/progress.html"; (cd "$proj" && find . -name "*.html")
+  fi
+  # Only the leftover is checked: a page written without a temporary file ends in the same state.
+  left="$(cd "$proj" && find . -name "*.tmp" | tr '\n' ' ')"
+  if [ -z "$left" ]; then ok "no temporary file is left"; else bad "left behind: $left"; fi
+
+  # With --show the map is not written, and nothing but the page is new.
+  if cmp -s "$before" "$proj/PROGRESS.md"; then ok "the map is untouched"; else bad "the map changed although --show was given"; fi
+  others "$proj" | grep -v ' \./docs/progress\.html$' > "$tmp/others-after.txt"
+  if cmp -s "$tmp/others-before.txt" "$tmp/others-after.txt"; then ok "no other file changed or appeared"
+  else bad "other files changed"; diff "$tmp/others-before.txt" "$tmp/others-after.txt" | head -10; fi
+
+  # The reply says where the page is and that it is a snapshot, and does not paste it.
+  if tr -d '\r' < "$tmp/reply.txt" | grep -qE 'docs[/\\]progress\.html'; then ok "the reply names the page"; else bad "the reply does not name docs/progress.html"; fi
+  if grep -qi 'snapshot' "$tmp/reply.txt"; then ok "the reply calls it a snapshot"; else bad "the reply does not say the page is a snapshot"; fi
+  if grep -qiE '<!doctype|<html|<style|</div>' "$tmp/reply.txt"; then bad "the reply pastes the page"; else ok "the reply does not paste the page"; fi
+  finish
+fi
+
+if [ "$trial" = "history" ]; then
+  echo "trial history: /progress --history on a copy of tests/fixtures/sample with three commits (this starts an agent)"
+  H=plugin/skills/progress/scripts/progress-history.sh
+  # Three commits: one task and one capability fewer; then the task done; then the capability built.
+  # The git settings of this machine (signing, hooks, line ends) stay out of it.
+  g() { git -C "$proj" -c user.name=trial -c user.email=trial@example.invalid -c core.autocrlf=false -c commit.gpgsign=false -c core.hooksPath=/dev/null "$@"; }
+  commit() { GIT_AUTHOR_DATE="$1T12:00:00" GIT_COMMITTER_DATE="$1T12:00:00" g commit -q -m "$2"; }
+  g init -q || cannot "git init failed"
+  tr -d '\r' < tests/fixtures/sample/TODO.md | sed 's/^  - \[x\] \*\*FEAT-004\.1\*\*/  - [ ] **FEAT-004.1**/' > "$proj/TODO.md"
+  tr -d '\r' < "$before" | sed 's/^- \[x\] \*\*DOC-004\*\*/- [ ] **DOC-004**/' > "$proj/PROGRESS.md"
+  { g add -A && commit 2026-10-01 "start"; } || cannot "the first commit failed"
+  cp tests/fixtures/sample/TODO.md "$proj/TODO.md"
+  { g add -A && commit 2026-10-20 "change log per note"; } || cannot "the second commit failed"
+  cp "$before" "$proj/PROGRESS.md"
+  { g add -A && commit 2026-11-10 "search is built"; } || cannot "the third commit failed"
+  head0="$(g rev-parse HEAD)"
+  allfiles "$proj" > "$tmp/all-before.txt"
+  bash "$H" "$proj/PROGRESS.md" > "$tmp/want.txt" 2> "$tmp/want.err" || cannot "progress-history.sh failed on the scratch repository" "$tmp/want.err"
+  rows="$(grep -cE '^20[0-9]{2}-[0-9]{2}-[0-9]{2} ' "$tmp/want.txt")"
+  if [ "$rows" -ne 3 ]; then cannot "the scratch repository gives $rows history rows, not 3" "$tmp/want.txt"; fi
+
+  # The agent may write and edit, so that a map it rewrote or a file it added would show below.
+  run_agent "/progress-bar-skills:progress --history" acceptEdits \
+    "Read" "Glob" "Grep" "Write" "Edit" "Bash(bash *progress-history.sh*)" "Bash(git rev-parse *)"; rc=$?
+  if [ "$rc" -eq 0 ]; then ok "the agent run ended normally"; else bad "the agent run ended with exit $rc"; finish; fi
+
+  shown "$tmp/want.txt" "the history ($rows rows)"
+  # Nothing else: no analysis, no write, no commit.
+  allfiles "$proj" > "$tmp/all-after.txt"
+  if cmp -s "$tmp/all-before.txt" "$tmp/all-after.txt"; then ok "no file of the project changed"; else bad "files changed"; diff "$tmp/all-before.txt" "$tmp/all-after.txt" | head -10; fi
+  if [ "$(g rev-parse HEAD)" = "$head0" ] && [ -z "$(g status --porcelain)" ]; then ok "no commit was made and the tree is clean"; else bad "the repository changed: $(g status --porcelain | head -3)"; fi
+  finish
+fi
+
+if [ "$trial" = "rollup" ]; then
+  echo "trial rollup: /progress --rollup on copies of three fixtures (this starts an agent)"
+  U=plugin/skills/progress/scripts/progress-rollup.sh
+  cp -r tests/fixtures/roadmap "$tmp/roadmap"
+  cp -r tests/fixtures/snapshot "$tmp/snapshot"
+  for d in notes-cli roadmap snapshot; do allfiles "$tmp/$d" | sed "s|^|$d |"; done > "$tmp/all-before.txt"
+  bash "$U" "$proj" "$tmp/roadmap" "$tmp/snapshot" > "$tmp/want.txt" 2> "$tmp/want.err" || cannot "progress-rollup.sh failed on the fixtures" "$tmp/want.err"
+  if ! grep -q '^TOTAL  3 projects' "$tmp/want.txt"; then cannot "the roll-up of the fixtures has no total of 3 projects" "$tmp/want.txt"; fi
+
+  # The folders are given the way a user would type them, relative to the project the agent is in.
+  # The agent may write and edit in all three, so that a map written into one of them would show below.
+  also=("$tmp/roadmap" "$tmp/snapshot")
+  run_agent "/progress-bar-skills:progress --rollup . ../roadmap ../snapshot" acceptEdits \
+    "Read" "Glob" "Grep" "Write" "Edit" "Bash(bash *progress-rollup.sh*)"; rc=$?
+  if [ "$rc" -eq 0 ]; then ok "the agent run ended normally"; else bad "the agent run ended with exit $rc"; finish; fi
+
+  shown "$tmp/want.txt" "the roll-up (3 projects and the total)"
+  # The lines after it name the project that has no map yet.
+  if part after | grep -q 'roadmap'; then ok "the lines after it name the project without a map"; else bad "roadmap, the project without a map, is not named after the output"; fi
+  # Nothing is written, in none of the projects: no map appears where there was none.
+  for d in notes-cli roadmap snapshot; do allfiles "$tmp/$d" | sed "s|^|$d |"; done > "$tmp/all-after.txt"
+  if cmp -s "$tmp/all-before.txt" "$tmp/all-after.txt"; then ok "no file changed in any of the three projects"; else bad "files changed"; diff "$tmp/all-before.txt" "$tmp/all-after.txt" | head -10; fi
+  finish
+fi
+
+cannot "unknown case $trial"
