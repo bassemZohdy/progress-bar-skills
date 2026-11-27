@@ -55,9 +55,9 @@
 - [>] **DOC-016** · S · --prospect adds new prospects, optionally about one theme
   - Source: README.md#use · Plan: TASK-002
   - Note: written, unverified
-- [>] **DOC-017** · S · An issue tracker as the plan source, on request
-  - Source: plugin/skills/progress/SKILL.md#steps · Plan: FEAT-001
-  - Note: one sentence, with no rule for how a tracker is read or transcribed
+- [x] **DOC-017** · S · An issue tracker as the plan source, on request
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: plugin/skills/progress/scripts/issues-to-plan.sh, tests/test-issues.sh
+  - Note: proven on a fixture issue list, not yet against a live tracker
 - [>] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
   - Source: plugin/skills/progress/SKILL.md#bars-without-the-script · Plan: TASK-003
   - Note: written, unverified
