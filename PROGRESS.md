@@ -80,13 +80,14 @@
 - [x] **IDEA-003** · S · List the items under each sub-section
   - Source: README.md#the-renderer · Evidence: tests/test-items.sh, tests/expected/sample-items.txt
   - Why: the renderer parses every item title (ititle) and never prints one
+- [x] **IDEA-001** · M · HTML status page with the three bars and the items behind them
+  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh
+  - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
 
 ## 🔭 Prospects
 
 ### Output
 
-- [?] **IDEA-001** · M · HTML status page with the three bars and the items behind them
-  - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
 - [?] **IDEA-004** · S · One-line mode for a status line or a README badge
   - Why: alloc in progress.sh already draws a bar at any width down to 8 cells
 
