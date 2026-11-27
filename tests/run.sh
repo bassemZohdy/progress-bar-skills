@@ -65,6 +65,13 @@ jout="$(bash tests/test-json.sh 2>&1)"; jrc=$?
 if [ "$jrc" -eq 0 ]; then ok "--json (tests/test-json.sh)"; else bad "--json: run bash tests/test-json.sh"; fi
 if printf '%s\n' "$jout" | grep -q '^SKIP'; then echo "SKIP --json: the document was not parsed (no jq and no node on this machine)"; fi
 
+# FEAT-008: progress-history.sh shows the bars over time (needs git; its own script skips without it).
+hout="$(bash tests/test-history.sh 2>&1)"; hrc=$?
+if [ "$hrc" -eq 0 ]; then ok "history (tests/test-history.sh)"; else bad "history: run bash tests/test-history.sh"; fi
+if printf '%s\n' "$hout" | grep -q '^SKIP'; then echo "SKIP history: no git on this machine"; fi
+v3="$(bash plugin/skills/progress/scripts/progress-history.sh --version | sed "s/^progress-history.sh //")"
+if [ "$v3" = "$v" ]; then ok "progress-history.sh version $v3 matches"; else bad "progress-history.sh version $v3 differs from $v"; fi
+
 # FEAT-007: --html prints a self-contained status page.
 if bash tests/test-html.sh >/dev/null 2>&1; then ok "--html (tests/test-html.sh)"; else bad "--html: run bash tests/test-html.sh"; fi
 

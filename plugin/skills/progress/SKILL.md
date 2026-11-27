@@ -1,7 +1,7 @@
 ---
 name: progress
-description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--html [<path>]] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file, except the status page with --html.
-argument-hint: "[--show] [--prospect [<focus>]] [--html [<path>]] [--check] [--depth N] [--ascii] [--items]"
+description: Analyse a project and show three progress bars with sub-sections - 1 PLAN (how much of the current plan is done), 2 DOCS (what the documentation describes that is built, planned or not planned yet) and 3 POTENTIAL (what the project could achieve beyond its documentation). Use for /progress [--show] [--prospect [<focus>]] [--html [<path>]] [--history] [--check] [--depth N] [--ascii] [--items], or when the user asks how far a project is, what is documented but not planned, a gap analysis between docs, plan and code, or what the project could become. Keeps its capability map in PROGRESS.md so the bars stay comparable between runs; writes no other file, except the status page with --html.
+argument-hint: "[--show] [--prospect [<focus>]] [--html [<path>]] [--history] [--check] [--depth N] [--ascii] [--items]"
 ---
 
 # /progress
@@ -30,6 +30,7 @@ Bar 1 is a count, bar 2 is an extraction you can cite line by line, bar 3 is you
 | `/progress --show` | Show the bars from the current files. No analysis, no write. Without `PROGRESS.md` only bar 1 has data; with a transcribed `## Plan` section, bar 1 is as old as `Updated:`, say so |
 | `/progress --prospect [<focus>]` | As `/progress`, and also look for new prospects (optionally only about `<focus>`) even though the map already has some |
 | `/progress --html [<path>]` | As `/progress`, and after the report write the status page (rule below). With `--show` only the page is written, not the map |
+| `/progress --history [--daily] [--limit N]` | Show the bars over time and nothing else: no analysis, no write. Run `bash "<this skill's folder>/scripts/progress-history.sh" [--daily] [--limit N] <absolute path of PROGRESS.md>` and print its output unchanged in a code block (it needs git and takes about a second per commit, so say so before a long run and prefer `--daily` on a busy repository). Then at most three lines on what moved: which bar grew, where the scope grew (more items) rather than the progress, and any drop. Do not invent a cause the commits do not show |
 | `/progress --check` | Run the format check of the map and print its lines. No write. With `--strict` (passed to the script) a warning fails the check too, as a CI step would want |
 | `--depth N`, `--ascii`, `--items` | Passed to the renderer: levels of sub-sections (default 2), ASCII bars for terminals without block characters, and the tasks and capabilities listed under each sub-section (use it when the user asks what is behind a bar) |
 

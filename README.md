@@ -63,6 +63,7 @@ The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is teste
 | `/progress` | Analyse the project, create or update `PROGRESS.md`, show the bars and a short report |
 | `/progress --show` | Show the bars from the current files, without analysis and without writing |
 | `/progress --prospect [<focus>]` | Also look for new prospects, optionally about one theme |
+| `/progress --history` | Show the three bars over time, from the git history. No analysis, no write |
 | `/progress --check` | Check the format of `PROGRESS.md` |
 | `/progress --html [<path>]` | As `/progress`, and also write a self-contained status page: `docs/progress.html` when the project has a `docs/` folder, else `progress.html` beside the map |
 | `--depth N`, `--ascii`, `--items` | Levels of sub-sections (default 2); ASCII bars; the tasks and capabilities listed under each sub-section |
@@ -165,6 +166,24 @@ bash plugin/skills/progress/scripts/progress.sh --html > docs/progress.html
 - The four stages are four steps of one colour, dark to light, so the order reads without the legend; the browser's dark setting selects its own steps. Every number is also printed as text, and hovering a segment names its stage and share.
 - Titles and labels from the map and the plan are escaped: markup in them is shown, never run.
 - `/progress --html` writes the page for you (see the skill). `--check` ignores the flag.
+
+`progress-history.sh`, next to the renderer, shows the three bars over time. It reads the git history, draws the bars from the files as they were in each commit, and prints a row where a number changed:
+
+```text
+PROGRESS HISTORY  notes-cli  (5 commits looked at)
+
+date        commit    1 PLAN                     2 DOCS                     3 POTENTIAL
+2026-01-10  1f0c2ab   ███▒▒▒▒▒▒▒▒▒  25% 1/4      ██████░░░░░░  50% 2        ████░░░░····  34% 3
+2026-01-10  7c41d09   ██████▒▒▒▒▒▒  50% 2/4      ██████░░░░░░  50% 2        ████░░░░····  34% 3
+2026-02-01  b93e5f2   ████████████ 100% 4/4      ████████████ 100% 2        ████████····  67% 3
+now         worktree  ████████████ 100% 4/4      ████████████ 100% 2        ██████······  50% 4
+```
+
+- A row is a commit that touched the map or one of its plan sources and changed a number; commits that changed nothing collapse. After each bar come the percentage done or built and the tasks done (plan) or the number of items (docs, potential).
+- `now` is the working tree, shown when it differs from the newest commit.
+- `--limit N` looks at the newest N commits (default 30), `--daily` at the last commit of each day (the limit then counts days), `--width N` and `--ascii` as in the renderer.
+- A map in a sub-folder with its plan elsewhere in the repository works (`Plan: ../TODO.md`). A plan source outside the repository has no history: only `now` counts it, and a note says so.
+- It is read-only (`git log` and `git show` only) and needs git. Each commit costs one run of the renderer, so a long history takes a while: about a second per commit on Windows.
 
 Bar 1 rules:
 
