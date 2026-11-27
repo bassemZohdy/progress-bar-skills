@@ -13,4 +13,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-003** (test): Test the bars drawn by hand: a trial case where the agent may not run the script and its bars are compared with the output of the renderer. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh byhand`. Docs: updated README.md.
 - **TASK-002** (test): Test --prospect with a headless trial: tests/trials/run.sh copies the sample fixture, runs /progress --prospect through the claude CLI and asserts the map it leaves. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/trials/run.sh prospect`. Docs: updated README.md.

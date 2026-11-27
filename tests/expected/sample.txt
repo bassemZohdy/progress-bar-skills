@@ -13,7 +13,7 @@ PROGRESS  sample  (map updated 2026-11-20)
     Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
   Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
 
-3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 23% planned · 23% not planned · 34% not documented · 14 items
+3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 24% planned · 23% not planned · 33% not documented · 14 items
   Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
   Search                      ████████░░░░············   33%  1 built · 1 not planned · 1 prospect
   Sync                        ▒▒▒▒▒▒▒▒▒░░░░░░·········    0%  0 built · 2 planned · 1 not planned · 1 prospect

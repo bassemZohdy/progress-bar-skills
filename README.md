@@ -24,7 +24,7 @@ PROGRESS  notes-cli  (map updated 2026-11-20)
     Conflicts                 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0 built · 1 planned
   Export                      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░    0%  0 built · 1 planned · 1 not planned
 
-3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 23% planned · 23% not planned · 34% not documented · 14 items
+3 POTENTIAL                   █████▒▒▒▒▒▒░░░░░········   20% built · 24% planned · 23% not planned · 33% not documented · 14 items
   Notes                       ██████████████░░░░░░░░░░   60%  2 built · 1 not planned
   Search                      ████████░░░░············   33%  1 built · 1 not planned · 1 prospect
   Sync                        ▒▒▒▒▒▒▒▒▒░░░░░░·········    0%  0 built · 2 planned · 1 not planned · 1 prospect
@@ -140,6 +140,7 @@ The agent's side of the skill is tested by trials: a headless Claude Code sessio
 ```bash
 bash tests/trials/run.sh --list       # the cases
 bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
+bash tests/trials/run.sh byhand       # /progress --show with no shell: the bars the agent draws by hand match the renderer
 ```
 
 A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one.
