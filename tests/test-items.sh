@@ -2,7 +2,7 @@
 # FEAT-004: progress.sh --items lists, under each sub-section, the tasks and capabilities it counts:
 # the cell character of the stage, the ID and the title. Checked on tests/fixtures/sample.
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 M=tests/fixtures/sample/PROGRESS.md
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }

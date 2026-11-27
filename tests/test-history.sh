@@ -3,7 +3,7 @@
 # plan sources where a number changed, oldest first, then the working tree when it differs.
 # Builds a scratch git repository; nothing outside the temporary folder is touched.
 cd "$(dirname "$0")/.." || exit 2
-H="$(pwd)/plugin/skills/progress/scripts/progress-history.sh"
+H="$(pwd)/skills/progress/scripts/progress-history.sh"
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
 bad() { failed=$((failed + 1)); echo "FAIL $1"; }

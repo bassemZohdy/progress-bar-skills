@@ -3,7 +3,7 @@
 # stop on stale evidence (W1), a plan reference that leads nowhere (W2), a planned item whose plan
 # item is finished (W3) or a missing plan source (W4).
 cd "$(dirname "$0")/.." || exit 2
-S=plugin/skills/progress/scripts/progress.sh
+S=skills/progress/scripts/progress.sh
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
 bad() { failed=$((failed + 1)); echo "FAIL $1"; }

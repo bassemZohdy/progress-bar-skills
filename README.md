@@ -49,7 +49,7 @@ So that bars 2 and 3 do not jump around between runs, the agent keeps its findin
 ## Install
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r plugin/skills/progress ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r skills/progress ~/.claude/skills/
 ```
 
 Or as a Claude Code plugin, from a clone: `/plugin marketplace add <path to this repository>`, then `/plugin install progress-bar-skills`.
@@ -107,17 +107,17 @@ The skill writes only `PROGRESS.md`, and with `--html` the status page. It never
 | `[?]` | Prospect: in no document yet | Bar 3 |
 | `[-]` | Dropped: kept so it is not proposed again | Nowhere |
 
-`###` headings are the sub-sections, deeper headings nest inside them, and the same heading under both sections is one sub-section of bar 3. Sizes weigh the bars: `S` 1, `M` 2, `L` 3, `XL` 5. You can edit the file by hand: change a size, drop an item, move it to another area. The full rules are in [plugin/skills/progress/SKILL.md](plugin/skills/progress/SKILL.md).
+`###` headings are the sub-sections, deeper headings nest inside them, and the same heading under both sections is one sub-section of bar 3. Sizes weigh the bars: `S` 1, `M` 2, `L` 3, `XL` 5. You can edit the file by hand: change a size, drop an item, move it to another area. The full rules are in [skills/progress/SKILL.md](skills/progress/SKILL.md).
 
 ## The renderer
 
-`plugin/skills/progress/scripts/progress.sh` draws the bars and is read-only. It works without the agent:
+`skills/progress/scripts/progress.sh` draws the bars and is read-only. It works without the agent:
 
 ```bash
-bash plugin/skills/progress/scripts/progress.sh                 # PROGRESS.md in the current folder
-bash plugin/skills/progress/scripts/progress.sh --check         # FAIL and WARN lines for the map
-bash plugin/skills/progress/scripts/progress.sh --check --strict   # a warning fails too: for CI
-bash plugin/skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRESS.md
+bash skills/progress/scripts/progress.sh                 # PROGRESS.md in the current folder
+bash skills/progress/scripts/progress.sh --check         # FAIL and WARN lines for the map
+bash skills/progress/scripts/progress.sh --check --strict   # a warning fails too: for CI
+bash skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRESS.md
 ```
 
 `--items` adds, under each sub-section, one line for everything it counts: the cell character of the stage, the ID and the title.
@@ -159,7 +159,7 @@ The example is shortened: the real document holds all three bars and every sub-s
 `--html` prints the same as a status page, to open in a browser or commit next to the docs:
 
 ```bash
-bash plugin/skills/progress/scripts/progress.sh --html > docs/progress.html
+bash skills/progress/scripts/progress.sh --html > docs/progress.html
 ```
 
 - One file with its style inline: no script, no font, no image, nothing loaded from the network.
@@ -198,7 +198,7 @@ now         worktree  ████████████ 100% 4/4      ██�
 `progress-rollup.sh` puts several projects side by side, one row each, for the folders (or maps) you name:
 
 ```bash
-bash plugin/skills/progress/scripts/progress-rollup.sh ~/Code/notes-cli ~/Code/notes-web ~/Code/notes-docs
+bash skills/progress/scripts/progress-rollup.sh ~/Code/notes-cli ~/Code/notes-web ~/Code/notes-docs
 ```
 
 ```text
@@ -226,7 +226,7 @@ Bar 1 rules:
 - In a changelog, each entry of `## [Unreleased]` counts as one finished task, or as the leaf IDs after its `Includes:`. Released sections are not counted: the bar is about the current cycle.
 - The files come from the map's `Plan:` line. Without one: `TODO.md` and `ROADMAP.md`, plus `CHANGELOG.md` for a todo-skills backlog.
 - A plan that is not a checkbox list (a ledger with `status:` fields, a table, a tracker export) is transcribed by the agent into a `## Plan` section of `PROGRESS.md`, with `Plan: none` on the header line. The script counts that section the same way; the agent rewrites it from the plan on every `/progress` run.
-- GitHub issues can be the plan when you ask for it: `plugin/skills/progress/scripts/issues-to-plan.sh` turns the tab-separated output of `gh issue list` into that `## Plan` section, one sub-section per milestone, with closed issues done and issues closed as not planned left out of the count. The `gh` command is in the script's header and in the skill.
+- GitHub issues can be the plan when you ask for it: `skills/progress/scripts/issues-to-plan.sh` turns the tab-separated output of `gh issue list` into that `## Plan` section, one sub-section per milestone, with closed issues done and issues closed as not planned left out of the count. The `gh` command is in the script's header and in the skill.
 
 `--check` exits 1 when it finds a failure. With `--strict` a warning fails the run as well, so a CI step can stop when the map has gone stale: evidence that was deleted, a plan reference that leads nowhere, a capability still marked planned although its plan item is finished, a plan source that is missing. The last line then reads `check: failed (strict: 2 warnings; …)`.
 
