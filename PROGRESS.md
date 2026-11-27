@@ -81,7 +81,8 @@
   - Source: README.md#the-renderer · Evidence: tests/test-items.sh, tests/expected/sample-items.txt
   - Why: the renderer parses every item title (ititle) and never prints one
 - [x] **IDEA-001** · M · HTML status page with the three bars and the items behind them
-  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh
+  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, plugin/skills/progress/scripts/progress.sh, tests/trials/run.sh
+  - Note: as the agent command /progress --show --html, the html trial passed 9 of 9 on 2026-11-27; it does not check that the page goes through a temporary file
   - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
 - [x] **IDEA-004** · S · One-line mode for a status line or a README badge
   - Source: README.md#the-renderer · Evidence: tests/test-line.sh, plugin/skills/progress/scripts/progress.sh
@@ -90,10 +91,12 @@
 ### Trend
 
 - [x] **IDEA-005** · M · Progress over time from the git history of the map
-  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh
+  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, plugin/skills/progress/scripts/progress-history.sh, tests/trials/run.sh
+  - Note: as the agent command /progress --history, the history trial passed 6 of 6 on 2026-11-27
   - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
 - [x] **IDEA-006** · M · Roll-up of several projects in one view
-  - Source: README.md#the-renderer · Evidence: tests/test-rollup.sh, plugin/skills/progress/scripts/progress-rollup.sh
+  - Source: README.md#the-renderer · Evidence: tests/test-rollup.sh, plugin/skills/progress/scripts/progress-rollup.sh, tests/trials/run.sh
+  - Note: as the agent command /progress --rollup, the rollup trial passed 6 of 6 on 2026-11-27
   - Why: progress.sh takes the path of any map and prints one self-contained block per project
 
 ## 🔭 Prospects
