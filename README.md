@@ -131,6 +131,27 @@ bash plugin/skills/progress/scripts/progress.sh --depth 1 --ascii path/to/PROGRE
 - A sub-section's own items come before its nested sub-sections. With a smaller `--depth`, an item hangs on the deepest sub-section still shown.
 - Dropped and cancelled items are listed nowhere. `--check` ignores the flag.
 
+`--json` prints the same numbers as one JSON document, for a badge, a dashboard or a CI step. Each bar and each sub-section is one object on its own line, so the file also greps well:
+
+```json
+{
+  "project": "notes-cli",
+  "updated": "2026-11-20",
+  "bars": [
+    {"id":1,"name":"plan","unit":"task","state":"ok","count":{"done":6,"active":1,"blocked":1,"open":2},"percent":{"done":60,"not_done":40},"sections":[
+      {"path":["sync"],"count":{"done":1,"active":1,"blocked":0,"open":1},"percent":{"done":33,"not_done":67}}
+    ]},
+    {"id":2,"name":"docs","unit":"capability","state":"ok","count":{"built":3,"planned":3,"not_planned":4},"weight":{"built":5,"planned":7,"not_planned":7},"percent":{"built":26,"planned":37,"not_planned":37},"sections":[]}
+  ]
+}
+```
+
+The example is shortened: the real document holds all three bars and every sub-section.
+
+- `state` is `ok`, `no plan` (bar 1 found no task), `not analysed` (bars 2 and 3 without a map) or `empty` (a map that holds no counted item for that bar).
+- `count` is in items, `weight` in size points (bars 2 and 3), `percent` is what the text prints. Bar 3 adds `not_documented`.
+- `path` is the sub-section's place in the tree, with the full label; `--depth` limits the levels. `--check` ignores the flag.
+
 Bar 1 rules:
 
 - A task is a Markdown checkbox, and only leaf tasks count (a checkbox without checkbox children). `[x]` is done, `[/]` active, `[!]` blocked, `[-]` cancelled and not counted, anything else open. Checkboxes inside code fences are ignored.

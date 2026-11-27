@@ -32,6 +32,7 @@ case_ snapshot-check 0 --check "$F/snapshot/PROGRESS.md"
 case_ roadmap-no-map 0 --ascii --depth 3 "$F/roadmap/PROGRESS.md"
 case_ no-map-check 1 --check "$F/roadmap/PROGRESS.md"
 case_ sample-items 0 --ascii --items "$F/sample/PROGRESS.md"
+case_ sample-json 0 --json "$F/sample/PROGRESS.md"
 case_ usage 2 --bogus
 
 # CRLF input gives the same bars as LF input.
@@ -58,6 +59,11 @@ for code in W1 W3; do grep -q "$code" plugin/skills/progress/SKILL.md || bad "SK
 
 # FEAT-004: --items lists the tasks and capabilities under each sub-section.
 if bash tests/test-items.sh >/dev/null 2>&1; then ok "--items (tests/test-items.sh)"; else bad "--items: run bash tests/test-items.sh"; fi
+
+# FEAT-005: --json prints the bars as one JSON document.
+jout="$(bash tests/test-json.sh 2>&1)"; jrc=$?
+if [ "$jrc" -eq 0 ]; then ok "--json (tests/test-json.sh)"; else bad "--json: run bash tests/test-json.sh"; fi
+if printf '%s\n' "$jout" | grep -q '^SKIP'; then echo "SKIP --json: the document was not parsed (no jq and no node on this machine)"; fi
 
 # FEAT-001: a GitHub issue list becomes the Plan section of a map (its own script, counted as one case here).
 if bash tests/test-issues.sh >/dev/null 2>&1; then ok "issues-to-plan (tests/test-issues.sh)"; else bad "issues-to-plan: run bash tests/test-issues.sh"; fi

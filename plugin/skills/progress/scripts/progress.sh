@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # progress.sh - render the three progress bars of the progress skill. Read-only: it never writes a file.
-# Usage: bash progress.sh [--check] [--ascii] [--items] [--depth N] [--width N] [PROGRESS.md]
+# Usage: bash progress.sh [--check] [--ascii] [--items] [--json] [--depth N] [--width N] [PROGRESS.md]
 #
 #   1 PLAN       counted from the plan sources named on the map's "Plan:" line (checkbox Markdown, and the
 #                [Unreleased] section of a changelog) and from the map's own optional "## Plan" section.
@@ -15,18 +15,21 @@
 # --depth N  levels of sub-sections under each bar (default 2, 0 for the three bars alone).
 # --items    under each sub-section, list the tasks and capabilities it counts: the cell character of the
 #            stage, the ID and the title. Bar 3 lists only the prospects, since bar 2 lists the rest.
-# Exit codes: 0 ok, 1 --check found a FAIL, 2 bad usage.
+# --json     instead of the text, one JSON document: per bar and per sub-section the counts, the
+#            weights (bars 2 and 3) and the percentages the text prints. --depth applies.
+# Exit codes: 0 ok, 1 --check found a FAIL, 2 bad usage or awk could not run.
 # Needs only bash, awk, grep, sed and tr.
 progress_skill_version="0.1.0"
 
-check=0; ascii=0; depth=2; width=24; items=0; ledger=""
+check=0; ascii=0; depth=2; width=24; items=0; json=0; ledger=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) echo "progress.sh $progress_skill_version"; exit 0 ;;
-    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --check) check=1 ;;
     --ascii) ascii=1 ;;
     --items) items=1 ;;
+    --json) json=1 ;;
     --depth) shift; depth="${1:-}" ;;
     --width) shift; width="${1:-}" ;;
     -*) echo "progress.sh: unknown option $1" >&2; exit 2 ;;
@@ -88,7 +91,7 @@ else g1='█'; g2='▒'; g3='░'; g4='·'; ell='…'; fi
 # Free text reaches awk through the environment: -v would read a backslash in a Windows path as an escape.
 out="$(LC_ALL=C P_PROJECT="$project" P_LOOKED="$looked" P_LEDGER="$ledger" \
   awk -v G1="$g1" -v G2="$g2" -v G3="$g3" -v G4="$g4" -v ELL="$ell" -v MID='·' \
-  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v NSRC="$nsrc" '
+  -v CHECK="$check" -v DEPTH="$depth" -v WIDTH="$width" -v ITEMS="$items" -v JSON="$json" -v NSRC="$nsrc" '
 function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
 function rep(s, n,    r) { r = ""; while (n-- > 0) r = r s; return r }
 # Display length: bytes that are not UTF-8 continuation bytes (awk runs in the C locale).
@@ -288,6 +291,39 @@ function rowtext(b, key, isroot,    n, i, t, done, total, built, items) {
   if (b == 3 && cnt(b, key, "idea")) t = t " " MID " " plural(cnt(b, key, "idea"), "prospect", "prospects")
   return t
 }
+# --json: a JSON string. Built character by character, since the backslash rules of gsub differ between awks.
+function jstr(s,    i, n, ch, o) {
+  o = ""; n = length(s)
+  for (i = 1; i <= n; i++) {
+    ch = substr(s, i, 1)
+    if (ch == "\\") o = o "\\\\"
+    else if (ch == "\"") o = o "\\\""
+    else if (ch < " ") o = o " "
+    else o = o ch
+  }
+  return "\"" o "\""
+}
+# --json: the counts, weights and percentages of one bar or sub-section, as the members of an object.
+function jnums(b, key,    n, s) {
+  n = setv(b, key)
+  alloc(n, 100, 1)
+  if (b == 1)
+    return "\"count\":{\"done\":" cnt(b, key, "done") ",\"active\":" cnt(b, key, "active") ",\"blocked\":" cnt(b, key, "blocked") ",\"open\":" cnt(b, key, "open") "},\"percent\":{\"done\":" (c[1] + 0) ",\"not_done\":" (c[2] + 0) "}"
+  s = "\"count\":{\"built\":" cnt(b, key, "built") ",\"planned\":" cnt(b, key, "planned") ",\"not_planned\":" cnt(b, key, "doc") (b == 3 ? ",\"not_documented\":" cnt(b, key, "idea") : "") "}"
+  s = s ",\"weight\":{\"built\":" (v[1] + 0) ",\"planned\":" (v[2] + 0) ",\"not_planned\":" (v[3] + 0) (b == 3 ? ",\"not_documented\":" (v[4] + 0) : "") "}"
+  s = s ",\"percent\":{\"built\":" (c[1] + 0) ",\"planned\":" (c[2] + 0) ",\"not_planned\":" (c[3] + 0) (b == 3 ? ",\"not_documented\":" (c[4] + 0) : "") "}"
+  return s
+}
+# --json: one line per sub-section of bar b, in tree order, into jline[1..nj].
+function jsections(b, key,    i, n, a, m, p, k) {
+  if (key != "") {
+    m = split(key, a, SEP); p = ""
+    for (k = 1; k <= m; k++) p = p (k > 1 ? "," : "") jstr(a[k])
+    jline[++nj] = "{\"path\":[" p "]," jnums(b, key) "}"
+  }
+  n = nk[b, key]
+  for (i = 1; i <= n; i++) jsections(b, kids[b, key, i])
+}
 function build(b, key, level,    i, n, a, m) {
   if (key != "") {
     m = split(key, a, SEP)
@@ -448,6 +484,32 @@ END {
     exit (fails > 0 ? 1 : 0)
   }
 
+  if (JSON) {
+    jname[1] = "plan"; jname[2] = "docs"; jname[3] = "potential"
+    print "{"
+    print "  \"project\": " jstr(PROJECT) ","
+    print "  \"updated\": " (updated != "" ? jstr(updated) : "null") ","
+    print "  \"bars\": ["
+    for (b = 1; b <= 3; b++) {
+      setv(b, "")
+      state = "ok"
+      if (b == 1 && v[1] + v[2] == 0) state = "no plan"
+      if (b > 1 && !hasledger) state = "not analysed"
+      else if (b > 1 && v[1] + v[2] + v[3] + (b == 3 ? v[4] : 0) == 0) state = "empty"
+      nj = 0; jsections(b, "")
+      head = "    {\"id\":" b ",\"name\":\"" jname[b] "\",\"unit\":\"" (b == 1 ? "task" : "capability") "\",\"state\":\"" state "\"," jnums(b, "") ",\"sections\":["
+      if (nj == 0) print head "]}" (b < 3 ? "," : "")
+      else {
+        print head
+        for (i = 1; i <= nj; i++) print "      " jline[i] (i < nj ? "," : "")
+        print "    ]}" (b < 3 ? "," : "")
+      }
+    }
+    print "  ]"
+    print "}"
+    exit 0
+  }
+
   rt[1] = "1 PLAN"; rt[2] = "2 DOCS"; rt[3] = "3 POTENTIAL"
   nrow = 0
   for (b = 1; b <= 3; b++) {
@@ -478,6 +540,8 @@ rc=$?
 
 if [ "$check" -eq 0 ]; then
   [ -n "$out" ] && printf '%s\n' "$out"
+  # awk itself failing (not a finding about the map) must not look like success to a script.
+  if [ "$rc" -ne 0 ]; then echo "progress.sh: awk failed with exit $rc" >&2; exit 2; fi
   exit 0
 fi
 
