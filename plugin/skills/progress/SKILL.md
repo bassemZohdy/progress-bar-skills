@@ -74,7 +74,7 @@ The script prints the page; you put it in a file, without ever leaving a broken 
 1. **Path.** The `<path>` the user gave; else `docs/progress.html` when the project has a `docs/` folder; else `progress.html` beside the map. Do not create a folder for the default; for a given `<path>` whose folder is missing, ask first.
 2. **Write to a temporary file in the same folder, then rename.** Never redirect straight to the page:
    `bash "<this skill's folder>/scripts/progress.sh" --html <absolute path of PROGRESS.md> > <path>.tmp`
-   When that command exits 0 and the file ends with `</html>`: `mv <path>.tmp <path>`. Otherwise remove `<path>.tmp`, keep the page that was there and report the error.
+   When that command exits 0 and the file ends with `</html>`: `mv <path>.tmp <path>`. Otherwise remove `<path>.tmp`, keep the page that was there, report the error and stop there. Do not get the page another way, and do not try whether another way would work: not another script or a copy of this one, not a changed script, not a page written or finished by hand. You may say what you found and what would probably help; doing it is the user's decision.
 3. **Say** where the page is, that it is a snapshot of this run (rerun `/progress --html` to refresh it) and that committing it is the user's choice. Do not paste the page into the reply.
 
 The page shows what the script shows: nothing in it is yours to edit by hand.
