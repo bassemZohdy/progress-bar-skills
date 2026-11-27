@@ -2,47 +2,60 @@
 
 - Plan: TODO.md, CHANGELOG.md
 - Docs: README.md, skills/progress/SKILL.md
-- Updated: 2026-11-27
+- Updated: 2026-11-28
 
 ## 📚 Documented
 
 ### Bars
 
 - [x] **DOC-001** · M · Bar 1 counts leaf tasks live from checkbox plan files
-  - Source: README.md#the-renderer · Evidence: skills/progress/scripts/progress.sh, tests/expected/sample.txt
+  - Source: README.md#how-the-bars-are-made · Evidence: skills/progress/SKILL.md, tests/trials/run.sh, tests/expected/sample.txt
+  - Note: counted by the agent from the rules of the skill since TASK-018; the show trial passed 7 of 7 on 2026-11-28, every row of the sample project matching the reference
 - [x] **DOC-002** · S · Plan sub-sections by lane or heading, then root tasks with children
-  - Source: README.md#the-renderer · Evidence: tests/expected/sample.txt, tests/expected/roadmap-no-map.txt
+  - Source: skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-003** · S · Unreleased changelog entries count as finished tasks
-  - Source: README.md#the-renderer · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
-- [x] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
-  - Source: README.md#the-renderer · Evidence: tests/fixtures/snapshot/PROGRESS.md, tests/expected/snapshot.txt
+  - Source: skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
+- [ ] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
+  - Source: skills/progress/SKILL.md#steps
+  - Note: written, unverified since TASK-018 removed the fixture that showed it
 - [x] **DOC-005** · M · Bar 2 shows built, planned and not planned capabilities, weighted by size
-  - Source: README.md#the-capability-map · Evidence: skills/progress/scripts/progress.sh, tests/expected/sample.txt
+  - Source: README.md#the-capability-map · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-006** · M · Bar 3 adds prospects and merges an area named under both sections
-  - Source: README.md#the-capability-map · Evidence: skills/progress/scripts/progress.sh, tests/expected/sample.txt
+  - Source: README.md#the-capability-map · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-007** · S · Nested sub-sections with --depth and ASCII bars with --ascii
-  - Source: README.md#use · Evidence: tests/expected/sample-ascii-depth1.txt, tests/expected/sample-depth0-wide.txt
-- [x] **DOC-008** · S · The renderer runs without the agent, read-only, with only bash and awk
-  - Source: README.md#the-renderer · Evidence: tests/run.sh
+  - Source: README.md#use · Evidence: tests/trials/run.sh, tests/expected/sample.txt
+  - Note: since TASK-018 only the nesting is documented, shown at the default depth by the show trial; --depth with another number is not tried, and the ASCII bars went with the scripts
+- [-] **DOC-008** · S · The renderer runs without the agent, read-only, with only bash and awk
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: the scripts were removed by TASK-018
+- [x] **DOC-022** · S · One Markdown file with nothing to set up: no script, no shell and no tool has to exist
+  - Source: README.md#how-the-bars-are-made · Evidence: tests/run.sh, tests/trials/run.sh
+  - Note: the show trial refuses every shell and every writing tool to the agent
+- [ ] **DOC-023** · S · Three inline awk examples that check a count where a shell exists
+  - Source: skills/progress/SKILL.md#counting-with-a-shell
+  - Note: written, unverified by a test; run by hand on the sample project and on one made-up input on 2026-11-28
 
-- [x] **IDEA-010** · S · Same bars for Windows line endings and for paths with spaces
-  - Source: README.md#install · Evidence: tests/run.sh
+- [-] **IDEA-010** · S · Same bars for Windows line endings and for paths with spaces
+  - Source: README.md#install
+  - Note: no longer documented, 2026-11-28: it was a property of the scripts
   - Why: the script strips carriage returns and passes paths through the environment
-- [x] **DOC-020** · S · Runs on gawk, mawk, busybox awk and BWK awk
-  - Source: README.md#install · Evidence: tests/run.sh, skills/progress/scripts/progress.sh
-  - Note: the suite was run by hand under each awk in containers, not in CI
+- [-] **DOC-020** · S · Runs on gawk, mawk, busybox awk and BWK awk
+  - Source: README.md#install
+  - Note: no longer documented, 2026-11-28: it was a property of the scripts
 
 ### Map
 
 - [x] **DOC-009** · M · Capability map in PROGRESS.md with stages, permanent IDs, sizes and cited sources
-  - Source: README.md#the-capability-map · Evidence: skills/progress/scripts/progress.sh, tests/fixtures/sample/PROGRESS.md
-- [x] **DOC-010** · M · Format check with seven failure codes and four warning codes
-  - Source: README.md#the-renderer · Evidence: tests/expected/bad-check.txt, tests/fixtures/bad/PROGRESS.md
+  - Source: README.md#the-capability-map · Evidence: skills/progress/SKILL.md, tests/fixtures/sample/PROGRESS.md, tests/trials/run.sh
+- [-] **DOC-010** · M · Format check with seven failure codes and four warning codes
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: the check went with the scripts; the agent reads the map against its format instead
 - [x] **DOC-011** · S · A dropped item stays in the file and counts nowhere
-  - Source: README.md#the-capability-map · Evidence: tests/fixtures/sample/PROGRESS.md, tests/expected/sample.txt
+  - Source: README.md#the-capability-map · Evidence: tests/fixtures/sample/PROGRESS.md, tests/expected/sample.txt, tests/trials/run.sh
 
-- [x] **IDEA-007** · S · Strict check for CI that fails on stale evidence
-  - Source: README.md#the-renderer · Evidence: tests/test-strict.sh, skills/progress/scripts/progress.sh
+- [-] **IDEA-007** · S · Strict check for CI that fails on stale evidence
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: the check went with the scripts
   - Why: --check already exits 1 on a FAIL and finds missing evidence paths (W1) and finished plan items (W3)
 
 ### Analysis
@@ -50,60 +63,64 @@
 - [x] **DOC-012** · L · First analysis extracts capabilities from the docs, verifies them against code and plan, writes the map and reports
   - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/SKILL.md, PROGRESS.md
 - [x] **DOC-013** · M · Prospect pass proposes undocumented capabilities, each anchored in the repository
-  - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/SKILL.md, PROGRESS.md
+  - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/SKILL.md, tests/trials/run.sh
 - [x] **DOC-014** · S · --show renders the current files without analysis or writing
-  - Source: README.md#use · Evidence: skills/progress/SKILL.md, skills/progress/scripts/progress.sh
+  - Source: README.md#use · Evidence: tests/trials/run.sh, tests/test-trials.sh
+  - Note: the show trial passed 7 of 7 on 2026-11-28 and checks that no file changed
 - [x] **DOC-015** · M · A later run updates the map in place and moves items between stages as the evidence changes
   - Source: README.md#how-honest-each-bar-is · Evidence: PROGRESS.md
-  - Note: exercised once, by the author on this repository on 2026-11-27, not yet by a cold agent
+  - Note: exercised by the author on this repository, last on 2026-11-28, not yet by a cold agent
 - [x] **DOC-016** · S · --prospect adds new prospects, optionally about one theme
   - Source: README.md#use · Evidence: tests/trials/run.sh
-  - Note: the prospect trial passed 11 of 11 on 2026-11-27; a trial is run by hand, not by the suite
-- [x] **DOC-017** · S · An issue tracker as the plan source, on request
-  - Source: skills/progress/SKILL.md#steps · Evidence: skills/progress/scripts/issues-to-plan.sh, tests/test-issues.sh
-  - Note: proven on a fixture issue list, not yet against a live tracker
-- [x] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
-  - Source: skills/progress/SKILL.md#bars-without-the-script · Evidence: tests/trials/run.sh
-  - Note: the byhand trial passed 6 of 6 on 2026-11-27; a trial is run by hand, not by the suite
+  - Note: the prospect trial passed 11 of 11 on 2026-11-28; a trial is run by hand, not by the suite
+- [ ] **DOC-017** · S · An issue tracker as the plan source, on request
+  - Source: skills/progress/SKILL.md#steps
+  - Note: written, unverified: since TASK-018 the agent transcribes the issues by hand, and no run shows it
+- [-] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
+  - Source: skills/progress/SKILL.md#drawing-the-bars
+  - Note: no longer documented as a fallback, 2026-11-28: drawing by the rules is the one way now, see DOC-001
 
 ### Distribution
 
 - [x] **DOC-019** · S · Install as a Claude Code plugin from the marketplace manifest
   - Source: README.md#install · Evidence: tests/run.sh, .claude-plugin/plugin.json, .claude-plugin/marketplace.json
-  - Note: both manifests pass claude plugin validate --strict; installed from the GitHub repository in a configuration of its own on 2026-11-27
+  - Note: both manifests pass claude plugin validate --strict; installed from the GitHub repository in a configuration of its own on 2026-11-27, with the earlier version that had scripts
 - [x] **IDEA-009** · S · Packages for other agents such as Codex
   - Source: README.md#install · Evidence: tests/test-package.sh, plugin.json, gemini-extension.json
-  - Note: on 2026-11-27 Codex installed the plugin and, run headless on the sample project, printed the bars of the renderer; gemini extensions validate accepts the repository; the Copilot CLI install passed the install test of the awesome-copilot intake (github/awesome-copilot#6644) and gh skill publish --dry-run accepts the skill; the npx skills and Cursor installs were not tried
+  - Note: tried on 2026-11-27 with the earlier version that had scripts: Codex installed the plugin, gemini extensions validate accepted the repository and the Copilot CLI install passed the intake test of github/awesome-copilot#6644; the npx skills and Cursor installs were not tried
   - Why: the skill is one Markdown file and one bash script, and the repository holds only a Claude manifest
 
 ### Output
 
-- [x] **IDEA-002** · S · JSON output for badges and dashboards
-  - Source: README.md#the-renderer · Evidence: tests/test-json.sh, tests/expected/sample-json.txt
+- [-] **IDEA-002** · S · JSON output for badges and dashboards
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: the per-section counters in progress.sh (WT_, N_) hold every number a consumer needs
-- [x] **IDEA-003** · S · List the items under each sub-section
-  - Source: README.md#the-renderer · Evidence: tests/test-items.sh, tests/expected/sample-items.txt
+- [-] **IDEA-003** · S · List the items under each sub-section
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: the renderer parses every item title (ititle) and never prints one
-- [x] **IDEA-001** · M · HTML status page with the three bars and the items behind them
-  - Source: README.md#the-renderer · Evidence: tests/test-html.sh, skills/progress/scripts/progress.sh, tests/trials/run.sh, tests/test-trials.sh
-  - Note: as the agent command /progress --show --html, the html trial passed 9 of 9 on 2026-11-27
+- [-] **IDEA-001** · M · HTML status page with the three bars and the items behind them
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: progress.sh already builds the whole section tree (build, rowtext) and only its last step prints text
-- [x] **DOC-021** · S · A failed render keeps the status page that was there and is reported, and the page is not made another way
-  - Source: README.md#the-renderer · Evidence: tests/trials/run.sh, tests/test-trials.sh
-  - Note: the htmlfail trial passed 11 of 11 on 2026-11-27 with the real renderer free to call (FIX-014); before that rule one run in five tried it
-- [x] **IDEA-004** · S · One-line mode for a status line or a README badge
-  - Source: README.md#the-renderer · Evidence: tests/test-line.sh, skills/progress/scripts/progress.sh
+- [-] **DOC-021** · S · A failed render keeps the status page that was there and is reported, and the page is not made another way
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: the status page was removed by TASK-018
+- [-] **IDEA-004** · S · One-line mode for a status line or a README badge
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: alloc in progress.sh already draws a bar at any width down to 8 cells
 
 ### Trend
 
-- [x] **IDEA-005** · M · Progress over time from the git history of the map
-  - Source: README.md#the-renderer · Evidence: tests/test-history.sh, skills/progress/scripts/progress-history.sh, tests/trials/run.sh, tests/test-trials.sh
-  - Note: as the agent command /progress --history, the history trial passed 7 of 7 on 2026-11-27, after FIX-012 stopped its comment from reading shares off the cells
+- [-] **IDEA-005** · M · Progress over time from the git history of the map
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: PROGRESS.md is one versioned file with an Updated date, so every commit of it is a snapshot the renderer can read
-- [x] **IDEA-006** · M · Roll-up of several projects in one view
-  - Source: README.md#the-renderer · Evidence: tests/test-rollup.sh, skills/progress/scripts/progress-rollup.sh, tests/trials/run.sh
-  - Note: as the agent command /progress --rollup, the rollup trial passed 6 of 6 on 2026-11-27
+- [-] **IDEA-006** · M · Roll-up of several projects in one view
+  - Source: README.md#how-the-bars-are-made
+  - Note: no longer documented, 2026-11-28: removed with the scripts by TASK-018
   - Why: progress.sh takes the path of any map and prints one self-contained block per project
 
 ## 🔭 Prospects
