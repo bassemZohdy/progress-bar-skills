@@ -1,2 +1,0 @@
-WARN W3: DOC-003: every plan item it names is finished (TASK-3.1); verify and mark it [x]
-check: ok (3 map items, 4 plan tasks, 4 cited paths)
