@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **FEAT-016** (feat): Package the skill for other agents and for the plugin directories: an Agent Plugins manifest (plugin.json) for Codex, Copilot and Cursor, a Gemini CLI extension manifest, frontmatter with only the fields of the Agent Skills specification, repository, homepage and an icon in the Claude manifest, and one install line per agent in the README. Ref: README.md#install. Validated: `bash tests/test-package.sh`. Docs: updated README.md.
 - **FEAT-010** (feat): Add --line to the renderer: the three bars on one line, 8 cells each, for a shell prompt or a status line. Ref: README.md#the-renderer. Validated: `bash tests/test-line.sh`. Docs: updated README.md.
 - **FEAT-009** (feat): Add progress-rollup.sh: one row per project with its three bars, for folders or maps given on the command line, and a total line; /progress --rollup shows it. Ref: README.md#the-renderer. Validated: `bash tests/test-rollup.sh`. Docs: updated README.md.
 - **FEAT-008** (feat): Add progress-history.sh: the three bars over time, one row per commit of the map or its plan sources where a number changed, plus the working tree; /progress --history shows it. Ref: README.md#the-renderer. Validated: `bash tests/test-history.sh`. Docs: updated README.md.
