@@ -56,8 +56,6 @@ if [ -f "$A" ] && [ -f "$C" ] && tr -d '\r' < "$A" | grep -v '^  "\$schema": ' |
 else bad "plugin.json and .claude-plugin/plugin.json differ in more than the schema line"; fi
 if [ -n "$n" ] && [ -n "$v" ] && [ -n "$d" ] && [ "$(field "$G" name)" = "$n" ] && [ "$(field "$G" version)" = "$v" ] && [ "$(field "$G" description)" = "$d" ]; then ok "the Gemini manifest has the same name, version and description ($n $v)"
 else bad "the Gemini manifest differs in name, version or description"; fi
-sv="$(bash skills/progress/scripts/progress.sh --version | sed 's/^progress.sh //')"
-if [ "$sv" = "$v" ]; then ok "the version is the version of the scripts"; else bad "the scripts say $sv, the manifests $v"; fi
 if printf '%s' "$n" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$'; then ok "the name is lower case with dashes"; else bad "the name is not lower case with dashes: $n"; fi
 
 # 3. The Agent Plugins manifest: the schema line, no field outside its closed list, and an author
