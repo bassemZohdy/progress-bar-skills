@@ -90,10 +90,20 @@ done
 # 3. They agree. The Agent Plugins manifest is the Claude manifest plus the schema line, so no
 #    field can drift; the Codex manifest has the same name, version, description and repository.
 n="$(field "$C" name)"; v="$(field "$C" version)"; d="$(field "$C" description)"
-if [ -f "$A" ] && [ -f "$C" ] && tr -d '\r' < "$A" | grep -v '^  "\$schema": ' | cmp -s - <(tr -d '\r' < "$C"); then ok "plugin.json is .claude-plugin/plugin.json plus the schema line"
-else bad "plugin.json and .claude-plugin/plugin.json differ in more than the schema line"; fi
+# Three fields are for the plugin directory of Claude alone and stand only in its manifest.
+own='^  "(displayName|supportUrl|privacyPolicyUrl)": "[^"]*",?$'
+if [ -f "$A" ] && [ -f "$C" ] && tr -d '\r' < "$A" | grep -v '^  "\$schema": ' | cmp -s - <(tr -d '\r' < "$C" | grep -vE "$own"); then ok "plugin.json is .claude-plugin/plugin.json plus the schema line, without the three fields of the Claude directory"
+else bad "plugin.json and .claude-plugin/plugin.json differ in more than the schema line and the three fields of the Claude directory"; fi
+# TASK-020: what the directory lists, and a privacy policy at the address the manifests name.
+pp="$(field "$C" privacyPolicyUrl)"
+if [ -n "$(field "$C" displayName)" ] && [ "$(field "$C" supportUrl)" = "$(field "$C" repository)/issues" ] && [ "$pp" = "$(field "$C" repository)/blob/main/PRIVACY.md" ]; then ok "the Claude manifest has a display name, a support link and a privacy policy link"; else bad "the Claude manifest lacks displayName, supportUrl or privacyPolicyUrl, or they point elsewhere"; fi
+# The name of the file is compared letter for letter: an address on GitHub minds the case.
+if ls | grep -qx 'PRIVACY\.md' && grep -q '^# Privacy policy' PRIVACY.md && grep -q '^Last updated 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]\.' PRIVACY.md && grep -q 'PROGRESS\.md' PRIVACY.md && grep -q '^## What the plugin collects' PRIVACY.md; then ok "PRIVACY.md is there, with its date and what the plugin collects and writes"; else bad "PRIVACY.md is missing, misnamed, or lacks its date or what the plugin collects and writes"; fi
+if command -v jq >/dev/null 2>&1; then
+  if [ "$(jq -r '.interface.displayName' "$X" 2>/dev/null)" = "$(field "$C" displayName)" ]; then ok "the display name is the same for Claude and for Codex"; else bad "the display names of the Claude and the Codex manifest differ"; fi
+else echo "SKIP the display name of the Codex manifest was not read (no jq)"; fi
 # Every field of the Claude manifest stands in the Codex manifest, line for line.
-drift="$(tr -d '\r' < "$C" | sed 's/,$//' | grep '^  "' | while IFS= read -r l; do tr -d '\r' < "$X" | sed 's/,$//' | grep -qxF -- "$l" || printf '%s;' "$(printf '%s' "$l" | cut -c1-40)"; done)"
+drift="$(tr -d '\r' < "$C" | sed 's/,$//' | grep "^  \"" | grep -vE "$own" | while IFS= read -r l; do tr -d '\r' < "$X" | sed 's/,$//' | grep -qxF -- "$l" || printf '%s;' "$(printf '%s' "$l" | cut -c1-40)"; done)"
 if [ -n "$n" ] && [ -n "$v" ] && [ -n "$d" ] && [ -f "$X" ] && [ -z "$drift" ]; then ok "the Codex manifest holds every field of the Claude manifest, unchanged ($n $v)"
 else bad "the Codex manifest differs from the Claude manifest in: $drift"; fi
 if printf '%s' "$n" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$'; then ok "the name is lower case with dashes"; else bad "the name is not lower case with dashes: $n"; fi
@@ -110,7 +120,7 @@ if tr -d '\r' < "$A" | grep -qE '^  "keywords": \["[a-z0-9-]+"(, "[a-z0-9-]+")*\
 # 5. The Codex manifest says where its skills are and what a plugin directory lists, and the two
 #    icons it names are the icon of the plugin.
 if command -v jq >/dev/null 2>&1; then
-  if jq -e --arg repo "$(field "$C" repository)" '.skills == "./skills/" and (.interface | (.displayName | length > 0) and (.shortDescription | length > 0) and (.longDescription | length > 0) and (.developerName | length > 0) and (.category | length > 0) and (.capabilities | type == "array" and length > 0) and (.websiteURL == $repo) and (.supportURL == $repo + "/issues") and (.defaultPrompt | type == "array" and length > 0) and .composerIcon == "./assets/icon.png" and .logo == "./assets/icon.png")' "$X" >/dev/null 2>&1; then ok "the Codex manifest has its skills folder and a whole interface"; else bad "the Codex manifest lacks skills or a field of its interface"; fi
+  if jq -e --arg repo "$(field "$C" repository)" '.skills == "./skills/" and (.interface | (.displayName | length > 0) and (.shortDescription | length > 0) and (.longDescription | length > 0) and (.developerName | length > 0) and (.category | length > 0) and (.capabilities | type == "array" and length > 0) and (.websiteURL == $repo) and (.supportURL == $repo + "/issues") and (.defaultPrompt | type == "array" and length > 0) and (.privacyPolicyURL == $repo + "/blob/main/PRIVACY.md") and .composerIcon == "./assets/icon.png" and .logo == "./assets/icon.png")' "$X" >/dev/null 2>&1; then ok "the Codex manifest has its skills folder and a whole interface"; else bad "the Codex manifest lacks skills or a field of its interface"; fi
 else echo "SKIP the interface of the Codex manifest was not read (no jq)"; fi
 if [ -f "$P/assets/icon.png" ] && cmp -s "$P/assets/icon.png" "$I"; then ok "plugin/assets/icon.png is the icon of the plugin"; else bad "plugin/assets/icon.png is missing or is not the icon"; fi
 

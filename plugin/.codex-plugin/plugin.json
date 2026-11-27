@@ -17,6 +17,7 @@
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/bassemZohdy/progress-bar-skills",
     "supportURL": "https://github.com/bassemZohdy/progress-bar-skills/issues",
+    "privacyPolicyURL": "https://github.com/bassemZohdy/progress-bar-skills/blob/main/PRIVACY.md",
     "defaultPrompt": [
       "Show the progress of this project",
       "What do the docs describe that is not planned yet?",
