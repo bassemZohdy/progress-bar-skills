@@ -28,10 +28,16 @@
 # Needs the claude CLI (history: git too). The temporary folder is removed after a pass and kept
 # after a failure (KEEP=1 keeps it always); its path is printed.
 # Exit codes: 0 every assertion passed, 1 an assertion failed, 2 a trial could not run.
+#
+# TRIAL_REPLY=<absolute path of a file> checks a reply written by hand and starts no agent: the
+# file is taken as the reply of the agent, and a line that holds only @OUTPUT@ stands for the
+# output of the script (history, rollup). It is there to test the assertions themselves:
+# tests/test-trials.sh uses it.
 self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$self")/../.." || exit 2
 cases="prospect byhand html history rollup"
-usage() { sed -n '2,30p' "$self" | sed 's/^# \{0,1\}//'; }
+# The usage is the comment block above, without its marks.
+usage() { awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$self"; }
 
 if [ "${1:-}" = "--list" ]; then printf '%s\n' $cases; exit 0; fi
 if [ "$#" -eq 0 ]; then usage; exit 2; fi
@@ -54,7 +60,8 @@ if [ "$#" -gt 1 ]; then
   exit "$worst"
 fi
 trial="$1"
-if ! command -v claude >/dev/null 2>&1; then echo "cannot run: the claude CLI is not installed"; exit 2; fi
+if [ -z "${TRIAL_REPLY:-}" ] && ! command -v claude >/dev/null 2>&1; then echo "cannot run: the claude CLI is not installed"; exit 2; fi
+if [ -n "${TRIAL_REPLY:-}" ] && [ ! -f "$TRIAL_REPLY" ]; then echo "cannot run: TRIAL_REPLY names no file: $TRIAL_REPLY"; exit 2; fi
 if [ "$trial" = "history" ] && ! command -v git >/dev/null 2>&1; then echo "cannot run: git is not installed"; exit 2; fi
 # timeout is missing on a stock macOS: run without a limit there rather than fail to start.
 limit=""
@@ -106,6 +113,13 @@ deny=()
 also=()
 run_agent() {
   local prompt="$1" mode="$2"; shift 2
+  # A reply written by hand takes the place of the agent.
+  if [ -n "${TRIAL_REPLY:-}" ]; then
+    echo "TRIAL_REPLY is set: no agent starts, the reply is $TRIAL_REPLY"
+    tr -d '\r' < "$TRIAL_REPLY" | awk -v f="$tmp/want.txt" '$0 == "@OUTPUT@" { while ((getline line < f) > 0) print line; close(f); next } { print }' > "$tmp/reply.txt"
+    : > "$tmp/stderr.txt"
+    return 0
+  fi
   local refuse=() dirs=(--add-dir "$plugin") d
   if [ "${#deny[@]}" -gt 0 ]; then refuse=(--disallowedTools "${deny[@]}"); fi
   if [ "${#also[@]}" -gt 0 ]; then for d in "${also[@]}"; do dirs+=(--add-dir "$(native "$d")"); done; fi
@@ -133,7 +147,8 @@ rootrow() {
 }
 
 finish() {
-  echo "$pass passed, $failed failed"
+  if [ -n "${TRIAL_REPLY:-}" ]; then echo "$pass passed, $failed failed (TRIAL_REPLY: a reply written by hand, no agent ran)"
+  else echo "$pass passed, $failed failed"; fi
   if [ "$failed" -ne 0 ]; then
     echo "--- last lines of the agent reply"; tail -n 25 "$tmp/reply.txt"
     echo "--- stderr"; tail -n 5 "$tmp/stderr.txt"
@@ -300,6 +315,14 @@ if [ "$trial" = "history" ]; then
   if [ "$rc" -eq 0 ]; then ok "the agent run ended normally"; else bad "the agent run ended with exit $rc"; finish; fi
 
   shown "$tmp/want.txt" "the history ($rows rows)"
+  # FIX-012: a row prints one percentage and one count per bar. A line about the planned, the
+  # not-planned or the prospect share was read off the 12 cells, where a cell can move by rounding
+  # alone: here the planned share is 37% in every commit and its cells go from 4 to 5. The check
+  # is about what is printed, not about what is true (the not-planned share does fall here, from
+  # 47% to 37%), and it is a search for words: it can miss a new way of saying it.
+  shares='(planned|prospect|documented)[^a-z]+(share|portion|segment|slice|fraction|proportion|percentage|cells?)|(share|portion|segment|slice|fraction|proportion|percentage|cells?) of [a-z -]*(planned|prospect)|not[ -](yet[ -])?planned|unplanned|▒|░'
+  if part after | grep -qiE "$shares"; then bad "the lines after it name a planned, not-planned or prospect share, which the history does not print"
+  else ok "the lines after it name no planned, not-planned or prospect share"; fi
   # Nothing else: no analysis, no write, no commit.
   allfiles "$proj" > "$tmp/all-after.txt"
   if cmp -s "$tmp/all-before.txt" "$tmp/all-after.txt"; then ok "no file of the project changed"; else bad "files changed"; diff "$tmp/all-before.txt" "$tmp/all-after.txt" | head -10; fi
