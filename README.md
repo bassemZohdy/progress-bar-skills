@@ -68,7 +68,7 @@ mkdir -p ~/.claude/skills && cp -r progress-bar-skills/skills/progress ~/.claude
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
 - In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the arguments of the table below as words.
-- What was tried: the Claude Code and the Codex install, a run of the skill in Codex that printed the bars of the renderer, and the Gemini extension check, each with its own CLI. The Copilot, `npx skills` and `gh skill` commands follow their documentation and were not run here; Cursor reads the same `plugin.json`, and its install was not tried either.
+- What was tried: the Claude Code and the Codex install, a run of the skill in Codex that printed the bars of the renderer, and the Gemini extension check, each with its own CLI. The Copilot CLI install passed the install test of the awesome-copilot marketplace intake, and `gh skill publish --dry-run` accepts the skill. The `npx skills` command follows its documentation and was not run here; Cursor reads the same `plugin.json`, and its install was not tried either.
 
 The renderer needs bash and awk (Git Bash on Windows). Nothing else. It is tested with gawk, mawk, busybox awk and BWK awk (the family macOS ships), and it reads files with Windows line endings and paths with spaces.
 

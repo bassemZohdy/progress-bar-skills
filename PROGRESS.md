@@ -73,7 +73,7 @@
   - Note: both manifests pass claude plugin validate --strict; installed from the GitHub repository in a configuration of its own on 2026-11-27
 - [x] **IDEA-009** · S · Packages for other agents such as Codex
   - Source: README.md#install · Evidence: tests/test-package.sh, plugin.json, gemini-extension.json
-  - Note: on 2026-11-27 Codex installed the plugin and, run headless on the sample project, printed the bars of the renderer; gemini extensions validate accepts the repository; the Copilot, npx skills, gh skill and Cursor installs were not tried
+  - Note: on 2026-11-27 Codex installed the plugin and, run headless on the sample project, printed the bars of the renderer; gemini extensions validate accepts the repository; the Copilot CLI install passed the install test of the awesome-copilot intake (github/awesome-copilot#6644) and gh skill publish --dry-run accepts the skill; the npx skills and Cursor installs were not tried
   - Why: the skill is one Markdown file and one bash script, and the repository holds only a Claude manifest
 
 ### Output
