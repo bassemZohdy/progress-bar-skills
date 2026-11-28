@@ -134,7 +134,7 @@ The agent counts and draws them itself, from rules in the skill: which checkbox 
 bash tests/run.sh
 ```
 
-`tests/run.sh` covers the layout of the repository, the manifests and the checks of the trials; it needs no network and starts no agent.
+`tests/run.sh` covers the layout of the repository, the manifests, the three shell examples of the skill (`tests/test-examples.sh` takes them out of `SKILL.md` and runs them) and the checks of the trials; it needs no network and starts no agent.
 
 What an agent does with the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of the sample project in `tests/fixtures/sample`, and shell assertions check what it leaves, its reply or the map.
 
