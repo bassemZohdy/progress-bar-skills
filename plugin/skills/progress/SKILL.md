@@ -172,10 +172,22 @@ awk '/^[ \t]*(```|~~~)/ { fence = !fence } fence { next }
   END { for (i = 1; i <= n; i++) if (leaf[i] && mk[i] != "-") { all++; c[mk[i]]++ }
         print c["x"] + 0 " of " all + 0 " leaf tasks done, " c["/"] + 0 " active, " c["!"] + 0 " blocked" }' TODO.md
 
-# Bar 1: the entries of the changelog not released yet (one with Includes: counts as the IDs it lists).
-awk '/^[ \t]*(```|~~~)/ { fence = !fence } fence { next }
-  /^## \[?Unreleased\]?/ { on = 1; next } /^## / { on = 0 } on && /^[-*+] / { n++ }
-  END { print n + 0 " unreleased entries" }' CHANGELOG.md
+# Bar 1: the tasks of the changelog not released yet. An entry is one task, or the leaf IDs after
+# its Includes: (an ID that another ID of the list continues, as A-1.1 by A-1.1.2, is a parent).
+# The list is the IDs that follow the word, up to the first word that is not an ID (FEAT-001.2).
+awk 'function tasks(s,   w, id, seen, m, n, i, j, t, k, leaf) {
+    while (!n && match(s, /[Ii]ncludes:/)) { s = substr(s, RSTART + RLENGTH); m = split(s, w, /[ \t,;]+/)
+      for (i = 1; i <= m; i++) { t = w[i]; gsub(/^[`*]+|[.`*]+$/, "", t)
+        if (t == "" || t == "and") continue
+        if (t !~ /^[A-Za-z][A-Za-z0-9]*-[0-9]+(\.[0-9]+)*$/) break
+        if (!(t in seen)) { seen[t] = 1; id[++n] = t } } }
+    for (i = 1; i <= n; i++) { leaf = 1; for (j = 1; j <= n; j++) if (index(id[j], id[i] ".") == 1) leaf = 0; k += leaf }
+    return k ? k : 1 }
+  { sub(/\r$/, "") } /^[ \t]*(```|~~~)/ { fence = !fence; next } fence { next }
+  /^#/ || /^[-*+] / { if (cur != "") { total += tasks(cur); cur = "" } }
+  /^## \[?Unreleased\]?/ { on = 1; next } /^## / { on = 0 }
+  on && /^[-*+] / { e++; cur = $0; next } on && cur != "" && /^[ \t]+[^ \t]/ { cur = cur " " $0 }
+  END { if (cur != "") total += tasks(cur); print total + 0 " tasks in " e + 0 " unreleased entries" }' CHANGELOG.md
 
 # Bars 2 and 3: the items of the map by section and marker, with their weight (S 1, M 2, L 3, XL 5).
 awk '/^[ \t]*(```|~~~)/ { fence = !fence } fence { next }

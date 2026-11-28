@@ -2,8 +2,8 @@
 # Tests of the repository. Run from anywhere: bash tests/run.sh
 # The skill ships no script, so there is no program to test here: what an agent does with the skill
 # is tested by the trials (tests/trials/run.sh), which start an agent and are not run by this file.
-# This file checks what can be checked without one: the layout, the manifests, and that the
-# comparison the trials make is a real one.
+# This file checks what can be checked without one: the layout, the manifests, the three shell
+# examples the skill holds, and that the comparison the trials make is a real one.
 cd "$(dirname "$0")/.." || exit 2
 pass=0; failed=0
 ok() { pass=$((pass + 1)); echo "ok   $1"; }
@@ -52,6 +52,11 @@ else bad "the plugin is not the folder plugin/, or tests are inside it"; fi
 pout="$(bash tests/test-package.sh 2>&1)"; prc=$?
 if [ "$prc" -eq 0 ]; then ok "packages (tests/test-package.sh)"; else bad "packages: run bash tests/test-package.sh"; fi
 if printf '%s\n' "$pout" | grep -q '^SKIP'; then echo "SKIP packages: $(printf '%s\n' "$pout" | grep -c '^SKIP') check(s) were not made (jq is missing)"; fi
+
+# FIX-021: the three shell examples of the skill, taken out of SKILL.md and run, give the counts
+# of the reference on the sample project and hold on files written to mislead them.
+eout="$(bash tests/test-examples.sh 2>&1)"; erc=$?
+if [ "$erc" -eq 0 ]; then ok "shell examples of the skill (tests/test-examples.sh)"; else bad "shell examples of the skill: run bash tests/test-examples.sh"; printf '%s\n' "$eout" | grep '^FAIL' | head -n 5 | sed 's/^/     /'; fi
 
 # The trial harness parses, lists its cases and refuses a name it does not know; the trials
 # themselves start an agent and are not run here.
