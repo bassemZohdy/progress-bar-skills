@@ -15,9 +15,8 @@
   - Source: plugin/skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-003** · S · Unreleased changelog entries count as finished tasks
   - Source: plugin/skills/progress/SKILL.md#drawing-the-bars · Evidence: tests/fixtures/sample/CHANGELOG.md, tests/expected/sample.txt
-- [ ] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
-  - Source: plugin/skills/progress/SKILL.md#steps
-  - Note: written, unverified since TASK-018 removed the fixture that showed it
+- [x] **DOC-004** · S · A plan that is not a checkbox list is counted from a Plan section of the map
+  - Source: plugin/skills/progress/SKILL.md#steps · Evidence: tests/trials/run.sh, tests/fixtures/ledger/PLAN.md, tests/test-trials.sh
 - [x] **DOC-005** · M · Bar 2 shows built, planned and not planned capabilities, weighted by size
   - Source: README.md#the-capability-map · Evidence: tests/trials/run.sh, tests/expected/sample.txt
 - [x] **DOC-006** · M · Bar 3 adds prospects and merges an area named under both sections
@@ -74,7 +73,7 @@
   - Note: the prospect trial passed 11 of 11 on 2026-11-28; a trial is run by hand, not by the suite
 - [ ] **DOC-017** · S · An issue tracker as the plan source, on request
   - Source: plugin/skills/progress/SKILL.md#steps
-  - Note: written, unverified: since TASK-018 the agent transcribes the issues by hand, and no run shows it
+  - Note: written, unverified: no run reads a tracker. The transcription into the Plan section is the one the ledger trial shows (DOC-004); a trial with a stand-in tracker was dropped on 2026-11-28 as more test machinery than the one sentence of the rule is worth
 - [-] **DOC-018** · S · Bars drawn by hand when bash or awk is missing
   - Source: plugin/skills/progress/SKILL.md#drawing-the-bars
   - Note: no longer documented as a fallback, 2026-11-28: drawing by the rules is the one way now, see DOC-001
