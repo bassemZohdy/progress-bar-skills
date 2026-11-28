@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-28
+
 ### Added
 
 - **FEAT-016** (feat): Package the skill for other agents and for the plugin directories: an Agent Plugins manifest (plugin.json) for Codex, Copilot and Cursor, a Gemini CLI extension manifest, frontmatter with only the fields of the Agent Skills specification, repository, homepage and an icon in the Claude manifest, and one install line per agent in the README. Ref: README.md#install. Validated: `bash tests/test-package.sh`. Docs: updated README.md.
