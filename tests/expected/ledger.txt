@@ -1,0 +1,4 @@
+1 PLAN                      ██████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒   43%  3/7 tasks done · 1 active · 1 blocked
+  Milestone 1: Read feeds   ████████████████▒▒▒▒▒▒▒▒   67%  2/3 · 1 active
+  Milestone 2: Stay curre…  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   33%  1/3 · 1 blocked
+  Milestone 3: Share        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒    0%  0/1

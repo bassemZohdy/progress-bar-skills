@@ -41,6 +41,12 @@ if [ -z "$x" ]; then ok "the manifests name no script and no argument"; else bad
 # The reference rows of the sample project are there for the trials, with all three bars.
 if [ "$(grep -cE '^[123] (PLAN|DOCS|POTENTIAL) ' tests/expected/sample.txt)" -eq 3 ]; then ok "tests/expected/sample.txt holds the three bars of the sample project"; else bad "tests/expected/sample.txt does not hold the three bars"; fi
 
+# TASK-022: the ledger trial has its sample project, a plan that is no checkbox list of work
+# packages, and its references: the bar 1 rows and one line for each work package of the plan.
+packs="$(tr -d '\r' < tests/fixtures/ledger/PLAN.md | grep -cE '^### WP-[0-9]+ ')"
+if [ "$packs" -gt 0 ] && [ ! -e tests/fixtures/ledger/PROGRESS.md ] && [ "$(grep -cE '^WP-[0-9]+ (done|active|blocked|cancelled|open) ' tests/expected/ledger.plan)" -eq "$packs" ] && [ "$(grep -cE '^(1 PLAN|  [A-Za-z]).*[█▒]{8}' tests/expected/ledger.txt)" -eq 4 ]; then ok "the ledger sample has no map, and the references name its $packs work packages and the 4 rows of bar 1"
+else bad "the ledger sample or its references: $packs work packages in PLAN.md"; fi
+
 # TASK-019: the plugin is the folder plugin/, as in the owner's other skill repositories, and the
 # tests are outside it, so that a plugin directory that accepts no code can take the folder. What
 # the folder holds and that both marketplace files point at it is checked by tests/test-package.sh.
@@ -62,7 +68,7 @@ if [ "$erc" -eq 0 ]; then ok "shell examples of the skill (tests/test-examples.s
 # themselves start an agent and are not run here.
 bash tests/trials/run.sh no-such-case >/dev/null 2>&1; trc=$?
 bash tests/trials/run.sh "show prospect" >/dev/null 2>&1; trc2=$?
-if bash -n tests/trials/run.sh && [ "$(bash tests/trials/run.sh --list | tr '\n' ' ')" = "show prospect " ] && [ "$trc" -eq 2 ] && [ "$trc2" -eq 2 ]; then ok "trial harness lists its cases and refuses an unknown name"; else bad "trial harness: --list, or an unknown name is not refused (exit $trc, $trc2)"; fi
+if bash -n tests/trials/run.sh && [ "$(bash tests/trials/run.sh --list | tr '\n' ' ')" = "show prospect ledger " ] && [ "$trc" -eq 2 ] && [ "$trc2" -eq 2 ]; then ok "trial harness lists its cases and refuses an unknown name"; else bad "trial harness: --list, or an unknown name is not refused (exit $trc, $trc2)"; fi
 # Its usage is its whole header comment, down to the last line.
 if [ "$(bash tests/trials/run.sh | tr -d '\r' | tail -n 1)" = "tests/test-trials.sh uses it." ]; then ok "trial harness prints its whole usage"; else bad "trial harness: the usage is cut short"; fi
 
