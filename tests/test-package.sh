@@ -5,9 +5,10 @@
 #   plugin/.claude-plugin/plugin.json   Claude Code (with the icon beside it)
 #   plugin/plugin.json                  the Agent Plugins format that Codex, Copilot and Cursor read
 #   plugin/.codex-plugin/plugin.json    Codex, with what its plugin directory lists (interface)
-# and two files at the root of the repository point at the folder:
+# and three files at the root of the repository point at the folder:
 #   .claude-plugin/marketplace.json     for Claude Code and the agents that read its format
 #   .agents/plugins/marketplace.json    for Codex
+#   .cursor-plugin/marketplace.json     for Cursor
 # The first two manifests are read with sed, so each has one fixed shape, which is checked first:
 # a brace line, one top-level field per line two blanks in, a brace line.
 cd "$(dirname "$0")/.." || exit 2
@@ -139,6 +140,12 @@ if [ -n "$mn" ] && [ "$(printf '%s\n' "$entry" | grep -c .)" -eq 1 ] && printf '
 if command -v jq >/dev/null 2>&1; then
   if jq -e --arg n "$n" --arg m "$mn" '.name == $m and (.plugins | length == 1) and .plugins[0].name == $n and .plugins[0].source.source == "local" and .plugins[0].source.path == "./plugin"' "$MA" >/dev/null 2>&1; then ok "the Codex marketplace file lists $n at ./plugin"; else bad "the Codex marketplace file does not list $n at ./plugin"; fi
 else echo "SKIP the Codex marketplace file was not read (no jq)"; fi
+# TASK-024: Cursor reads .cursor-plugin/marketplace.json at the root of the repository for a plugin
+# in a folder; the plugin itself it reads from the Agent Plugins manifest plugin/plugin.json.
+MC=.cursor-plugin/marketplace.json
+if command -v jq >/dev/null 2>&1; then
+  if [ -f "$MC" ] && jq -e --arg n "$n" --arg d "$(field "$C" description)" '.name == $n and (.owner.name | length > 0) and (.plugins | length == 1) and .plugins[0].name == $n and .plugins[0].source == "plugin" and .plugins[0].description == $d' "$MC" >/dev/null 2>&1; then ok "the Cursor marketplace file lists $n in the folder plugin, with the description of the manifests"; else bad "the Cursor marketplace file is missing or does not list $n in the folder plugin"; fi
+else echo "SKIP the Cursor marketplace file was not read (no jq)"; fi
 
 # 8. The skill keeps to the Agent Skills specification, so that an agent which checks it loads it:
 #    only the six fields of the specification, each a plain value on its line (a quoted one under

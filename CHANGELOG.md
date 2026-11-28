@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **TASK-024** (feat): Add the marketplace file Cursor reads at the root of a repository whose plugin sits in a folder, in the shape core-skills uses, so the Cursor marketplace finds the plugin in plugin/. Ref: README.md#install. Validated: `bash tests/test-package.sh`. Docs: none.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
