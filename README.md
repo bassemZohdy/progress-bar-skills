@@ -136,13 +136,14 @@ bash tests/run.sh
 
 `tests/run.sh` covers the layout of the repository, the manifests, the three shell examples of the skill (`tests/test-examples.sh` takes them out of `SKILL.md` and runs them) and the checks of the trials; it needs no network and starts no agent.
 
-What an agent does with the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of the sample project in `tests/fixtures/sample`, and shell assertions check what it leaves, its reply or the map.
+What an agent does with the skill is tested by trials: a headless Claude Code session runs the skill from this repository on a copy of a sample project under `tests/fixtures`, and shell assertions check what it leaves, its reply or the map. `sample` is a project with a checkbox backlog and a map; `ledger` has no map, and its plan is a ledger of work packages with `status:` fields.
 
 ```bash
 bash tests/trials/run.sh --list       # the cases
 bash tests/trials/run.sh show         # /progress --show with no shell: every row has the cells, percentages and counts of tests/expected/sample.txt
 bash tests/trials/run.sh prospect     # /progress --prospect: IDs and sizes kept, 1 to 5 new prospects, a dropped one not proposed again
+bash tests/trials/run.sh ledger       # /progress on a plan that is no checkbox list: Plan: none, one task per work package with the marker of its status, the rows of bar 1
 bash tests/trials/run.sh show prospect   # several cases, one after another
 ```
 
-A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. What the suite does run is `tests/test-trials.sh`: it gives the `show` trial replies written by hand (`TRIAL_REPLY=<file>`), without an agent, to show that its comparison fails when a cell, a percentage or a count is wrong and passes when only a label or the order differs.
+A trial uses the network and your Claude usage and takes a few minutes, so the suite above never runs one. What the suite does run is `tests/test-trials.sh`: it gives the `show` trial replies written by hand (`TRIAL_REPLY=<file>`), without an agent, to show that its comparison fails when a cell, a percentage or a count is wrong and passes when only a label or the order differs. It gives the `ledger` trial maps written by hand as well (`TRIAL_MAP=<file>`): the right map passes, and one with a checklist box taken as a task, a missing work package, a wrong marker or a task under the wrong heading fails on that point.
