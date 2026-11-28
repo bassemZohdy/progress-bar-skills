@@ -31,9 +31,8 @@
 - [x] **DOC-022** · S · One Markdown file with nothing to set up: no script, no shell and no tool has to exist
   - Source: README.md#how-the-bars-are-made · Evidence: tests/run.sh, tests/trials/run.sh
   - Note: the show trial refuses every shell and every writing tool to the agent
-- [ ] **DOC-023** · S · Three inline awk examples that check a count where a shell exists
-  - Source: plugin/skills/progress/SKILL.md#counting-with-a-shell
-  - Note: written, unverified by a test; run by hand on the sample project and on one made-up input on 2026-11-28
+- [x] **DOC-023** · S · Three inline awk examples that check a count where a shell exists
+  - Source: plugin/skills/progress/SKILL.md#counting-with-a-shell · Evidence: tests/test-examples.sh
 
 - [-] **IDEA-010** · S · Same bars for Windows line endings and for paths with spaces
   - Source: README.md#install
