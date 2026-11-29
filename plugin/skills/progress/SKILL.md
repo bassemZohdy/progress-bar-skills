@@ -13,17 +13,17 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 - Every figure is approximate: write it with a tilde (~62%). A few percent of drift is fine.
 - Sizes are the same everywhere: small = 1, medium = 2, large = 4. A share is weight over weight.
-- Draw each bar as a row of block characters, any width (█ done or built, ▒ planned, ░ the rest), then the figures.
+- Draw each bar as a row of block characters, any width (█ done or built, ▒ planned, ░ not planned or open; for Vision ▒ documented, ░ not documented), then the figures.
 
 ## Calls
 
-- `/progress`: if saved results exist (the size tags and the Plan line below), show them with their as-of date (the oldest date) and do no new analysis: read only the file that holds them, not the plan or the code. With no saved results, calculate bars 1 and 2, show them with today as the as-of date, and offer bar 3.
+- `/progress`: read only the file that holds the saved results (the size tags and the Plan line, see Remembering sizes). If all are there, show them with their as-of date (the oldest date) and do no new analysis. A missing Plan line, or a capability with no tag, counts as not saved, so a file with only tags, or only a Plan line, is half saved. Calculate just the missing part, keep the existing tags, ask first as below, then show everything. With nothing saved, calculate bars 1 and 2, show them with today as the as-of date, and offer bar 3.
 - `/progress --refresh`: clear the saved results (overwrite the tags and the Plan line), rebuild bars 1 and 2 from scratch, show them. Never delete the saved vision section.
 - `/progress --vision`: also show bar 3. A yes to your offer counts as the switch.
 
 ## Bar 1: Plan
 
-Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. Tag each leaf task (one with no sub-tasks) by size; changelog entries count as finished leaves. Show finished weight over total weight. If there is no plan file, say "no plan found" and invent nothing.
+Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. Tag each leaf task (one with no sub-tasks) by size; changelog entries count as finished leaves, except one that matches a task already in the plan. Show finished weight over total weight. If there is no plan file, say "no plan found" and invent nothing.
 
 > `- [x] Login page` (M) + `- [x] Email template` (S) + `- [ ] Token expiry` (S): done weight 3 of 4.
 > `Plan  ███████░░░  ~75%`
@@ -44,10 +44,10 @@ Only on request. Look for a vision section: a README section or a docs file unde
 
 Then list what the vision needs beyond the documented capabilities (bar 2's list, or the saved tags), taking only what the vision text itself implies and adding no ideas of your own. Tag each by size and show three shares: built, documented but not built, not documented at all. Label the bar an estimate.
 
-> `Vision (estimate)  ██▒▒░░░░  built ~25% · documented ~35% · not documented ~40%`
+> `Vision (estimate)  ██▒▒▒░░░  built ~25% · documented ~35% · not documented ~40%`
 
 ## Remembering sizes
 
-If the docs have a natural place for it (a features table or a roadmap list), put a tag in the same cell or line as each capability's name, such as `Search (M · built · 2026-11-29)`, so later runs reuse it. Keep the Plan result as one line just above that table or list, such as `Plan ~67% · 2026-11-29`. Ask the user once per project before the first tag or Plan line; one yes covers both. Change nothing else in that file. A later run may update tags and the Plan line without asking again. Capabilities with no tag yet are sized and tagged on the next run.
+If the docs have a natural place for it (a features table or a roadmap list), put a tag in the same cell or line as each capability's name, such as `Search (M · built · 2026-11-29)`, so later runs reuse it. Keep the Plan result as one line just above that table or list, with a blank line after it, such as `Plan ~67% · 2026-11-29`, or `Plan: no plan found`. Ask the user once per project before the first tag or Plan line; one yes covers both. Change nothing else in that file. Once any tag exists, the yes is given: later runs write tags and the Plan line without asking again.
 
 If there is no such place, save nothing: every call then behaves like a first run.
