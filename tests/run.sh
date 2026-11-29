@@ -94,6 +94,10 @@ if [ -n "$tried" ] && (for a in 'Claude Code' Codex Gemini Copilot; do printf '%
 road="$(tr -d '\r' < README.md | sed -n '/^## Roadmap/,/^## [^R]/p')"
 if printf '%s\n' "$road" | grep -q '(L · planned · 20' && ! tr -d '\r' < README.md | grep -q '^Plan ~.*nothing open is planned'; then ok "the Roadmap line is tagged planned and the Plan line shows it as open"; else bad "the Roadmap line is not tagged planned, or the Plan line says nothing open is planned"; fi
 
+# TASK-039: the README does not say that the npx skills command was not run, since it was, and it says
+# that skills.sh lists the skill.
+if ! tr -d '\r' < README.md | grep -q 'npx skills. commands follow their documentation and were not run' && tr -d '\r' < README.md | grep -q 'skills.sh lists it'; then ok "the README says the npx skills install was run and skills.sh lists the skill"; else bad "the README still says the npx skills command was not run, or does not say skills.sh lists the skill"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
