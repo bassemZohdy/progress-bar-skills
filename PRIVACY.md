@@ -6,17 +6,17 @@ progress-bar-skills is one Markdown instruction file (a skill) that a coding age
 
 ## What the plugin collects
 
-Nothing. The plugin does not collect, store, transmit or sell personal data, and it contains no analytics, telemetry or tracking. It makes no network requests of its own: the skill tells the agent to read files in your repository (the plan, the documentation, and the code and tests it needs to see what is built) and, only with your agreement, to write two things: size tags next to the capabilities in your docs, and a vision section you have approved. It runs no command, no build and no test.
+Nothing. The plugin does not collect, store, transmit or sell personal data, and it contains no analytics, telemetry or tracking. It makes no network requests of its own: the skill tells the agent to read files in your repository (the plan, the documentation, and the code and tests it needs to see what is built) and, only with your agreement, to write two things: size tags next to the capabilities in your docs with one Plan line above them, and a vision section you have approved. It runs no command, no build and no test.
 
 ## Where your data goes
 
-- **Your repository.** What the agent saves lives in your own docs: the size tags and the vision section. The skill never edits your plan or your code, never touches anything else in those docs, and never commits, pushes or publishes: what you do with the file is your decision.
+- **Your repository.** What the agent saves lives in your own docs: the size tags, the Plan line and the vision section. The skill never edits your plan or your code, never touches anything else in those docs, and never commits, pushes or publishes: what you do with the file is your decision.
 - **Your agent.** The agent that runs the skill (Claude Code, Codex, GitHub Copilot or another) sends the text it reads, including the skill text and project files, to its own model provider. That processing is governed by the privacy policy and settings of that product and your account with it, not by this plugin.
 - **Support requests.** If you open an issue on the project's GitHub repository, GitHub stores it under GitHub's privacy statement and the maintainer reads it. Do not put secrets, credentials or personal data in an issue.
 
 ## Retention and your controls
 
-The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the size tags and the vision section from your docs, or remove the plugin with your agent's plugin command.
+The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the size tags, the Plan line and the vision section from your docs, or remove the plugin with your agent's plugin command.
 
 ## Children
 

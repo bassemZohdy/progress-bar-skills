@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-026** (fix): Make a normal `/progress` call show saved results with no new analysis: the Plan result is saved as one line above the features table, under the same consent as the size tags, and the call reads only the file that holds them. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`, real headless sessions. Docs: updated README.md, plugin/README.md, PRIVACY.md.
 - **TASK-025** (refactor): Rebuild the skill from a blank file: three approximate bars (Plan, Docs and an optional Vision), sizes 1/2/4, switches `--refresh` and `--vision`, size tags kept in the docs when the user agrees. Removed the PROGRESS.md capability map, the 24-cell layout rules, the trials, the sample fixtures and agent-invented prospects; the old version stays in git history. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md, plugin/README.md, PRIVACY.md.
 
 ### Added
