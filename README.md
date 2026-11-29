@@ -60,7 +60,7 @@ The skill is one Markdown file and ships no script, so there is nothing to set u
 
 A normal call reads only the file that holds the tags, so capabilities documented elsewhere are picked up after `/progress --refresh`.
 
-The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. If your docs have no natural place for the tags, nothing is saved and every call is a first run.
+The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. It looks for a place in this order: a features table or roadmap list, then a status doc the project already has, then, with your yes, a short Features list added to the README. If none is available, nothing is saved and every call is a first run.
 
 ## Roadmap
 
