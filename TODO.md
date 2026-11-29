@@ -6,10 +6,10 @@
 
 ## 🌳 Task Tree
 
-- [ ] **FEAT-032** · P1 · low · Close the roadmap gaps in the skill, still one Markdown file with no scripts
+- [/] **FEAT-032** · P1 · low · Close the roadmap gaps in the skill, still one Markdown file with no scripts
   - Done when: every leaf below is done and the skill holds no script; `bash tests/run.sh`
   - Links: Ref: README.md#roadmap
-  - State: branch todo/FEAT-032-close-roadmap-gaps-in from main; next: build children
+  - State: attempts 0/3; baseline 13 passing; branch todo/FEAT-032-close-roadmap-gaps-in from main; next: drain
   - [x] **FEAT-032.1** · mid · Plan recognition: Bar 1 also reads issue exports, milestone files and ledgers with status fields
     - Done when: SKILL.md names these plan forms and tests/run.sh checks the rule is present; `bash tests/run.sh`
   - [x] **FEAT-032.2** · low · Docs recognition: Bar 2 also reads a wiki folder or generated docs
