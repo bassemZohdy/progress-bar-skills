@@ -2,7 +2,7 @@
   "name": "progress-bar-skills",
   "displayName": "Progress Bars",
   "version": "0.1.0",
-  "description": "Three progress bars for any project: how much of the plan is done, what the docs describe that is not planned yet, and what the project could achieve beyond its docs.",
+  "description": "Up to three approximate progress bars for any project: how much of the plan is done, how much of what the docs describe is built, and, on request, how far the project is from its vision.",
   "author": { "name": "Bassem Zohdy", "url": "https://github.com/bassemZohdy" },
   "homepage": "https://github.com/bassemZohdy/progress-bar-skills#readme",
   "repository": "https://github.com/bassemZohdy/progress-bar-skills",
