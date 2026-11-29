@@ -48,7 +48,7 @@ mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
 - In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the switches of the table below as words.
-- What was tried, each with its own CLI: the Claude Code and the Codex install of this folder. The Copilot and the `npx skills` commands follow their documentation and were not run here; with an earlier layout of this repository the Copilot CLI install passed the install test of the awesome-copilot marketplace intake.
+- What was tried, each with its own CLI: the Claude Code and the Codex install of this folder, and `npx skills add` (run in an empty folder on 2026-11-29: it installed the skill unchanged, and skills.sh lists it). The Copilot commands follow their documentation and were not run here; with an earlier layout of this repository the Copilot CLI install passed the install test of the awesome-copilot marketplace intake.
 - Tried on a sample project of three items (2026-11-29): Claude Code (twice) and Codex gave Plan ~75% and Docs built ~75% on every run, once the skill said what to do for a folder with no code (before that rule the Docs bar split between ~75% and ~0% built). Gemini CLI could not be run (it asks for a Google Cloud project) and the Copilot CLI is not installed on the machine used, so the skill is not checked on those two.
 
 The skill is one Markdown file and ships no script, so there is nothing to set up: no shell, no interpreter and no tool has to exist on the machine. The folder `plugin/` holds Markdown, JSON and an icon only; the tests are outside it.
@@ -94,7 +94,7 @@ Plan ~0% · 2026-11-29 · one open item, the directory listings in the Roadmap, 
 
 Planned, not built yet. This is the step from today's skill to the [vision](#vision).
 
-- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-11-29: Claude has a publish request for v0.3.1 waiting for a reviewer; Copilot (issue 6644) passed the intake and waits for a maintainer; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh lists it after a first `npx skills add`. (L · planned · 2026-11-29)
+- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-11-29: Claude has a publish request for v0.3.1 waiting for a reviewer; Copilot (issue 6644) passed the intake and waits for a maintainer; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh already lists it, after a first `npx skills add` on 2026-11-29. (L · planned · 2026-11-29)
 
 ## Tests
 
