@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **FIX-036** (fix): Bar 2 gives one answer when the folder holds no code: the skill says so and marks a capability built only where a plan file or the changelog marks it done, else planned, so runs and agents agree. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
