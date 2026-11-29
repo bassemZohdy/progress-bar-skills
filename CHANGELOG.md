@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+### Added
+
+- **FEAT-032** (feat): Close the roadmap gaps in the skill, still one Markdown file with no scripts: Bar 1 also reads issue exports, milestone files and ledgers; Bar 2 also reads a wiki folder and generated docs; with no features table the results are saved in a status doc or a README list; the bars take the form that fits where they are seen; a source line under each bar names the files and counts. Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md. Includes: FEAT-032.1, FEAT-032.2, FEAT-032.3, FEAT-032.4, FEAT-032.5.
+
+### Changed
+
+- **TASK-035** (docs): Tell users of 0.1.0 in the README that the PROGRESS.md map it wrote is no longer read and can be deleted. Validated: `bash tests/run.sh`. Docs: updated README.md.
+- **TASK-034** (docs): Give the README a Features list that tags the built capabilities with their size, so a plain /progress shows saved results with no new analysis; the Roadmap keeps only what is still open. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
+### Fixed
+
+- **FIX-033** (fix): Bar 1 says "nothing open is planned" next to ~100% when every plan item is finished, so a finished backlog is not read as a finished project. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
+
 ## [0.2.0] - 2026-11-29
 
 ### Changed
