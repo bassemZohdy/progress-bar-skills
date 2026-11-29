@@ -15,6 +15,7 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 - Sizes are the same everywhere: small = 1, medium = 2, large = 4. A share is weight over weight.
 - Draw each bar as a row of block characters, any width (█ done or built, ▒ planned, ░ not planned or open; for Vision ▒ documented, ░ not documented), then the figures.
 - Fit the form to where the bars will be seen. In chat: the rows in a code block. In a README: the rows, or a small table, in the file's own style. In a pull request: a short comment with the rows and one line saying which files they came from. As a status line: one line, such as `Plan ~75% · Docs ~29% built`, with no block characters. Use chat unless the user names another.
+- Under each bar put one source line, so a reader can check it: the files read and the counts behind the figure, such as `from TODO.md, CHANGELOG.md · done weight 3 of 4`. Only the status line form leaves it out.
 
 ## Calls
 

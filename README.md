@@ -10,7 +10,9 @@ A skill that lets a coding agent show how far a project is, as up to three appro
 
 ```text
 Plan  ███████░░░  ~75%   (as of 2026-11-29)
+      from TODO.md · done weight 3 of 4
 Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%
+      from README.md, docs/ · 3 capabilities, weight 2 + 4 + 1
 ```
 
 Every figure is approximate, shown with a tilde. Sizes weigh everything the same way: small 1, medium 2, large 4. The bars take the form that fits where they will be seen: chat (the default), a README, a pull request comment or one status line.
