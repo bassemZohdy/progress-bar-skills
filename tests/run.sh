@@ -84,6 +84,11 @@ if [ "$(printf '%s\n' "$feat" | grep -c '(\(S\|M\|L\) · built · 20')" -ge 11 ]
 # TASK-035: the README tells users of 0.1.0 that its PROGRESS.md map is no longer read.
 if tr -d '\r' < README.md | grep -q 'PROGRESS\.md.*no longer read'; then ok "the README says the 0.1.0 PROGRESS.md map is no longer read"; else bad "the README has no note on the 0.1.0 PROGRESS.md map"; fi
 
+# TASK-037: the README has a line, starting "Tried on", that names the agents the skill was run in and
+# those it could not be run in, so a reader knows what was checked.
+tried="$(tr -d '\r' < README.md | grep -m1 'Tried on')"
+if [ -n "$tried" ] && (for a in 'Claude Code' Codex Gemini Copilot; do printf '%s\n' "$tried" | grep -q "$a" || exit 1; done); then ok "the README says in which agents the skill was run"; else bad "the README has no 'Tried on' line naming Claude Code, Codex, Gemini and Copilot"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
