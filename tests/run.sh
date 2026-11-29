@@ -72,6 +72,11 @@ if printf '%s\n' "$top" | grep -qi 'chat' && printf '%s\n' "$top" | grep -qi 're
 # FEAT-032.5: every bar is followed by a source line naming the files and counts it came from.
 if printf '%s\n' "$top" | grep -qi 'source line'; then ok "the skill requires a source line under each bar"; else bad "the skill does not require a source line under each bar"; fi
 
+# TASK-034: the README holds a Features list with a size tag on each built capability, so a plain
+# /progress can show the saved results with no new analysis.
+feat="$(tr -d '\r' < README.md | sed -n '/^## Features/,/^## [^F]/p')"
+if [ "$(printf '%s\n' "$feat" | grep -c '(\(S\|M\|L\) · built · 20')" -ge 11 ]; then ok "the README has a Features list with at least 11 tagged built capabilities"; else bad "the README has no Features list with 11 tagged built capabilities"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi

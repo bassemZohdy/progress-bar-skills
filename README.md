@@ -64,18 +64,34 @@ A normal call reads only the file that holds the tags, so capabilities documente
 
 The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. It looks for a place in this order: a features table or roadmap list, then a status doc the project already has, then, with your yes, a short Features list added to the README. If none is available, nothing is saved and every call is a first run.
 
+## Features
+
+What the skill does today. Each line carries its size and state, so a plain `/progress` can show them without a new analysis.
+
+Plan ~50% · 2026-11-29
+
+- Plan bar: finished weight over total weight of the plan files. (M · built · 2026-11-29)
+- Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-11-29)
+- Vision bar: an estimate against your vision section, with a short interview if there is none. (M · built · 2026-11-29)
+- `/progress --refresh`: clear the saved results and rebuild the bars. (S · built · 2026-11-29)
+- Saved results: size tags and a Plan line, written after one yes. (M · built · 2026-11-29)
+- Install as a Claude Code plugin. (S · built · 2026-11-29)
+- Install as a Codex plugin. (S · built · 2026-11-29)
+- Install as a GitHub Copilot CLI plugin. (S · built · 2026-11-29)
+- Install with `npx skills`. (S · built · 2026-11-29)
+- Install by copying the skill folder. (S · built · 2026-11-29)
+- Tests of the layout, the manifests and the install routes. (S · built · 2026-11-29)
+- Plan recognition beyond a `TODO.md`: issue exports, milestone files and ledgers. (M · built · 2026-11-29)
+- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · built · 2026-11-29)
+- Saving in the project's natural place: a status doc, a roadmap list or the README itself. (M · built · 2026-11-29)
+- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · built · 2026-11-29)
+- Results you can check: a source line under each bar names the files and counts. (M · built · 2026-11-29)
+
 ## Roadmap
 
-Planned, not built yet. These are the steps from today's skill to the [vision](#vision), one capability per line.
-
-Plan ~0% · 2026-11-29
+Planned, not built yet. This is the step from today's skill to the [vision](#vision).
 
 - Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. (L · not planned · 2026-11-29)
-- Results you can check: the skill's rules say how each figure is derived and which files it cites, so a reader can verify it against them. (M · planned · 2026-11-29)
-- Plan recognition beyond a `TODO.md`, a roadmap and the changelog: issues, milestones and ledgers. (M · planned · 2026-11-29)
-- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · planned · 2026-11-29)
-- Saving in the project's natural place when it has no features table: a status doc, a roadmap list or the README itself. (M · planned · 2026-11-29)
-- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · planned · 2026-11-29)
 
 ## Tests
 
