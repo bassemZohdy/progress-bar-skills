@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **TASK-025** (refactor): Rebuild the skill from a blank file: three approximate bars (Plan, Docs and an optional Vision), sizes 1/2/4, switches `--refresh` and `--vision`, size tags kept in the docs when the user agrees. Removed the PROGRESS.md capability map, the 24-cell layout rules, the trials, the sample fixtures and agent-invented prospects; the old version stays in git history. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md, plugin/README.md, PRIVACY.md.
+
 ### Added
 
 - **TASK-024** (feat): Add the marketplace file Cursor reads at the root of a repository whose plugin sits in a folder, in the shape core-skills uses, so the Cursor marketplace finds the plugin in plugin/. Ref: README.md#install. Validated: `bash tests/test-package.sh`. Docs: none.
