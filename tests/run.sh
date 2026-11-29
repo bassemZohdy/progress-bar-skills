@@ -47,6 +47,27 @@ pout="$(bash tests/test-package.sh 2>&1)"; prc=$?
 if [ "$prc" -eq 0 ]; then ok "packages (tests/test-package.sh)"; else bad "packages: run bash tests/test-package.sh"; fi
 if printf '%s\n' "$pout" | grep -q '^SKIP'; then echo "SKIP packages: $(printf '%s\n' "$pout" | grep -c '^SKIP') check(s) were not made (jq is missing)"; fi
 
+# FEAT-032.1: Bar 1 names the plan forms beyond a TODO.md tree, so a project that tracks its plan
+# in issues, milestones or a ledger is not read as having no plan.
+bar1="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 1/,/^## Bar 2/p')"
+if printf '%s\n' "$bar1" | grep -qi 'issue' && printf '%s\n' "$bar1" | grep -qi 'milestone' && printf '%s\n' "$bar1" | grep -qi 'ledger'; then ok "Bar 1 names issue exports, milestone files and ledgers as plans"; else bad "Bar 1 does not name issue exports, milestone files and ledgers"; fi
+
+# FEAT-032.2: Bar 2 names the doc forms beyond a README or a docs folder.
+bar2="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 2/,/^## Bar 3/p')"
+if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi 'generated'; then ok "Bar 2 names a wiki and generated docs as docs"; else bad "Bar 2 does not name a wiki and generated docs"; fi
+
+# FEAT-032.3: the skill orders the places for saved results: a features table or roadmap list, a
+# status doc the project already has, a short list added to the README with the user's yes, else none.
+rem="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Remembering sizes/,$p')"
+if printf '%s\n' "$rem" | grep -qi 'status doc' && printf '%s\n' "$rem" | grep -qi 'add a short'; then ok "the skill orders the places where results are saved"; else bad "the skill does not order the places where results are saved"; fi
+
+# FEAT-032.4: the skill names the forms the bars take, by where they will be seen.
+top="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '1,/^## Calls/p')"
+if printf '%s\n' "$top" | grep -qi 'chat' && printf '%s\n' "$top" | grep -qi 'readme' && printf '%s\n' "$top" | grep -qi 'pull request' && printf '%s\n' "$top" | grep -qi 'status line'; then ok "the skill names chat, README, pull request and status line as output forms"; else bad "the skill does not name the four output forms"; fi
+
+# FEAT-032.5: every bar is followed by a source line naming the files and counts it came from.
+if printf '%s\n' "$top" | grep -qi 'source line'; then ok "the skill requires a source line under each bar"; else bad "the skill does not require a source line under each bar"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
