@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-29
+
 ### Changed
 
 - **TASK-037** (docs): Tell in the README which agents the skill was run in, with the result on a sample project (Claude Code and Codex agree), and which could not be run (Gemini CLI, Copilot CLI). Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
