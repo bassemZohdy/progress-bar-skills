@@ -13,7 +13,7 @@ Plan  ███████░░░  ~75%   (as of 2026-11-29)
 Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%
 ```
 
-Every figure is approximate, shown with a tilde. Sizes weigh everything the same way: small 1, medium 2, large 4.
+Every figure is approximate, shown with a tilde. Sizes weigh everything the same way: small 1, medium 2, large 4. The bars take the form that fits where they will be seen: chat (the default), a README, a pull request comment or one status line.
 
 ## Vision
 

@@ -61,6 +61,10 @@ if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi '
 rem="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Remembering sizes/,$p')"
 if printf '%s\n' "$rem" | grep -qi 'status doc' && printf '%s\n' "$rem" | grep -qi 'add a short'; then ok "the skill orders the places where results are saved"; else bad "the skill does not order the places where results are saved"; fi
 
+# FEAT-032.4: the skill names the forms the bars take, by where they will be seen.
+top="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '1,/^## Calls/p')"
+if printf '%s\n' "$top" | grep -qi 'chat' && printf '%s\n' "$top" | grep -qi 'readme' && printf '%s\n' "$top" | grep -qi 'pull request' && printf '%s\n' "$top" | grep -qi 'status line'; then ok "the skill names chat, README, pull request and status line as output forms"; else bad "the skill does not name the four output forms"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi

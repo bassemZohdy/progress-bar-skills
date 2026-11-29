@@ -16,7 +16,7 @@
     - Done when: SKILL.md names these doc forms and tests/run.sh checks the rule is present; `bash tests/run.sh`
   - [x] **FEAT-032.3** · mid · Saving: with no features table, save in a status doc, a roadmap list or the README, else save nothing
     - Done when: SKILL.md orders these places, keeps the ask-once consent, and tests/run.sh checks the rule is present; `bash tests/run.sh`
-  - [ ] **FEAT-032.4** · mid · Output form: shape the bars for chat, README, pull request or one status line by where they will be seen
+  - [x] **FEAT-032.4** · mid · Output form: shape the bars for chat, README, pull request or one status line by where they will be seen
     - Done when: SKILL.md names the four forms and tests/run.sh checks the rule is present; `bash tests/run.sh`
   - [ ] **FEAT-032.5** · mid · Checkable results: one line under each bar names the files and counts it came from
     - Done when: SKILL.md requires the source line and tests/run.sh checks the rule is present; `bash tests/run.sh`
