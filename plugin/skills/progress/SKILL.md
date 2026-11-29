@@ -25,7 +25,7 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 ## Bar 1: Plan
 
-Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. A plan can also be an export of issues, a milestone file, or a ledger with a status per work item: each item is one leaf, finished when its status says closed, done or merged, open otherwise, and left out when cancelled or won't-fix. Tag each leaf task (one with no sub-tasks) by size; changelog entries count as finished leaves, except one that matches a task already in the plan. Show finished weight over total weight. If there is no plan file, say "no plan found" and invent nothing.
+Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. A plan can also be an export of issues, a milestone file, or a ledger with a status per work item: each item is one leaf, finished when its status says closed, done or merged, open otherwise, and left out when cancelled or won't-fix. Tag each leaf task (one with no sub-tasks) by size; changelog entries count as finished leaves, except one that matches a task already in the plan. Show finished weight over total weight. When every item is finished, show ~100% and add "nothing open is planned": the plan is spent, which does not mean the project is. If there is no plan file, say "no plan found" and invent nothing.
 
 > `- [x] Login page` (M) + `- [x] Email template` (S) + `- [ ] Token expiry` (S): done weight 3 of 4.
 > `Plan  ███████░░░  ~75%`

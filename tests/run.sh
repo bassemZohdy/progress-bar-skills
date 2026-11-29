@@ -52,6 +52,10 @@ if printf '%s\n' "$pout" | grep -q '^SKIP'; then echo "SKIP packages: $(printf '
 bar1="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 1/,/^## Bar 2/p')"
 if printf '%s\n' "$bar1" | grep -qi 'issue' && printf '%s\n' "$bar1" | grep -qi 'milestone' && printf '%s\n' "$bar1" | grep -qi 'ledger'; then ok "Bar 1 names issue exports, milestone files and ledgers as plans"; else bad "Bar 1 does not name issue exports, milestone files and ledgers"; fi
 
+# FIX-033: when every plan item is finished, Bar 1 says that nothing open is planned, so ~100% is
+# not read as the project being finished.
+if printf '%s\n' "$bar1" | grep -qi 'nothing open is planned'; then ok "Bar 1 says that nothing open is planned when the plan is finished"; else bad "Bar 1 does not say that nothing open is planned"; fi
+
 # FEAT-032.2: Bar 2 names the doc forms beyond a README or a docs folder.
 bar2="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 2/,/^## Bar 3/p')"
 if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi 'generated'; then ok "Bar 2 names a wiki and generated docs as docs"; else bad "Bar 2 does not name a wiki and generated docs"; fi
