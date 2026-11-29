@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-035** (docs): Tell users of 0.1.0 in the README that the PROGRESS.md map it wrote is no longer read and can be deleted. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-034** (docs): Give the README a Features list that tags the built capabilities with their size, so a plain /progress shows saved results with no new analysis; the Roadmap keeps only what is still open. Validated: `bash tests/run.sh`. Docs: updated README.md.
 
 ### Fixed

@@ -64,11 +64,13 @@ A normal call reads only the file that holds the tags, so capabilities documente
 
 The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. It looks for a place in this order: a features table or roadmap list, then a status doc the project already has, then, with your yes, a short Features list added to the README. If none is available, nothing is saved and every call is a first run.
 
+Coming from 0.1.0: the `PROGRESS.md` capability map it wrote is no longer read or written by this version, and you can delete it. The first call here calculates the bars again and saves its results as size tags in your docs.
+
 ## Features
 
 What the skill does today. Each line carries its size and state, so a plain `/progress` can show them without a new analysis.
 
-Plan ~50% · 2026-11-29
+Plan ~100% · 2026-11-29 · nothing open is planned
 
 - Plan bar: finished weight over total weight of the plan files. (M · built · 2026-11-29)
 - Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-11-29)
