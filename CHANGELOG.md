@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-29
+
+### Changed
+
+- **TASK-037** (docs): Tell in the README which agents the skill was run in, with the result on a sample project (Claude Code and Codex agree), and which could not be run (Gemini CLI, Copilot CLI). Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
+### Fixed
+
+- **FIX-036** (fix): Bar 2 gives one answer when the folder holds no code: the skill says so and marks a capability built only where a plan file or the changelog marks it done, else planned, so runs and agents agree. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added

@@ -60,6 +60,10 @@ if printf '%s\n' "$bar1" | grep -qi 'nothing open is planned'; then ok "Bar 1 sa
 bar2="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 2/,/^## Bar 3/p')"
 if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi 'generated'; then ok "Bar 2 names a wiki and generated docs as docs"; else bad "Bar 2 does not name a wiki and generated docs"; fi
 
+# FIX-036: when the folder holds no code, Bar 2 says so and marks a capability built only where a plan
+# file or the changelog marks it done, so every run and every agent gives the same answer.
+if printf '%s\n' "$bar2" | grep -qi 'no code'; then ok "Bar 2 says what to do when the folder holds no code"; else bad "Bar 2 does not say what to do when the folder holds no code"; fi
+
 # FEAT-032.3: the skill orders the places for saved results: a features table or roadmap list, a
 # status doc the project already has, a short list added to the README with the user's yes, else none.
 rem="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Remembering sizes/,$p')"
@@ -79,6 +83,11 @@ if [ "$(printf '%s\n' "$feat" | grep -c '(\(S\|M\|L\) · built · 20')" -ge 11 ]
 
 # TASK-035: the README tells users of 0.1.0 that its PROGRESS.md map is no longer read.
 if tr -d '\r' < README.md | grep -q 'PROGRESS\.md.*no longer read'; then ok "the README says the 0.1.0 PROGRESS.md map is no longer read"; else bad "the README has no note on the 0.1.0 PROGRESS.md map"; fi
+
+# TASK-037: the README has a line, starting "Tried on", that names the agents the skill was run in and
+# those it could not be run in, so a reader knows what was checked.
+tried="$(tr -d '\r' < README.md | grep -m1 'Tried on')"
+if [ -n "$tried" ] && (for a in 'Claude Code' Codex Gemini Copilot; do printf '%s\n' "$tried" | grep -q "$a" || exit 1; done); then ok "the README says in which agents the skill was run"; else bad "the README has no 'Tried on' line naming Claude Code, Codex, Gemini and Copilot"; fi
 
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
