@@ -77,6 +77,9 @@ if printf '%s\n' "$top" | grep -qi 'source line'; then ok "the skill requires a 
 feat="$(tr -d '\r' < README.md | sed -n '/^## Features/,/^## [^F]/p')"
 if [ "$(printf '%s\n' "$feat" | grep -c '(\(S\|M\|L\) · built · 20')" -ge 11 ]; then ok "the README has a Features list with at least 11 tagged built capabilities"; else bad "the README has no Features list with 11 tagged built capabilities"; fi
 
+# TASK-035: the README tells users of 0.1.0 that its PROGRESS.md map is no longer read.
+if tr -d '\r' < README.md | grep -q 'PROGRESS\.md.*no longer read'; then ok "the README says the 0.1.0 PROGRESS.md map is no longer read"; else bad "the README has no note on the 0.1.0 PROGRESS.md map"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi
