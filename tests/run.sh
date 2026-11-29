@@ -47,6 +47,11 @@ pout="$(bash tests/test-package.sh 2>&1)"; prc=$?
 if [ "$prc" -eq 0 ]; then ok "packages (tests/test-package.sh)"; else bad "packages: run bash tests/test-package.sh"; fi
 if printf '%s\n' "$pout" | grep -q '^SKIP'; then echo "SKIP packages: $(printf '%s\n' "$pout" | grep -c '^SKIP') check(s) were not made (jq is missing)"; fi
 
+# FEAT-032.1: Bar 1 names the plan forms beyond a TODO.md tree, so a project that tracks its plan
+# in issues, milestones or a ledger is not read as having no plan.
+bar1="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 1/,/^## Bar 2/p')"
+if printf '%s\n' "$bar1" | grep -qi 'issue' && printf '%s\n' "$bar1" | grep -qi 'milestone' && printf '%s\n' "$bar1" | grep -qi 'ledger'; then ok "Bar 1 names issue exports, milestone files and ledgers as plans"; else bad "Bar 1 does not name issue exports, milestone files and ledgers"; fi
+
 # The plugin and marketplace manifests validate, when the Claude Code CLI is installed.
 if command -v claude >/dev/null 2>&1; then
   if claude plugin validate plugin --strict >/dev/null 2>&1 && claude plugin validate .claude-plugin/marketplace.json >/dev/null 2>&1; then ok "plugin manifests validate"; else bad "claude plugin validate"; fi

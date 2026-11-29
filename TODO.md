@@ -10,7 +10,7 @@
   - Done when: every leaf below is done and the skill holds no script; `bash tests/run.sh`
   - Links: Ref: README.md#roadmap
   - State: branch todo/FEAT-032-close-roadmap-gaps-in from main; next: build children
-  - [ ] **FEAT-032.1** · mid · Plan recognition: Bar 1 also reads issue exports, milestone files and ledgers with status fields
+  - [x] **FEAT-032.1** · mid · Plan recognition: Bar 1 also reads issue exports, milestone files and ledgers with status fields
     - Done when: SKILL.md names these plan forms and tests/run.sh checks the rule is present; `bash tests/run.sh`
   - [ ] **FEAT-032.2** · low · Docs recognition: Bar 2 also reads a wiki folder or generated docs
     - Done when: SKILL.md names these doc forms and tests/run.sh checks the rule is present; `bash tests/run.sh`
