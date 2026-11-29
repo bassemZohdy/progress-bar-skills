@@ -30,7 +30,7 @@ Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased
 
 ## Bar 2: Docs
 
-Read the docs. List the capabilities they describe: a capability is a feature a user could name, not a page or a line. Tag each by size and mark it **built** (the code has it), **planned** (not built, but in the plan files or marked as coming in the docs) or **not planned** (neither). Show the weighted share of each state.
+Read the docs: the README, a docs folder, a wiki folder, generated docs or whatever else the project documents itself in; for a large set, read the index pages first. List the capabilities they describe: a capability is a feature a user could name, not a page or a line. Tag each by size and mark it **built** (the code has it), **planned** (not built, but in the plan files or marked as coming in the docs) or **not planned** (neither). Show the weighted share of each state.
 
 > Search (M) built, Sync (L) planned, Offline mode (S) not planned: weight 2 + 4 + 1.
 > `Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%`
