@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **FEAT-032** (feat): Close the roadmap gaps in the skill, still one Markdown file with no scripts: Bar 1 also reads issue exports, milestone files and ledgers; Bar 2 also reads a wiki folder and generated docs; with no features table the results are saved in a status doc or a README list; the bars take the form that fits where they are seen; a source line under each bar names the files and counts. Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md. Includes: FEAT-032.1, FEAT-032.2, FEAT-032.3, FEAT-032.4, FEAT-032.5.
+
 ## [0.2.0] - 2026-11-29
 
 ### Changed
