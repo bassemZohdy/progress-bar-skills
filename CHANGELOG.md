@@ -9,9 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **TASK-027** (fix): Tighten the skill: a normal call picks up a capability with no tag, or a missing Plan line, without a refresh; a legend for the block characters and a Vision example that matches its numbers; a changelog entry that matches a plan task is not counted twice; `--refresh` is documented as overwriting hand-corrected sizes. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`, real headless sessions. Docs: updated README.md.
-- **TASK-026** (fix): Make a normal `/progress` call show saved results with no new analysis: the Plan result is saved as one line above the features table, under the same consent as the size tags, and the call reads only the file that holds them. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`, real headless sessions. Docs: updated README.md, plugin/README.md, PRIVACY.md.
-- **TASK-025** (refactor): Rebuild the skill from a blank file: three approximate bars (Plan, Docs and an optional Vision), sizes 1/2/4, switches `--refresh` and `--vision`, size tags kept in the docs when the user agrees. Removed the PROGRESS.md capability map, the 24-cell layout rules, the trials, the sample fixtures and agent-invented prospects; the old version stays in git history. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md, plugin/README.md, PRIVACY.md.
+- **TASK-025** (refactor): Rebuild the skill from a blank file: bars for Plan, Docs and an optional Vision, sizes 1/2/4, switches `--refresh` and `--vision`. The old version stays in git history.
+- **TASK-026** (fix): A normal call shows saved results with no new analysis; the Plan result is saved as one line above the tags.
+- **TASK-027** (fix): A normal call picks up a capability with no tag, or a missing Plan line, without a refresh.
+- **TASK-028** (docs): A legend for the bar characters, and a Vision example that matches its numbers.
+- **TASK-029** (fix): A changelog entry that matches a task already in the plan is not counted twice.
+- **TASK-030** (docs): The README says that `--refresh` overwrites sizes corrected by hand, and that tags elsewhere are picked up after a refresh.
+- **TASK-031** (fix): Declining to save writes nothing and still shows the bars; the Use row for `/progress` matches the skill.
 
 ### Added
 
