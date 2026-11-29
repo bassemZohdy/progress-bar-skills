@@ -60,6 +60,10 @@ if printf '%s\n' "$bar1" | grep -qi 'nothing open is planned'; then ok "Bar 1 sa
 bar2="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 2/,/^## Bar 3/p')"
 if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi 'generated'; then ok "Bar 2 names a wiki and generated docs as docs"; else bad "Bar 2 does not name a wiki and generated docs"; fi
 
+# FIX-036: when the folder holds no code, Bar 2 says so and marks a capability built only where a plan
+# file or the changelog marks it done, so every run and every agent gives the same answer.
+if printf '%s\n' "$bar2" | grep -qi 'no code'; then ok "Bar 2 says what to do when the folder holds no code"; else bad "Bar 2 does not say what to do when the folder holds no code"; fi
+
 # FEAT-032.3: the skill orders the places for saved results: a features table or roadmap list, a
 # status doc the project already has, a short list added to the README with the user's yes, else none.
 rem="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Remembering sizes/,$p')"
