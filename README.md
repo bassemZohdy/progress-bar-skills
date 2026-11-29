@@ -48,7 +48,7 @@ The skill is one Markdown file and ships no script, so there is nothing to set u
 | `/progress --refresh` | Clear the saved results and rebuild the Plan and Docs bars from scratch. A saved vision section is kept |
 | `/progress --vision` | Also show the Vision bar. It reads your vision section; if there is none, it asks, interviews you with at most seven questions, and saves the summary only after you approve |
 
-The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list, so later runs reuse it (it asks once before the first tag), and an approved `## Vision` section. If your docs have no natural place for the tags, nothing is saved and every call is a first run.
+The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. If your docs have no natural place for the tags, nothing is saved and every call is a first run.
 
 ## Tests
 

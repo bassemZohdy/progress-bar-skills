@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Progress Bars",
     "shortDescription": "Up to three approximate progress bars",
-    "longDescription": "Shows up to three approximate progress bars for a project: how much of the plan is done, how much of what the docs describe is built, planned or not planned, and, only on request, how far the project is from its vision. The skill is one Markdown file and ships no script: the agent reads the project files, counts and draws the bars itself. With your consent it adds size tags next to the capabilities in your docs and, once you approve it, saves the vision as a section of your README. It uses no network.",
+    "longDescription": "Shows up to three approximate progress bars for a project: how much of the plan is done, how much of what the docs describe is built, planned or not planned, and, only on request, how far the project is from its vision. The skill is one Markdown file and ships no script: the agent reads the project files, counts and draws the bars itself. With your consent it adds size tags next to the capabilities in your docs with one Plan line above them and, once you approve it, saves the vision as a section of your README. It uses no network.",
     "developerName": "Bassem Zohdy",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],

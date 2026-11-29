@@ -16,6 +16,6 @@ Install in Claude Code with `/plugin install progress-bar-skills --marketplace b
 | `/progress --refresh` | Clear the saved results and rebuild them; a saved vision section is kept |
 | `/progress --vision` | Also show the Vision bar |
 
-This folder is Markdown, JSON and an icon only; nothing here runs. The skill never edits the plan or code and never commits. With your consent it adds size tags next to the capabilities in your docs, and, once you approve it, a `## Vision` section. It has no MCP server and no hook, reads no credentials and uses no network.
+This folder is Markdown, JSON and an icon only; nothing here runs. The skill never edits the plan or code and never commits. With your consent it adds size tags next to the capabilities in your docs with one Plan line above them, and, once you approve it, a `## Vision` section. It has no MCP server and no hook, reads no credentials and uses no network.
 
 Full documentation and the tests are in the repository: https://github.com/bassemZohdy/progress-bar-skills. License: MIT.

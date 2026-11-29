@@ -17,8 +17,8 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 ## Calls
 
-- `/progress`: if saved results exist (the size tags below), show them with their as-of date (the oldest tag date) and do no new analysis. Only bar 1 is recounted, from the plan files. With no saved results, calculate bars 1 and 2, show them with today as the as-of date, and offer bar 3.
-- `/progress --refresh`: clear the saved results (overwrite the tags), rebuild bars 1 and 2 from scratch, show them. Never delete the saved vision section.
+- `/progress`: if saved results exist (the size tags and the Plan line below), show them with their as-of date (the oldest date) and do no new analysis: read only the file that holds them, not the plan or the code. With no saved results, calculate bars 1 and 2, show them with today as the as-of date, and offer bar 3.
+- `/progress --refresh`: clear the saved results (overwrite the tags and the Plan line), rebuild bars 1 and 2 from scratch, show them. Never delete the saved vision section.
 - `/progress --vision`: also show bar 3. A yes to your offer counts as the switch.
 
 ## Bar 1: Plan
@@ -48,6 +48,6 @@ Then list what the vision needs beyond the documented capabilities (bar 2's list
 
 ## Remembering sizes
 
-If the docs have a natural place for it (a features table or a roadmap list), put a tag in the same cell or line as each capability's name, such as `Search (M · built · 2026-11-29)`, so later runs reuse it. Ask the user once per project before the first tag. Change nothing else in that file. A later run may update tags that exist without asking again. Capabilities with no tag yet are sized and tagged on the next run.
+If the docs have a natural place for it (a features table or a roadmap list), put a tag in the same cell or line as each capability's name, such as `Search (M · built · 2026-11-29)`, so later runs reuse it. Keep the Plan result as one line just above that table or list, such as `Plan ~67% · 2026-11-29`. Ask the user once per project before the first tag or Plan line; one yes covers both. Change nothing else in that file. A later run may update tags and the Plan line without asking again. Capabilities with no tag yet are sized and tagged on the next run.
 
 If there is no such place, save nothing: every call then behaves like a first run.
