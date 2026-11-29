@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
 ### Changed
 
 - **TASK-025** (refactor): Rebuild the skill from a blank file: bars for Plan, Docs and an optional Vision, sizes 1/2/4, switches `--refresh` and `--vision`. The old version stays in git history.
