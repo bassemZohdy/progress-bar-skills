@@ -15,6 +15,16 @@ Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%
 
 Every figure is approximate, shown with a tilde. Sizes weigh everything the same way: small 1, medium 2, large 4.
 
+## Vision
+
+In a year, `/progress` is the standard way any coding agent answers "how far along is this project". It is:
+
+- **Everywhere:** approved and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh).
+- **Trustworthy:** the same project gives roughly the same bars on every run, and the figures can be checked against something other than the agent's say-so.
+- **Format-agnostic:** it recognises the plan (a `TODO.md`, a roadmap, issues, milestones, a ledger) and the docs (a README alone, a docs folder, a wiki) without being told.
+- **Shareable:** it saves its results in the project's own natural place and gives the bars in the form that fits where they will be seen, whether chat, README, PR or status line.
+- **Script-free, always:** one Markdown skill, with trust and sharing coming from clear rules and the tags saved in the docs, never from shipped code.
+
 ## Install
 
 The plugin is the folder `plugin/` of this repository: the skill, `plugin/skills/progress`, in the [Agent Skills](https://agentskills.io) format, and a manifest for each kind of agent. Use the row for your agent:
@@ -51,6 +61,19 @@ The skill is one Markdown file and ships no script, so there is nothing to set u
 A normal call reads only the file that holds the tags, so capabilities documented elsewhere are picked up after `/progress --refresh`.
 
 The agent does the reading and counting; the skill gives it the rules and one worked example per bar. It never edits code or the plan and never commits. It writes only two things, both after you agree: a size tag next to each capability in your features table or roadmap list plus one `Plan ~67%` line above it, so later runs show the saved results with no new analysis (it asks once before the first one), and an approved `## Vision` section. If your docs have no natural place for the tags, nothing is saved and every call is a first run.
+
+## Roadmap
+
+Planned, not built yet. These are the steps from today's skill to the [vision](#vision), one capability per line.
+
+Plan ~0% · 2026-11-29
+
+- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. (L · not planned · 2026-11-29)
+- Results you can check: the skill's rules say how each figure is derived and which files it cites, so a reader can verify it against them. (M · planned · 2026-11-29)
+- Plan recognition beyond a `TODO.md`, a roadmap and the changelog: issues, milestones and ledgers. (M · planned · 2026-11-29)
+- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · planned · 2026-11-29)
+- Saving in the project's natural place when it has no features table: a status doc, a roadmap list or the README itself. (M · planned · 2026-11-29)
+- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · planned · 2026-11-29)
 
 ## Tests
 
