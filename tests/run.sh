@@ -89,6 +89,20 @@ if printf '%s\n' "$rem" | grep -qi 'never re-sizes a tagged capability'; then ok
 bar3="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Bar 3/,/^## Remembering sizes/p')"
 if printf '%s\n' "$bar3" | grep -qi 'let the user correct any tag'; then ok "the vision bar lets the user correct its tags"; else bad "the vision bar does not let the user correct its tags"; fi
 
+# TASK-042: the trial is repeatable in the repository: a sample project, a protocol, and a
+# recorded run file with a results table, so the uplift claim can be checked and run again.
+if [ -f tests/sample/README.md ] && [ -f tests/sample/TODO.md ] && [ -f tests/trial.md ]; then
+  ok "the sample project and the trial protocol are checked in"
+else
+  bad "tests/sample or tests/trial.md is missing"
+fi
+trial="$(find tests -maxdepth 1 -name 'trial-*.md' | head -n 1)"
+if [ -n "$trial" ] && tr -d '\r' < "$trial" | grep -q '| Agent | Mode |'; then
+  ok "a recorded trial with a results table exists ($trial)"
+else
+  bad "no recorded trial with a results table under tests/"
+fi
+
 # TASK-034: the README holds a Features list with a size tag on each built capability, so a plain
 # /progress can show the saved results with no new analysis.
 feat="$(tr -d '\r' < README.md | sed -n '/^## Features/,/^## [^F]/p')"
