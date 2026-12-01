@@ -5,10 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-01
+
+### Added
+
+- **TASK-042** (test): Check in the repeatable trial: the sample project under `tests/sample` (three plan items, three documented capabilities), the protocol in `tests/trial.md` (fresh copy and fresh session per run, with-skill against without-skill, what counts as uplift), and the recorded runs of 2026-12-01 in `tests/trial-2026-12-01.md`: nine headless runs with read-only tools in Claude Code 2.1.332 and Codex 0.172.0; with the skill, six runs of six gave bars with source lines and Plan agreed at ~75% in five, the Docs figure split ~75%/~25% against ~67%/~33% on one size call; the three Claude runs without the skill gave a bare item count with no Docs bar and no source line; the Codex baseline was skipped (the skill could not be hidden without touching the global install). Ref: tests/trial.md, tests/trial-2026-12-01.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
 
 ### Changed
 
+- **TASK-043** (docs): Record the 0.4.0 trial in the README, tag the two new capabilities (anchor sizes, repeatable trial), bring the Plan line to ~60% with the six done unreleased entries, and bump the version to 0.4.0. Ref: README.md#install, README.md#features, plugin/plugin.json. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-040** (docs): Bring the Roadmap state to 2026-12-01: Copilot rejected issue 6644 on 2026-11-30 (subjective weights, no evidence of repeatable uplift) and a new submission is needed once that is addressed; skills.sh checked as listing the skill; and record a trial in the Install section: in Pi, Claude Code and Codex, three fresh headless runs each with the skill agree on Plan ~75% and the same Docs sizes and states (one run miscounts the Docs total), while three runs each without it give an item count with no Docs bar. Ref: README.md#roadmap, README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-039** (docs): Say in the README that `npx skills add` was run (it installed the skill unchanged) and that skills.sh lists the skill, instead of saying the command was not run. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-038** (docs): Tag the Roadmap line on the directory listings as planned instead of not planned, name the state of each directory in it, and make the Plan line show the one open item instead of "nothing open is planned". Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
@@ -21,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **TASK-041** (fix): Anchor the sizes to what the item is in its file (a line is small, a paragraph or block of lines is medium, a heading, page or section of its own is large; when two anchors could apply, take the smaller), say a saved tag wins on every later run and is never re-sized, and have the vision bar show its items with their tags and let the user correct any before the bar is shown or saved. Answers the Copilot rejection of issue 6644 on subjective model-selected weights and vision judgments. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **FIX-036** (fix): Bar 2 gives one answer when the folder holds no code: the skill says so and marks a capability built only where a plan file or the changelog marks it done, else planned, so runs and agents agree. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
 
 ## [0.3.0] - 2026-11-29
