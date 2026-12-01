@@ -73,7 +73,7 @@ Coming from 0.1.0: the `PROGRESS.md` capability map it wrote is no longer read o
 
 What the skill does today. Each line carries its size and state, so a plain `/progress` can show them without a new analysis.
 
-Plan ~60% · 2026-12-01 · the directory listings in the Roadmap are open (L); the six unreleased changelog entries are done (S each)
+Plan ~64% · 2026-12-01 · the directory listings in the Roadmap are open (L); the seven unreleased changelog entries are done (S each)
 
 - Plan bar: finished weight over total weight of the plan files. (M · built · 2026-12-01)
 - Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-12-01)
@@ -98,7 +98,7 @@ Plan ~60% · 2026-12-01 · the directory listings in the Roadmap are open (L); t
 
 Planned, not built yet. This is the step from today's skill to the [vision](#vision).
 
-- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-12-01: Claude has a publish request for v0.3.1 that is not on GitHub, so its state is last known as waiting for a reviewer (2026-11-29); Copilot rejected the submission on 2026-11-30 (issue 6644: "subjective model-selected weights and vision judgments, with no evidence of repeatable uplift over asking Copilot directly"), and a new submission issue is needed once that is addressed; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh lists it, checked on 2026-12-01. (L · planned · 2026-12-01)
+- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-12-01: Claude has a publish request for v0.3.1 that is not on GitHub, so its state is last known as waiting for a reviewer (2026-11-29); Copilot: the rejection of issue 6644 was addressed in v0.4.0 (anchored sizes, saved tags that win and are never re-sized, a checkable vision bar, a repeatable trial with recorded runs) and the new submission was filed as issue 6710 on 2026-12-01, now waiting for review; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh lists it, checked on 2026-12-01. (L · planned · 2026-12-01)
 
 ## Tests
 

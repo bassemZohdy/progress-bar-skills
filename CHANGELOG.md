@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **TASK-044** (docs): Bring the Roadmap state to the filing of Copilot issue 6710 on 2026-12-01: the rejection of issue 6644 was addressed in v0.4.0 and the new submission is waiting for review; and bring the Plan line to ~64% with the seven done unreleased entries. Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added
