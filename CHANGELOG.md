@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-040** (docs): Bring the Roadmap state to 2026-12-01: Copilot rejected issue 6644 on 2026-11-30 (subjective weights, no evidence of repeatable uplift) and a new submission is needed once that is addressed; skills.sh checked as listing the skill; and record a trial in the Install section: in Pi, Claude Code and Codex, three fresh headless runs each with the skill agree on Plan ~75% and the same Docs sizes and states (one run miscounts the Docs total), while three runs each without it give an item count with no Docs bar. Ref: README.md#roadmap, README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-039** (docs): Say in the README that `npx skills add` was run (it installed the skill unchanged) and that skills.sh lists the skill, instead of saying the command was not run. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-038** (docs): Tag the Roadmap line on the directory listings as planned instead of not planned, name the state of each directory in it, and make the Plan line show the one open item instead of "nothing open is planned". Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
 

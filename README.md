@@ -50,6 +50,7 @@ mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/
 - In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the switches of the table below as words.
 - What was tried, each with its own CLI: the Claude Code and the Codex install of this folder, and `npx skills add` (run in an empty folder on 2026-11-29: it installed the skill unchanged, and skills.sh lists it). The Copilot commands follow their documentation and were not run here; with an earlier layout of this repository the Copilot CLI install passed the install test of the awesome-copilot marketplace intake.
 - Tried on a sample project of three items (2026-11-29): Claude Code (twice) and Codex gave Plan ~75% and Docs built ~75% on every run, once the skill said what to do for a folder with no code (before that rule the Docs bar split between ~75% and ~0% built). Gemini CLI could not be run (it asks for a Google Cloud project) and the Copilot CLI is not installed on the machine used, so the skill is not checked on those two.
+- Run again in Pi, Claude Code and Codex (2026-12-01), three fresh headless runs each in a new session with read-only tools, on a three-item sample (Login page M done, Email template S done, Token expiry S open). With the skill, all nine runs gave `Plan ~75%` (done weight 3 of 4) and the same M/S/S sizes and built/built/planned states with a source line; eight gave `Docs built ~75% · planned ~25%`, one left the planned weight out of the total (~67% / ~33%). Without the skill, the same question ("how far along is this project?") got "2 of 3 complete" from all nine runs: an item count (~67%) with no Docs bar and no source line. Codex picks the skill up on that plain question whenever it is installed, so its baseline ran with the skill folder removed.
 
 The skill is one Markdown file and ships no script, so there is nothing to set up: no shell, no interpreter and no tool has to exist on the machine. The folder `plugin/` holds Markdown, JSON and an icon only; the tests are outside it.
 
@@ -71,30 +72,30 @@ Coming from 0.1.0: the `PROGRESS.md` capability map it wrote is no longer read o
 
 What the skill does today. Each line carries its size and state, so a plain `/progress` can show them without a new analysis.
 
-Plan ~0% · 2026-11-29 · one open item, the directory listings in the Roadmap, and nothing finished against it yet
+Plan ~43% · 2026-12-01 · the directory listings in the Roadmap are open (L); the three unreleased changelog entries are done (S each)
 
-- Plan bar: finished weight over total weight of the plan files. (M · built · 2026-11-29)
-- Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-11-29)
-- Vision bar: an estimate against your vision section, with a short interview if there is none. (M · built · 2026-11-29)
-- `/progress --refresh`: clear the saved results and rebuild the bars. (S · built · 2026-11-29)
-- Saved results: size tags and a Plan line, written after one yes. (M · built · 2026-11-29)
-- Install as a Claude Code plugin. (S · built · 2026-11-29)
-- Install as a Codex plugin. (S · built · 2026-11-29)
-- Install as a GitHub Copilot CLI plugin. (S · built · 2026-11-29)
-- Install with `npx skills`. (S · built · 2026-11-29)
-- Install by copying the skill folder. (S · built · 2026-11-29)
-- Tests of the layout, the manifests and the install routes. (S · built · 2026-11-29)
-- Plan recognition beyond a `TODO.md`: issue exports, milestone files and ledgers. (M · built · 2026-11-29)
-- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · built · 2026-11-29)
-- Saving in the project's natural place: a status doc, a roadmap list or the README itself. (M · built · 2026-11-29)
-- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · built · 2026-11-29)
-- Results you can check: a source line under each bar names the files and counts. (M · built · 2026-11-29)
+- Plan bar: finished weight over total weight of the plan files. (M · built · 2026-12-01)
+- Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-12-01)
+- Vision bar: an estimate against your vision section, with a short interview if there is none. (M · built · 2026-12-01)
+- `/progress --refresh`: clear the saved results and rebuild the bars. (S · built · 2026-12-01)
+- Saved results: size tags and a Plan line, written after one yes. (M · built · 2026-12-01)
+- Install as a Claude Code plugin. (S · built · 2026-12-01)
+- Install as a Codex plugin. (S · built · 2026-12-01)
+- Install as a GitHub Copilot CLI plugin. (S · built · 2026-12-01)
+- Install with `npx skills`. (S · built · 2026-12-01)
+- Install by copying the skill folder. (S · built · 2026-12-01)
+- Tests of the layout, the manifests and the install routes. (S · built · 2026-12-01)
+- Plan recognition beyond a `TODO.md`: issue exports, milestone files and ledgers. (M · built · 2026-12-01)
+- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · built · 2026-12-01)
+- Saving in the project's natural place: a status doc, a roadmap list or the README itself. (M · built · 2026-12-01)
+- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · built · 2026-12-01)
+- Results you can check: a source line under each bar names the files and counts. (M · built · 2026-12-01)
 
 ## Roadmap
 
 Planned, not built yet. This is the step from today's skill to the [vision](#vision).
 
-- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-11-29: Claude has a publish request for v0.3.1 waiting for a reviewer; Copilot (issue 6644) passed the intake and waits for a maintainer; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh already lists it, after a first `npx skills add` on 2026-11-29. (L · planned · 2026-11-29)
+- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-12-01: Claude has a publish request for v0.3.1 that is not on GitHub, so its state is last known as waiting for a reviewer (2026-11-29); Copilot rejected the submission on 2026-11-30 (issue 6644: "subjective model-selected weights and vision judgments, with no evidence of repeatable uplift over asking Copilot directly"), and a new submission issue is needed once that is addressed; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh lists it, checked on 2026-12-01. (L · planned · 2026-12-01)
 
 ## Tests
 
