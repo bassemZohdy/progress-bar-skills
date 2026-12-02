@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **TASK-045** (test): Run the Copilot CLI comparison the rejection of issue 6644 asked for and record it as the addendum of `tests/trial-2026-12-01.md` (2026-12-02, Copilot CLI 1.0.118): the three baseline runs asking Copilot directly gave a bare item count with no Docs bar and no source line, while the three runs with the skill named gave the same bars-with-source-lines form with Plan ~75% in all three (the Docs figure split ~75%/~25% against ~67%/~33% on one size call); the plain question did not make Copilot load the skill, so the with-skill runs name it, as the README documents for other agents. Record the trial in the README and bring the Plan line to ~67%. Ref: tests/trial-2026-12-01.md, README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
 - **TASK-044** (docs): Bring the Roadmap state to the filing of Copilot issue 6710 on 2026-12-01: the rejection of issue 6644 was addressed in v0.4.0 and the new submission is waiting for review; and bring the Plan line to ~64% with the seven done unreleased entries. Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
 
 ## [0.4.0] - 2026-12-01
