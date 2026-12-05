@@ -2,7 +2,7 @@
 # FEAT-016, TASK-019: the packages. The plugin is the folder plugin/, which holds the one skill and
 # a manifest per kind of agent, and nothing that runs; the tests live outside it. The manifests
 # have to say the same thing:
-#   plugin/.claude-plugin/plugin.json   Claude Code (with the icon beside it)
+#   plugin/.claude-plugin/plugin.json   Claude Code
 #   plugin/plugin.json                  the Agent Plugins format that Codex, Copilot and Cursor read
 #   plugin/.codex-plugin/plugin.json    Codex, with what its plugin directory lists (interface)
 # and three files at the root of the repository point at the folder:
@@ -21,7 +21,7 @@ trap 'rm -rf "$tmp"' EXIT
 P=plugin
 C=$P/.claude-plugin/plugin.json; A=$P/plugin.json; X=$P/.codex-plugin/plugin.json
 M=.claude-plugin/marketplace.json; MA=.agents/plugins/marketplace.json
-K=$P/skills/progress/SKILL.md; I=$P/.claude-plugin/icon.png
+K=$P/skills/progress/SKILL.md
 # field <file> <name>   The string value of a top-level field.
 field() { [ -f "$1" ] && tr -d '\r' < "$1" | sed -n 's/^  "'"$2"'": *"\(.*\)",\{0,1\}$/\1/p' | head -n 1; }
 # keys <file>   The names of the top-level fields.
@@ -47,21 +47,20 @@ shaped() {
 # json <jq filter> <file>   True when the file is JSON and the filter holds. Needs jq.
 json() { jq -e "$1" "$2" >/dev/null 2>&1; }
 
-# 1. What the plugin folder holds: Markdown, JSON and PNG files, and nothing that could run. Every
-#    file is looked at, whatever its name: none starts with #!, a .png is a PNG, a .json is JSON.
+# 1. What the plugin folder holds: Markdown and JSON files, and nothing that could run or be an
+#    image or a font. Every file is looked at, whatever its name: none starts with #!, a .json is JSON.
 if [ -d "$P" ]; then
-  odd="$(cd "$P" && find . -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' | tr '\n' ' ')"
-  if [ -z "$odd" ]; then ok "plugin/ holds only Markdown, JSON and PNG files"; else bad "plugin/ holds other files: $odd"; fi
-  # Its files are these seven and no other: a hook, a server or a setting would be a JSON file too.
+  odd="$(cd "$P" && find . -type f ! -name '*.md' ! -name '*.json' | tr '\n' ' ')"
+  if [ -z "$odd" ]; then ok "plugin/ holds only Markdown and JSON files"; else bad "plugin/ holds other files: $odd"; fi
+  # Its files are these five and no other: a hook, a server or a setting would be a JSON file too.
   have="$(cd "$P" && find . -type f | sort | tr '\n' ' ')"
-  want="./.claude-plugin/icon.png ./.claude-plugin/plugin.json ./.codex-plugin/plugin.json ./README.md ./assets/icon.png ./plugin.json ./skills/progress/SKILL.md "
-  if [ "$have" = "$want" ]; then ok "plugin/ holds its seven files and no other"; else bad "plugin/ holds: $have"; fi
+  want="./.claude-plugin/plugin.json ./.codex-plugin/plugin.json ./README.md ./plugin.json ./skills/progress/SKILL.md "
+  if [ "$have" = "$want" ]; then ok "plugin/ holds its five files and no other"; else bad "plugin/ holds: $have"; fi
   (cd "$P" && find . -type f) > "$tmp/files.txt"
-  run=""; notpng=""; notjson=""; parsed=0
+  run=""; notjson=""; parsed=0
   while IFS= read -r f; do
     if [ "$(head -c 5 "$P/$f" | tr -d '\0\357\273\277' | head -c 2)" = "#!" ]; then run="$run [$f]"; fi
     case "$f" in
-      *.png) [ "$(od -An -tx1 -N16 "$P/$f" | tr -d ' \n')" = 89504e470d0a1a0a0000000d49484452 ] || notpng="$notpng [$f]" ;;
       *.json)
         if command -v jq >/dev/null 2>&1; then parsed=1; json 'type == "object"' "$P/$f" || notjson="$notjson [$f]"
         elif command -v node >/dev/null 2>&1; then parsed=1; node -e 'const v = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); if (typeof v !== "object" || v === null || Array.isArray(v)) process.exit(1)' "$P/$f" >/dev/null 2>&1 || notjson="$notjson [$f]"
@@ -69,12 +68,11 @@ if [ -d "$P" ]; then
     esac
   done < "$tmp/files.txt"
   if [ -z "$run" ]; then ok "no file of plugin/ starts with #!"; else bad "files that start with #!:$run"; fi
-  if [ -z "$notpng" ]; then ok "every .png of plugin/ is a PNG"; else bad "not a PNG:$notpng"; fi
   if [ "$parsed" = 1 ]; then
     if [ -z "$notjson" ]; then ok "every .json of plugin/ is a JSON object"; else bad "not a JSON object:$notjson"; fi
   else echo "SKIP the .json files of plugin/ were not parsed (no jq and no node)"; fi
   inman="$(cd "$P/.claude-plugin" 2>/dev/null && find . -type f | sort | tr '\n' ' ')"
-  if [ "$inman" = "./icon.png ./plugin.json " ]; then ok "plugin/.claude-plugin holds the manifest and the icon only"; else bad "plugin/.claude-plugin holds: $inman"; fi
+  if [ "$inman" = "./plugin.json " ]; then ok "plugin/.claude-plugin holds the manifest only"; else bad "plugin/.claude-plugin holds: $inman"; fi
   named="$(grep -iE '/(claude|claude\.local|agents)\.md$' "$tmp/files.txt" | tr '\n' ' ')"
   if [ -z "$named" ]; then ok "no CLAUDE.md or AGENTS.md in plugin/"; else bad "instruction files a plugin directory refuses: $named"; fi
 else
@@ -118,12 +116,10 @@ if [ -f "$A" ] && [ -z "$x" ]; then ok "plugin.json holds only fields of the Age
 if tr -d '\r' < "$A" | grep -qE '^  "author": \{ "name": "[^"]+"(, "(email|url)": "[^"]+")* \},?$'; then ok "the author is a name with an address"; else bad "the author line of plugin.json is not { \"name\": ..., \"url\": ... }"; fi
 if tr -d '\r' < "$A" | grep -qE '^  "keywords": \["[a-z0-9-]+"(, "[a-z0-9-]+")*\],?$'; then ok "the keywords are a list of words"; else bad "the keywords line of plugin.json is not a list of words"; fi
 
-# 5. The Codex manifest says where its skills are and what a plugin directory lists, and the two
-#    icons it names are the icon of the plugin.
+# 5. The Codex manifest says where its skills are and what a plugin directory lists.
 if command -v jq >/dev/null 2>&1; then
-  if jq -e --arg repo "$(field "$C" repository)" '.skills == "./skills/" and (.interface | (.displayName | length > 0) and (.shortDescription | length > 0) and (.longDescription | length > 0) and (.developerName | length > 0) and (.category | length > 0) and (.capabilities | type == "array" and length > 0) and (.websiteURL == $repo) and (.supportURL == $repo + "/issues") and (.defaultPrompt | type == "array" and length > 0) and (.privacyPolicyURL == $repo + "/blob/main/PRIVACY.md") and .composerIcon == "./assets/icon.png" and .logo == "./assets/icon.png")' "$X" >/dev/null 2>&1; then ok "the Codex manifest has its skills folder and a whole interface"; else bad "the Codex manifest lacks skills or a field of its interface"; fi
+  if jq -e --arg repo "$(field "$C" repository)" '.skills == "./skills/" and (.interface | (.displayName | length > 0) and (.shortDescription | length > 0) and (.longDescription | length > 0) and (.developerName | length > 0) and (.category | length > 0) and (.capabilities | type == "array" and length > 0) and (.websiteURL == $repo) and (.supportURL == $repo + "/issues") and (.defaultPrompt | type == "array" and length > 0) and (.privacyPolicyURL == $repo + "/blob/main/PRIVACY.md"))' "$X" >/dev/null 2>&1; then ok "the Codex manifest has its skills folder and a whole interface"; else bad "the Codex manifest lacks skills or a field of its interface"; fi
 else echo "SKIP the interface of the Codex manifest was not read (no jq)"; fi
-if [ -f "$P/assets/icon.png" ] && cmp -s "$P/assets/icon.png" "$I"; then ok "plugin/assets/icon.png is the icon of the plugin"; else bad "plugin/assets/icon.png is missing or is not the icon"; fi
 
 # 6. Where the project lives, and the licence.
 repo="$(field "$C" repository)"
@@ -168,14 +164,9 @@ if [ -n "$cl" ] && [ "$cl" -ge 1 ] && [ "$cl" -le 500 ]; then ok "the compatibil
 others="$(find "$P/skills" -name SKILL.md 2>/dev/null | grep -v "^$K\$" | tr '\n' ' ')"
 if [ -z "$others" ]; then ok "plugin/skills holds this one skill"; else bad "more than one SKILL.md: $others"; fi
 
-# 9. The icon of the plugin directory: a PNG (signature and header chunk), square, 512 to 2048 px,
-#    under 2 MB.
-if [ -f "$I" ] && [ "$(od -An -tx1 -N16 "$I" | tr -d ' \n')" = 89504e470d0a1a0a0000000d49484452 ]; then
-  set -- $(od -An -tu1 -j16 -N8 "$I")
-  w=$(( $1 * 16777216 + $2 * 65536 + $3 * 256 + $4 )); h=$(( $5 * 16777216 + $6 * 65536 + $7 * 256 + $8 ))
-  size="$(wc -c < "$I" | tr -d ' ')"
-  if [ "$w" -eq "$h" ] && [ "$w" -ge 512 ] && [ "$w" -le 2048 ] && [ "$size" -lt 2000000 ]; then ok "the icon is a square PNG (${w}x${h}, $size bytes)"; else bad "the icon is ${w}x${h}, $size bytes"; fi
-else bad "no PNG at $I"; fi
+# 9. No image or font anywhere in plugin/: the plugin directory refuses files it cannot check.
+imgs="$(find "$P" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.webp' -o -iname '*.ico' -o -iname '*.woff' -o -iname '*.woff2' -o -iname '*.ttf' -o -iname '*.otf' -o -iname '*.eot' \) | tr '\n' ' ')"
+if [ -z "$imgs" ]; then ok "plugin/ holds no image or font file"; else bad "plugin/ holds image or font files: $imgs"; fi
 
 # 10. The README gives each agent its install command, as a command (between code marks), with
 #     the repository, the plugin name and the marketplace name of the manifests. The plugin folder

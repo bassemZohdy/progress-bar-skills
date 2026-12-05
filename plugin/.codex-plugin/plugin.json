@@ -23,8 +23,6 @@
       "What do the docs describe that is not built or planned yet?",
       "How far is this project from its vision?"
     ],
-    "brandColor": "#2370CD",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "brandColor": "#2370CD"
   }
 }
