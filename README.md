@@ -32,6 +32,8 @@ Use the command names as ordinary words in other hosts. Ask for chat, a README o
 
 - “Explain each number.” Get a read-only breakdown with evidence and uncertainty.
 
+- “Show web and api separately, then combine them.” Get scoped results and a weighted total.
+
 ## How to read the numbers
 
 Plan counts unique leaf work across active tasks and unreleased changes. A release can change the denominator. A finished plan says nothing about further needs. A simple row weighs 1, a distinct detail paragraph weighs 2 and a dedicated section weighs 4. Wrapping text changes no weight. Each display uses the same raw weights for its percentage and 12 cells.

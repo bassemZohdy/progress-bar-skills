@@ -104,7 +104,7 @@
   - Done when: Each subtotal reconciles with the bar. No file writes, no additional network requests and no invented evidence on legacy snapshots. A terse status line stays one line.
   - Depends on: FIX-055, FIX-057, TASK-059
 
-- [ ] **FEAT-065** · P2 · medium · Support selected modules in a monorepo
+- [x] **FEAT-065** · P2 · medium · Support selected modules in a monorepo
   - Scope: SKILL.md · README · tests
   - Work: Accept a named project directory in natural language, label the scope, isolate its cache and offer a weighted aggregate for explicitly selected modules. Deduplicate shared work by qualified ID.
   - Done when: A module with 1/1 done plus one with 0/9 yields 1/10 overall. Parent and sibling samples stay out. A scoped save cannot replace another scope's data.

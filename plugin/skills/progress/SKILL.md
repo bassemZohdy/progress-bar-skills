@@ -34,6 +34,8 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 - **Explain the calculation** For an explanation, stay read-only. Use the evidence already gathered to list item, size, weight, state, source location and uncertainty. Reconcile subtotals with each denominator. Name unknown legacy details without guessing or extra reads. For status line requests keep one line and offer details separately.
 
+- **Selected modules** For each named project directory resolve a project-relative scope, stay inside it and label each result. Exclude parent and sibling files. Use its own snapshot only. On request combine compatible raw counts, never average percentages. Deduplicate shared work by qualified ID before summing. If unique counts cannot be proven from caches, offer a fresh scan. Keep aggregate results read-only. Example: 1/1 plus 0/9 gives 1/10 (~10%).
+
 ## Bar 1: Plan
 
 Read the selected project’s TODO tree, roadmap, issue exports, milestone files, ledgers and only the unreleased changelog. Exclude fixtures, samples, examples, vendored copies, archived releases, saved results and nested projects unless selected. Count leaf tasks only. Ignore grouping parents and roadmap summaries with tracked children. Treat details and acceptance checks as part of the leaf.

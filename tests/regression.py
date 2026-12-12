@@ -113,6 +113,12 @@ class Regression(unittest.TestCase):
         self.assertIn('source location and uncertainty', SKILL)
         self.assertIn('keep one line', SKILL)
 
+    def test_feat_065(self):
+        self.assertIn('Deduplicate shared work by qualified ID', SKILL)
+        self.assertIn('never average percentages', SKILL)
+        self.assertIn('1/10 (~10%)', SKILL)
+        self.assertIn('Exclude parent and sibling files', SKILL)
+
     def test_contract(self):
         for phrase in ('Never infer consent', 'Write only with explicit approval in this interaction',
                        'separate approval for Vision', 'Never clear first', 'one atomic edit',
