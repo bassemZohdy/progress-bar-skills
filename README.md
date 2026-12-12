@@ -99,7 +99,7 @@ Install commands describe repository installation. A directory listing and autom
 
 ## Validation
 
-Run `bash tests/run.sh` with Bash and Python 3.9+ for offline checks plus optional Claude validation if installed. `bash tests/ci.sh` checks the checkout, a Git archive of HEAD and a malformed-manifest control without a model or network. No test code ships inside the plugin.
+Run `bash tests/run.sh` with Bash and Python 3.9+ for offline checks plus optional Claude validation if installed. `bash tests/ci.sh` checks the checkout, a Git archive of HEAD and a set of 16 validation controls without a model or network. No test code ships inside the plugin.
 
 - [Controlled comparison](tests/trial-2026-12-13.md) of two projects in twelve sessions. All three explicit invocations produced the expected splits. A detailed prompt also recovered the weights. Native CLI coverage remains open.
 - [Historical 0.4.0 results and correction](tests/trial-2026-12-01.md). Plan matched in 8/9 and both numerical targets in 5/9. The earlier Pi series was separate.

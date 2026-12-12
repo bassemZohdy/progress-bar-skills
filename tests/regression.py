@@ -1,5 +1,8 @@
 """Reference arithmetic and fixture integrity. Live agent behavior is tested separately."""
+import hashlib
 import itertools
+import tempfile
+from read_cost import report
 import re
 import unittest
 from datetime import date
@@ -129,6 +132,43 @@ class Regression(unittest.TestCase):
         self.assertIn('Stop at the limit', SKILL)
         self.assertIn('omit glyphs', SKILL)
         self.assertIn('Never save a partial scan as complete', SKILL)
+
+    def test_comparison_series(self):
+        text = (TEST/'trial-2026-12-13.md').read_text()
+        records = re.findall(r'^\| ([A-L]) \| (.+)$', text, re.M)
+        self.assertEqual(''.join(key for key,_ in records),'ABCDEFGHIJKL')
+        for key, line in records:
+            if key in 'ABCJKL':
+                self.assertIn('75 | 75/25/0 | 50 | 34/33/33', line)
+        for stamp,path in re.findall(r'^([a-f0-9]{64})  (tests/.+)$', text, re.M):
+            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), stamp)
+
+    def test_source_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = report(Path(tmp), 30)
+        self.assertEqual(data['warm'][0], 2)
+        self.assertEqual(data['cold'][0], 32)
+        self.assertEqual(data['refresh'][0], 33)
+        self.assertLess(data['warm'][1], data['cold'][1])
+
+    def test_authorized_diff(self):
+        before = {name: (TEST/'sample'/name).read_text() for name in ['README.md','TODO.md']}
+        block = SKILL.split('```text\n')[1].split('```')[0]
+        saved = dict(before, **{'README.md': before['README.md']+'\n'+block})
+        def accepts(after, approved=False):
+            if not approved:
+                return after == before
+            if after.keys() != before.keys() or after['TODO.md'] != before['TODO.md']:
+                return False
+            original, marker, addition = after['README.md'].partition('<!-- progress:start')
+            return (original.rstrip() == before['README.md'].rstrip() and
+                    marker + addition == block)
+        self.assertTrue(accepts(before))
+        self.assertFalse(accepts(saved))
+        self.assertTrue(accepts(saved, True))
+        for bad in [dict(saved, **{'README.md': saved['README.md']+block}),
+                    dict(saved, **{'TODO.md': ''}),dict(saved, **{'extra.md': 'x'})]:
+            self.assertFalse(accepts(bad, True))
 
     def test_contract(self):
         for phrase in ('Never infer consent', 'Write only with explicit approval in this interaction',

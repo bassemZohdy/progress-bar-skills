@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bash -n tests/ci.sh
+python3 -B tests/controls.py
 bash tests/run.sh --strict
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
