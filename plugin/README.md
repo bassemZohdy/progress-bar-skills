@@ -13,7 +13,8 @@ Install in Claude Code with `/plugin install progress-bar-skills --marketplace b
 | Call | Does |
 |---|---|
 | `/progress` | Show the saved results with their as-of date, or calculate the Plan and Docs bars if there are none |
-| `/progress --refresh` | Clear the saved results and rebuild them; a saved vision section is kept |
+| `/progress --refresh` | Recalculate in memory. Preview any changed sizes before an approved save. Preserve Vision. |
+
 | `/progress --vision` | Also show the Vision bar |
 
 This folder contains Markdown and JSON only. Results are read-only by default. Saving requires explicit approval for a named document and its content in this interaction. Vision needs separate approval. Existing tags grant no permission. Plans and code stay untouched. No commands, hooks, MCP server, credentials, network calls, commits or publishing.

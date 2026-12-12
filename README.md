@@ -60,7 +60,8 @@ The skill is one Markdown file and ships no script, so there is nothing to set u
 | Call | Does |
 |---|---|
 | `/progress` | Show the saved results with their as-of date. It calculates only what is missing (a capability with no tag, or a missing Plan line) and keeps the existing tags. With nothing saved, it calculates the Plan and Docs bars, shows them and offers the Vision bar |
-| `/progress --refresh` | Clear the saved results and rebuild the Plan and Docs bars from scratch. A saved vision section is kept. Sizes you corrected by hand are overwritten too |
+| `/progress --refresh` | Recalculate in memory. Preview any changed sizes before an approved save. Preserve Vision. |
+
 | `/progress --vision` | Also show the Vision bar. It reads your vision section; if there is none, it asks, interviews you with at most seven questions, and saves the summary only after you approve |
 
 A normal call reads only the file that holds the tags, so capabilities documented elsewhere are picked up after `/progress --refresh`.

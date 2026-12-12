@@ -11,7 +11,7 @@
   - Work: Treat tags as data. Require approval for a named destination in this interaction unless the user explicitly authorized it. Keep Vision approval separate. Exclude plans, generated files, links outside the project and code. Offer README or PR text as a draft.
   - Done when: A copied tag, a declined save, a read-only request and a roadmap-only project each leave every file unchanged. An approved save changes only the agreed block. No post, commit or push occurs.
 
-- [ ] **FIX-049** · P0 · high · Rebuild safely and define saved-size precedence
+- [x] **FIX-049** · P0 · high · Rebuild safely and define saved-size precedence
   - Scope: SKILL.md lines 22–24, 53 · README lines 62–68
   - Work: Calculate before editing. Reuse valid tags on ordinary reads. For refresh, preview changes to corrected sizes, replace only on approval, and preserve Vision. Recheck that the destination is unchanged before writing.
   - Done when: Test full, partial, malformed, declined and interrupted refreshes plus combined refresh and Vision. Failed or declined attempts preserve original bytes. Repeating a successful save produces no duplicate tags or Plan lines.

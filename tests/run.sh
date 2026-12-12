@@ -78,9 +78,7 @@ if printf '%s\n' "$top" | grep -qi 'source line'; then ok "the skill requires a 
 # tag the same file alike; when two anchors could apply, the smaller wins.
 if printf '%s\n' "$top" | grep -qi 'not judgment' && printf '%s\n' "$top" | grep -qi 'take the smaller'; then ok "the skill anchors sizes to what the item is in its file"; else bad "the skill does not anchor sizes to what the item is in its file"; fi
 
-# TASK-041: a saved tag wins on every later run and is never re-sized, so once tagged, the bar
-# is a count and not a judgment.
-if printf '%s\n' "$rem" | grep -qi 'never re-sizes a tagged capability'; then ok "the skill says a saved tag wins and is never re-sized"; else bad "the skill does not say a saved tag wins and is never re-sized"; fi
+if grep -Fq 'Never clear first' <<< "$rem" && grep -Fq 'rebuild Plan and Docs in memory' plugin/skills/progress/SKILL.md; then ok "safe refresh"; else bad "unsafe refresh"; fi
 
 # TASK-041: the vision bar shows its items with their tags and lets the user correct any tag
 # before the bar is shown or saved, so the vision figures are checkable, not the agent's alone.
