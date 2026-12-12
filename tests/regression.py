@@ -108,6 +108,11 @@ class Regression(unittest.TestCase):
         self.assertIn('**TASK-041**', changes.split('## [0.4.0]')[1].split('## [0.3.1]')[0])
         self.assertNotIn('**TASK-041**', changes.split('## [0.3.1]')[1])
 
+    def test_feat_064(self):
+        self.assertIn('Reconcile subtotals', SKILL)
+        self.assertIn('source location and uncertainty', SKILL)
+        self.assertIn('keep one line', SKILL)
+
     def test_contract(self):
         for phrase in ('Never infer consent', 'Write only with explicit approval in this interaction',
                        'separate approval for Vision', 'Never clear first', 'one atomic edit',

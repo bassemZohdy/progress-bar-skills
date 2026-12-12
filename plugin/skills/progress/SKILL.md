@@ -30,6 +30,10 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 - `/progress --vision`: also show bar 3. A yes to your offer counts as the switch.
 
+## Optional requests
+
+- **Explain the calculation** For an explanation, stay read-only. Use the evidence already gathered to list item, size, weight, state, source location and uncertainty. Reconcile subtotals with each denominator. Name unknown legacy details without guessing or extra reads. For status line requests keep one line and offer details separately.
+
 ## Bar 1: Plan
 
 Read the selected project’s TODO tree, roadmap, issue exports, milestone files, ledgers and only the unreleased changelog. Exclude fixtures, samples, examples, vendored copies, archived releases, saved results and nested projects unless selected. Count leaf tasks only. Ignore grouping parents and roadmap summaries with tracked children. Treat details and acceptance checks as part of the leaf.

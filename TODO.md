@@ -98,7 +98,7 @@
   - Done when: A new user can install, run read-only, refresh and remove saved data from the short guide. Each directory has its own date, revision, source or unknown status, and next action. Historical language is no longer required by literal tests.
   - Depends on: FIX-048, FIX-052, FIX-058
 
-- [ ] **FEAT-064** · P2 · low · Offer a read-only progress explanation
+- [x] **FEAT-064** · P2 · low · Offer a read-only progress explanation
   - Scope: SKILL.md · README · tests
   - Work: On request, add a compact breakdown of item, state, size, source location and uncertainty from existing evidence. Keep the default output short.
   - Done when: Each subtotal reconciles with the bar. No file writes, no additional network requests and no invented evidence on legacy snapshots. A terse status line stays one line.

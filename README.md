@@ -28,6 +28,10 @@ Install using a route below, then ask “Use the progress skill to show this pro
 
 Use the command names as ordinary words in other hosts. Ask for chat, a README or PR draft, or a single status line. The status line omits sources.
 
+## Optional requests
+
+- “Explain each number.” Get a read-only breakdown with evidence and uncertainty.
+
 ## How to read the numbers
 
 Plan counts unique leaf work across active tasks and unreleased changes. A release can change the denominator. A finished plan says nothing about further needs. A simple row weighs 1, a distinct detail paragraph weighs 2 and a dedicated section weighs 4. Wrapping text changes no weight. Each display uses the same raw weights for its percentage and 12 cells.
@@ -72,7 +76,8 @@ mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/
 ```
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
-- In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the switches of the table below as words.
+For manual installs, choose a new destination to avoid overwriting an existing personal customization.
+
 ## Compatibility and distribution
 
 Install commands describe repository installation. A directory listing and automatic discovery are separate checks. The commands above normally use the default branch. To preview this development branch, copy its skill folder manually.
