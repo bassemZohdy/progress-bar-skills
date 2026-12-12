@@ -86,11 +86,12 @@
   - Depends on: TASK-059
   - State: 12 paired sessions recorded in tests/trial-2026-12-13.md. Native CLI matrix pending due to profile and host availability.
 
-- [ ] **TASK-062** · P1 · medium · Prepare a uniquely versioned distribution candidate
+- [x] **TASK-062** · P1 · medium · Prepare a uniquely versioned distribution candidate
   - Scope: plugin manifests · CHANGELOG.md · tests/test-package.sh · README Roadmap
   - Work: Prepare a new version after behavior changes. Retain existing tags. Check the exact archive and release notes, then test clean install, upgrade and removal in disposable profiles. Track the version and SHA supplied to each directory.
   - Done when: All manifests agree. The candidate has five approved files under plugin/ and no icons. The tested SHA matches the proposed submission. Uninstall guidance distinguishes removing the plugin from removing saved tags. Keep publication and outreach separate.
   - Depends on: TASK-060, TASK-061
+  - State: Local candidate prepared and verified against 57bf2ecd. See tests/candidate-0.5.0-rc.1.md. Native matrix remains a release consideration under TASK-061.
 
 - [x] **TASK-063** · P2 · low · Separate quick start, compatibility and directory evidence
   - Scope: README lines 30–68, 97–109 · plugin/README.md · PRIVACY.md line 19 · tests/run.sh
