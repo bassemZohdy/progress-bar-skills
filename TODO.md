@@ -67,7 +67,7 @@
   - Work: Parse all six JSON files structurally and validate local field constraints, paths, allowed capabilities and exact package inventory including links. Check plugin README flags. Use a strict release mode with declared dependencies and useful failure output.
   - Done when: Malformed Claude JSON, an unknown capability, missing Cursor entry, unrecognized option, extra link or file and version drift fail in strict mode. Reformatting equivalent JSON passes. Missing required validators produce an incomplete or failed result.
 
-- [ ] **TASK-059** · P1 · medium · Add executable regression fixtures outside the plugin
+- [x] **TASK-059** · P1 · medium · Add executable regression fixtures outside the plugin
   - Scope: tests/run.sh lines 50–126 · tests/sample · tests/trial.md
   - Work: Add independent expected weights, evidence, allowed file diffs and captured response checks. Test examples and the actual trial rows. Keep structural checks distinct from live agent conformance. Cover chat, README, PR draft and status-line formats.
   - Done when: Golden cases in the audit pass. Corrupt weights, reversed fraction, absent consent or refresh rules, bad snapshot, lost rows and changed fixture each fail a relevant check. Validators run offline without shipping a script.
