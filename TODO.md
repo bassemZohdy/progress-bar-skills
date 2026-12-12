@@ -79,11 +79,12 @@
   - Done when: A failing control blocks the check. A clean checkout and candidate archive pass all required checks. A missing optional CLI is shown separately. No model credentials are needed for offline checks.
   - Depends on: FIX-058, TASK-059
 
-- [ ] **TASK-061** · P1 · high · Repeat the cross-agent evaluation on matched prompts
+- [/] **TASK-061** · P1 · high · Repeat the cross-agent evaluation on matched prompts
   - Scope: tests/trial.md · tests/trial-*.md · README
   - Work: Use disposable profiles and worktrees with recorded model, CLI, revision, prompt and fixture hashes. Compare plain prompts with and without discovery, explicit invocation and an equally specific no-skill prompt. Avoid changing global hooks or installs.
   - Done when: For each available host run three fresh sessions per condition on the revised sample and a code-backed fixture. Publish exact totals, denominators, misses, skips and write diffs. A failed isolation check invalidates the baseline. Keep all runs, including failures.
   - Depends on: TASK-059
+  - State: 12 paired sessions recorded in tests/trial-2026-12-13.md. Native CLI matrix pending due to profile and host availability.
 
 - [ ] **TASK-062** · P1 · medium · Prepare a uniquely versioned distribution candidate
   - Scope: plugin manifests · CHANGELOG.md · tests/test-package.sh · README Roadmap
