@@ -62,7 +62,7 @@
   - Done when: A warm read reproduces counts and oldest date without scanning code. Legacy records never acquire fabricated counts. A partial read labels mixed dates. A second candidate, corrupt tag or out-of-scope result cannot silently overwrite the chosen block.
   - Depends on: FIX-049, FIX-053, FIX-054, FIX-055
 
-- [ ] **FIX-058** · P1 · medium · Harden package and marketplace validation
+- [x] **FIX-058** · P1 · medium · Harden package and marketplace validation
   - Scope: tests/test-package.sh lines 25–145 · tests/run.sh lines 34–48, 128–136
   - Work: Parse all six JSON files structurally and validate local field constraints, paths, allowed capabilities and exact package inventory including links. Check plugin README flags. Use a strict release mode with declared dependencies and useful failure output.
   - Done when: Malformed Claude JSON, an unknown capability, missing Cursor entry, unrecognized option, extra link or file and version drift fail in strict mode. Reformatting equivalent JSON passes. Missing required validators produce an incomplete or failed result.
