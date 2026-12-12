@@ -58,16 +58,17 @@ The skill is one Markdown file and ships no script, so there is nothing to set u
 
 | Call | Does |
 |---|---|
-| `/progress` | Show the saved results with their as-of date. It calculates only what is missing (a capability with no tag, or a missing Plan line) and keeps the existing tags. With nothing saved, it calculates the Plan and Docs bars, shows them and offers the Vision bar |
+| `/progress` | Read a scoped snapshot from the named file or check README.md, STATUS.md and docs/status.md. Calculate missing results. A complete snapshot needs no code scan. |
+
 | `/progress --refresh` | Recalculate in memory. Preview any changed sizes before an approved save. Preserve Vision. |
 
 | `/progress --vision` | Also show the Vision bar. It reads your vision section; if there is none, it asks, interviews you with at most seven questions, and saves the summary only after you approve |
 
-A normal call reads only the file that holds the tags, so capabilities documented elsewhere are picked up after `/progress --refresh`.
+A cached date describes the saved inputs. Refresh to pick up external changes. Missing evidence in older results is labeled unknown.
 
 By default the agent only reads. A save requires your explicit approval for the content and file in this interaction. Existing tags grant no permission. It can update results in an editable status document or README, and save Vision with separate approval. Plans, generated files and code are off limits. PR and README output are drafts. The skill never publishes or commits.
 
-Coming from 0.1.0: the `PROGRESS.md` capability map it wrote is no longer read or written by this version, and you can delete it. The first call here calculates the bars again and saves its results as size tags in your docs.
+Coming from 0.1.0, the PROGRESS.md map is no longer read. Existing inline tags are historical. To use the new snapshot format, request a refresh and approve a new results block.
 
 ## Features
 

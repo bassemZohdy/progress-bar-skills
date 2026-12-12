@@ -56,7 +56,7 @@
   - Done when: For three equal goals, one per state, report weights 1/1/1. Fully achieved goals give 100% built. Missing or declined Vision yields no invented score or write. A corrected size changes only its intended goal. Ask at most seven interview questions.
   - Depends on: FIX-054, FIX-055
 
-- [ ] **FIX-057** · P1 · high · Make cached results traceable and discoverable
+- [x] **FIX-057** · P1 · high · Make cached results traceable and discoverable
   - Scope: SKILL.md lines 18, 22–24, 53–55 · README lines 62–68
   - Work: Define bounded lookup and one canonical results block with scope, date, Plan numerator, denominator and source paths. Resolve multiple candidates explicitly. Separate cached from refreshed evidence and handle an undated no-plan sentinel and legacy percentage-only records.
   - Done when: A warm read reproduces counts and oldest date without scanning code. Legacy records never acquire fabricated counts. A partial read labels mixed dates. A second candidate, corrupt tag or out-of-scope result cannot silently overwrite the chosen block.

@@ -6,7 +6,7 @@ progress-bar-skills is one Markdown instruction file (a skill) that a coding age
 
 ## What the plugin collects
 
-Nothing. The plugin does not collect, store, transmit or sell personal data, and it contains no analytics, telemetry or tracking. It makes no network requests of its own: the skill tells the agent to read files in your repository (the plan, the documentation, and the code and tests it needs to see what is built) and, only with your explicit agreement in this interaction for the content and destination, to write two things: size tags next to the capabilities in your docs with one Plan line above them, and a separately approved vision section. It runs no command, no build and no test.
+Nothing. The plugin does not collect, store, transmit or sell personal data, and it contains no analytics, telemetry or tracking. It makes no network requests of its own: the skill tells the agent to read files in your repository (the plan, the documentation, and the code and tests it needs to see what is built) and, only with your explicit agreement in this interaction for the content and destination, to write two things: a scoped results block with size tags, evidence paths, dates, coverage and a Plan line, and a separately approved vision section. It runs no command, no build and no test.
 
 ## Where your data goes
 
@@ -16,7 +16,7 @@ Nothing. The plugin does not collect, store, transmit or sell personal data, and
 
 ## Retention and your controls
 
-The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the size tags, the Plan line and the vision section from your docs, from the document. Removing the plugin leaves those edits in place. Existing tags never authorize a write.
+The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the results block, any legacy size tags and Plan line, and any unwanted approved Vision text from your docs, from the document. Removing the plugin leaves those edits in place. Existing tags never authorize a write.
 
 ## Children
 
