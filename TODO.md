@@ -92,7 +92,7 @@
   - Done when: All manifests agree. The candidate has five approved files under plugin/ and no icons. The tested SHA matches the proposed submission. Uninstall guidance distinguishes removing the plugin from removing saved tags. Keep publication and outreach separate.
   - Depends on: TASK-060, TASK-061
 
-- [ ] **TASK-063** · P2 · low · Separate quick start, compatibility and directory evidence
+- [x] **TASK-063** · P2 · low · Separate quick start, compatibility and directory evidence
   - Scope: README lines 30–68, 97–109 · plugin/README.md · PRIVACY.md line 19 · tests/run.sh
   - Work: Move long historical trials to the test notes and keep a concise table of install, discovery, explicit invocation and listing evidence per host. Distinguish marketplace review from local availability. Document removing saved project data separately.
   - Done when: A new user can install, run read-only, refresh and remove saved data from the short guide. Each directory has its own date, revision, source or unknown status, and next action. Historical language is no longer required by literal tests.

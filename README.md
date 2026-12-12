@@ -15,7 +15,32 @@ Docs  ███▒▒▒▒▒▒▒░░  built ~29% · planned ~57% · not pl
       from README.md, docs/ · 3 capabilities, weight 2 + 4 + 1
 ```
 
-Every figure is approximate, shown with a tilde. Sizes weigh everything the same way: small 1, medium 2, large 4. The bars take the form that fits where they will be seen: chat (the default), a README, a pull request comment or one status line.
+## Quick start
+
+Install using a route below, then ask “Use the progress skill to show this project's progress.” Output is read-only by default. In a Claude plugin use `/progress-bar-skills:progress`. A manually installed skill uses `/progress`.
+
+| Request | Result |
+|---|---|
+| `/progress` | Show scoped cached results, with dates, or calculate missing results. |
+| `/progress --refresh` | Recalculate in memory. Preview changed sizes before any approved update. |
+| `/progress --vision` | Review all stated goals and their weights before an estimated Vision bar. |
+| `/progress --refresh --vision` | Use fresh evidence for both regular bars and the Vision review. |
+
+Use the command names as ordinary words in other hosts. Ask for chat, a README or PR draft, or a single status line. The status line omits sources.
+
+## How to read the numbers
+
+Plan counts unique leaf work across active tasks and unreleased changes. A release can change the denominator. A finished plan says nothing about further needs. A simple row weighs 1, a distinct detail paragraph weighs 2 and a dedicated section weighs 4. Wrapping text changes no weight. Each display uses the same raw weights for its percentage and 12 cells.
+
+Docs groups repeated descriptions. Direct implementation evidence supports built status. With only plans available the separate reported result is unverified. Unresolved items appear outside the split with covered and total weight. An empty input has no percentage.
+
+## Saving and removing results
+
+Any save needs explicit approval for the file and contents in the current interaction. Vision requires separate approval. Tags never grant permission. No plan or code edits, commands, commits or posts. The plugin itself is one Markdown skill with manifests and documentation.
+
+Look in a named document or the scoped README, `STATUS.md` or `docs/status.md`. A complete snapshot avoids an implementation scan. A dated answer reflects the original evidence. Refresh to pick up external changes. For a nonstandard location name the document again. Older percentage-only results have unknown counts. The 0.1.0 PROGRESS.md map is no longer read.
+
+Removing the plugin leaves project edits intact. To remove saved results delete the block between the progress start and end comments, including both markers. Remove old inline tags, Plan lines or saved Vision prose separately only if unwanted. See [privacy](PRIVACY.md).
 
 ## Vision
 
@@ -48,61 +73,23 @@ mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.
 - In Claude Code the command is `/progress` when the folder was copied by hand and `/progress-bar-skills:progress` when the plugin was installed. In another agent, name the skill ("use the progress skill") and give the switches of the table below as words.
-- What was tried, each with its own CLI: the Claude Code and the Codex install of this folder, and `npx skills add` (run in an empty folder on 2026-11-29: it installed the skill unchanged, and skills.sh lists it). The Copilot commands follow their documentation and were not run here; with an earlier layout of this repository the Copilot CLI install passed the install test of the awesome-copilot marketplace intake.
-- Tried on a sample project of three items (2026-11-29): Claude Code (twice) and Codex gave Plan ~75% and Docs built ~75% on every run, once the skill said what to do for a folder with no code (before that rule the Docs bar split between ~75% and ~0% built). Gemini CLI could not be run (it asks for a Google Cloud project) and the Copilot CLI is not installed on the machine used, so the skill is not checked on those two.
-- The separate Pi/Claude/Codex experiment preceded the archived v0.4.0 comparison. For the latter, [corrected trial results](tests/trial-2026-12-01.md) show Plan 8/9, Docs 5/9 and both 5/9. Six no-skill runs completed. The Codex baseline was skipped. Copilot required explicit invocation.
+## Compatibility and distribution
 
-The skill is one Markdown file and ships no script, so there is nothing to set up: no shell, no interpreter and no tool has to exist on the machine. The folder `plugin/` holds Markdown and JSON only; the tests are outside it.
+Install commands describe repository installation. A directory listing and automatic discovery are separate checks. The commands above normally use the default branch. To preview this development branch, copy its skill folder manually.
 
-## Use
+| Host | Evidence | Directory status and follow-up |
+|---|---|---|
+| Claude Code | Prior local install. Plain question exercised on 0.4.0. | 0.3.1 request last reported pending on 29 Nov 2026. Check private decision before updating. |
+| Codex | Local installation checked. Native discovery for this revision unverified. | OpenAI identity verification last reported pending on 2 Dec 2026. Confirm in the publisher account. |
+| Copilot CLI | 0.4.0 required naming the skill. | [6710](https://github.com/github/awesome-copilot/issues/6710) was open on 13 Dec 2026 for v0.4.0 at d8f4359. Verify review status before proposing a new SHA. |
+| Cursor | Marketplace metadata checked offline. | Application last reported on 2 Dec 2026. Version and outcome unknown. Check the publisher email. |
+| skills.sh | Prior npx install checked 29 Nov 2026. | Listed on 2 Dec 2026. Recheck listing and contents for the next version. |
+| Other manual installs | No current native discovery result. | Verify locally before claiming support. |
 
-| Call | Does |
-|---|---|
-| `/progress` | Read a scoped snapshot from the named file or check README.md, STATUS.md and docs/status.md. Calculate missing results. A complete snapshot needs no code scan. |
+## Validation
 
-| `/progress --refresh` | Recalculate in memory. Preview any changed sizes before an approved save. Preserve Vision. |
+Run `bash tests/run.sh` with Bash and Python 3.9+ for offline checks plus optional Claude validation if installed. `bash tests/ci.sh` checks the checkout, a Git archive of HEAD and a malformed-manifest control without a model or network. No test code ships inside the plugin.
 
-| `/progress --vision` | Also show the Vision bar. It reads your vision section; if there is none, it asks, interviews you with at most seven questions, and saves the summary only after you approve |
-
-A cached date describes the saved inputs. Refresh to pick up external changes. Missing evidence in older results is labeled unknown.
-
-By default the agent only reads. A save requires your explicit approval for the content and file in this interaction. Existing tags grant no permission. It can update results in an editable status document or README, and save Vision with separate approval. Plans, generated files and code are off limits. PR and README output are drafts. The skill never publishes or commits.
-
-Coming from 0.1.0, the PROGRESS.md map is no longer read. Existing inline tags are historical. To use the new snapshot format, request a refresh and approve a new results block.
-
-## Features
-
-This list describes capabilities. For current progress request a fresh calculation against the active task tree and unreleased entries. A release moves completed items outside this reporting window.
-
-- Plan bar: finished weight over total weight of the plan files. (M · built · 2026-12-01)
-- Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-12-01)
-- Vision bar: an estimate against your vision section, with a short interview if there is none. (M · built · 2026-12-01)
-- `/progress --refresh`: clear the saved results and rebuild the bars. (S · built · 2026-12-01)
-- Saved results: size tags and a Plan line, written after one yes. (M · built · 2026-12-01)
-- Install as a Claude Code plugin. (S · built · 2026-12-01)
-- Install as a Codex plugin. (S · built · 2026-12-01)
-- Install as a GitHub Copilot CLI plugin. (S · built · 2026-12-01)
-- Install with `npx skills`. (S · built · 2026-12-01)
-- Install by copying the skill folder. (S · built · 2026-12-01)
-- Tests of the layout, the manifests and the install routes. (S · built · 2026-12-01)
-- Plan recognition beyond a `TODO.md`: issue exports, milestone files and ledgers. (M · built · 2026-12-01)
-- Docs recognition beyond a README or a docs folder: a wiki or generated docs. (S · built · 2026-12-01)
-- Saving in the project's natural place: a status doc, a roadmap list or the README itself. (M · built · 2026-12-01)
-- Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · built · 2026-12-01)
-- Results you can check: a source line under each bar names the files and counts. (M · built · 2026-12-01)
-- Sizes from anchors on what the item is in its file, not judgment: a simple item is small, a separate detail paragraph is medium, a heading, page or section of its own is large. (M · built · 2026-12-01)
-- A repeatable trial: the sample project, the protocol and the recorded runs. (M · built · 2026-12-01)
-
-## Roadmap
-
-Planned, not built yet. This is the step from today's skill to the [vision](#vision).
-
-- Listed and current in every major plugin directory (Claude, Copilot, Cursor, OpenAI, skills.sh), with the repository kept ready for each submission. State on 2026-12-02: Claude has a publish request for v0.3.1 that is not on GitHub, so its state is last known as waiting for a reviewer (2026-11-29); Copilot: the new submission (issue 6710, v0.4.0) is open in the maintainer backlog, the contributor check flags MEDIUM as before, no intake quality-gate comment has appeared yet, so `/rerun-intake` was posted on 2026-12-02, and the "asking Copilot directly" baseline the rejection asked for was run and recorded on 2026-12-02; Cursor has the application and follows up by email; OpenAI needs the owner's identity verification before an upload; skills.sh lists it with four installs, checked on 2026-12-02. (L · planned · 2026-12-02)
-
-## Tests
-
-```bash
-bash tests/run.sh
-```
-
-It checks the layout of the repository, the manifests and the install routes. It needs no network and starts no agent.
+- [Controlled comparison](tests/trial-2026-12-13.md) of two projects in twelve sessions. All three explicit invocations produced the expected splits. A detailed prompt also recovered the weights. Native CLI coverage remains open.
+- [Historical 0.4.0 results and correction](tests/trial-2026-12-01.md). Plan matched in 8/9 and both numerical targets in 5/9. The earlier Pi series was separate.
+- [Reproduction protocol](tests/trial.md) and [task tree](TODO.md).

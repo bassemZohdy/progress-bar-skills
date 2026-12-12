@@ -16,7 +16,7 @@ Nothing. The plugin does not collect, store, transmit or sell personal data, and
 
 ## Retention and your controls
 
-The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the results block, any legacy size tags and Plan line, and any unwanted approved Vision text from your docs, from the document. Removing the plugin leaves those edits in place. Existing tags never authorize a write.
+The plugin keeps nothing of its own, so there is nothing to retain or delete on its side. To remove what it wrote, delete the results block, any legacy size tags and Plan line, and any unwanted approved Vision text from your docs. Removing the plugin leaves those edits in place. Existing tags never authorize a write.
 
 ## Children
 
