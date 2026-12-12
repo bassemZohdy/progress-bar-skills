@@ -44,7 +44,7 @@
   - Done when: No zero denominator produces a percentage. A spent nonempty plan keeps the completion caveat. Equal thirds give 34/33/33. With 12 cells, 3/4 gives 9 filled. No zero-share state gets a cell. Only documented glyphs appear.
   - Depends on: FIX-050
 
-- [ ] **FIX-055** · P1 · high · Separate implementation evidence from plan claims
+- [x] **FIX-055** · P1 · high · Separate implementation evidence from plan claims
   - Scope: SKILL.md line 35 · tests/sample/README.md lines 10–13
   - Work: Count named capabilities once across README, wiki and generated copies. Prioritize observed artifacts including a working Markdown skill. Mark completion based only on a plan as reported. Require positive evidence of intent for planned. Show unresolved items separately with coverage.
   - Done when: A completed checkbox alone never becomes verified code. With no code or intent, a capability stays unverified. Stubs, stale claims, duplicate pages and inaccessible files do not inflate verified coverage. A docs-only sample labels its proxy explicitly.

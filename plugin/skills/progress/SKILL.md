@@ -44,7 +44,12 @@ Show finished weight over total weight. For a nonempty fully finished plan add "
 
 ## Bar 2: Docs
 
-Read the docs: the README, a docs folder, a wiki folder, generated docs or whatever else the project documents itself in; for a large set, read the index pages first. List the capabilities they describe: a capability is a feature a user could name, not a page or a line. Tag each by the anchors and mark it **built** (the code has it), **planned** (not built, but in the plan files or marked as coming in the docs) or **not planned** (neither). If the folder holds no code, say so, and mark a capability built only where a plan file or the changelog marks it done, else planned. Show the weighted share of each state.
+Read the README, docs, wiki and generated documentation. Start with indexes. Omit examples, Vision aspirations and saved results. Group repeated descriptions of the same user capability. Size once from the authoritative description. Match each capability to evidence and cite it.
+
+- Built requires direct evidence of functioning implementation, including a declarative product such as a Markdown skill. A stub, test name or checked box alone cannot verify it.
+- Planned requires positive intent such as an open task or explicit roadmap commitment and no completed implementation. Use not planned only after checking implementation and intent and finding neither.
+- With no code or equivalent implementation available, use a separate **Docs (reported)** proxy. A completed plan or changelog entry counts as reported built only. Label the bar and source as unverified. Positive intent still counts as planned. Never mix reported and verified completions.
+- Mark inaccessible, ambiguous or contradictory evidence and unsupported no-code claims unresolved. Show their names, weights and reasons separately. State covered weight / total documented weight. Compute shares only over classified weight. When none is classified, report insufficient evidence without a percentage.
 
 > Search (M) built, Sync (L) planned, Offline mode (S) not planned: weight 2 + 4 + 1.
 > `Docs  ███▒▒▒▒▒▒▒░░  built ~29% · planned ~57% · not planned ~14%`
