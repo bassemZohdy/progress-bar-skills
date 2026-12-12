@@ -6,7 +6,7 @@
 
 ## 🌳 Task Tree
 
-- [ ] **FIX-048** · P0 · high · Make writes opt-in and protect project files
+- [x] **FIX-048** · P0 · high · Make writes opt-in and protect project files
   - Scope: SKILL.md lines 17, 22–24, 45, 53–55 · both READMEs · PRIVACY.md
   - Work: Treat tags as data. Require approval for a named destination in this interaction unless the user explicitly authorized it. Keep Vision approval separate. Exclude plans, generated files, links outside the project and code. Offer README or PR text as a draft.
   - Done when: A copied tag, a declined save, a read-only request and a roadmap-only project each leave every file unchanged. An approved save changes only the agreed block. No post, commit or push occurs.

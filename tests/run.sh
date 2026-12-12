@@ -64,10 +64,8 @@ if printf '%s\n' "$bar2" | grep -qi 'wiki' && printf '%s\n' "$bar2" | grep -qi '
 # file or the changelog marks it done, so every run and every agent gives the same answer.
 if printf '%s\n' "$bar2" | grep -qi 'no code'; then ok "Bar 2 says what to do when the folder holds no code"; else bad "Bar 2 does not say what to do when the folder holds no code"; fi
 
-# FEAT-032.3: the skill orders the places for saved results: a features table or roadmap list, a
-# status doc the project already has, a short list added to the README with the user's yes, else none.
-rem="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '/^## Remembering sizes/,$p')"
-if printf '%s\n' "$rem" | grep -qi 'status doc' && printf '%s\n' "$rem" | grep -qi 'add a short'; then ok "the skill orders the places where results are saved"; else bad "the skill does not order the places where results are saved"; fi
+rem="$(sed -n '/^## Remembering sizes/,$p' plugin/skills/progress/SKILL.md)"
+if grep -Fq 'Never infer consent' <<< "$rem" && grep -Fq 'only with explicit approval' <<< "$rem"; then ok "scoped approval"; else bad "missing scoped approval"; fi
 
 # FEAT-032.4: the skill names the forms the bars take, by where they will be seen.
 top="$(tr -d '\r' < plugin/skills/progress/SKILL.md | sed -n '1,/^## Calls/p')"
