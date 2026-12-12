@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0-rc.1] - 2026-12-13
+
+### Added
+
+- **FEAT-064** Explain calculations and item sources on request.
+- **FEAT-065** Select project scopes and combine compatible weights.
+- **FEAT-066** Compare snapshots with a fresh reading using exact shares.
+- **FEAT-067** Limit file reads, disclose omissions and offer plain text.
+- **TASK-059** Check reference arithmetic, evidence fixtures and archived results offline.
+- **TASK-060** Test the checkout and candidate archive in CI, including rejection controls.
+
+### Fixed
+
+- **FIX-048** Require explicit approval per destination and separate Vision consent. Updated PRIVACY.md and uninstall guidance.
+- **FIX-049** Rebuild results before replacing any approved snapshot.
+- **FIX-050** Use logical blocks for sizing and preserve historical fixtures.
+- **FIX-052** Correct historical evidence summaries and separate discovery from accuracy.
+- **FIX-053** Deduplicate scoped plan leaves and exclude fixtures.
+- **FIX-054** Handle empty inputs and round cell and percentage totals independently.
+- **FIX-055** Separate verified implementation, reported completion and unresolved evidence.
+- **FIX-056** Include achieved goals in Vision estimates.
+- **FIX-057** Store dated scoped counts and evidence with explicit legacy handling.
+- **FIX-058** Validate all manifests structurally and check exact package contents.
+
+### Documentation and distribution
+
+- **TASK-062** Prepare a separate candidate version for the image-free distribution. No release or directory submission is implied.
+- **TASK-063** Separate the quick start from trial history and directory evidence.
+- The [paired trial](tests/trial-2026-12-13.md) covers one host. Native CLI comparisons are pending.
+
 ### Corrected
 
 - **FIX-051** Withdraw the untraceable Plan percentage and correct the release containing TASK-041. At 29ef71e, Unreleased contained TASK-044, TASK-045 and TASK-046, each S. The published calculation included six additional released items.

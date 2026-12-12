@@ -97,6 +97,10 @@ Install commands describe repository installation. A directory listing and autom
 | skills.sh | Prior npx install checked 29 Nov 2026. | Listed on 2 Dec 2026. Recheck listing and contents for the next version. |
 | Other manual installs | No current native discovery result. | Verify locally before claiming support. |
 
+## Candidate checks
+
+The development version is `0.5.0-rc.1`. Packaging checks cover the actual plugin directory in a Git archive. For optional Codex installation testing run `bash tests/install-codex.sh` from a checkout with v0.4.0 available. This uses temporary local profiles for a clean install, explicit reinstall from the old tag, content comparison and removal. It does not publish the candidate.
+
 ## Validation
 
 Run `bash tests/run.sh` with Bash and Python 3.9+ for offline checks plus optional Claude validation if installed. `bash tests/ci.sh` checks the checkout, a Git archive of HEAD and a set of 16 validation controls without a model or network. No test code ships inside the plugin.
