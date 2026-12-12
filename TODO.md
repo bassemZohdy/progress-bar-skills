@@ -32,7 +32,7 @@
   - Work: Keep raw transcripts and add an erratum. Separate field presence, exact arithmetic, visual fidelity, provenance and discovery. Label the earlier Pi series separately. Report six baselines, nine skill runs and one skipped baseline row.
   - Done when: The annotated v0.4.0 series reports Plan 8/9, Docs 5/9 and both 5/9. Runs 9, 10, 14, 15 and 16 receive explicit legend notes. No unobserved values or edits to public threads.
 
-- [ ] **FIX-053** · P1 · high · Count each in-scope plan leaf once
+- [x] **FIX-053** · P1 · high · Count each in-scope plan leaf once
   - Scope: SKILL.md line 28 · TODO.md · CHANGELOG.md · tests/sample
   - Work: Exclude fixtures, examples, vendored copies and archived releases by default. Match stable IDs across TODO, issue exports, milestones, ledgers and unreleased entries. Use an explicit scope and prefer a current task over historical completion. Flag unresolved conflicts.
   - Done when: One reopened task mirrored in four sources counts once as open. Nested parents, cancelled work and duplicate completions contribute zero. The sample TODO has no effect on the root. Same title with distinct IDs stays separate.

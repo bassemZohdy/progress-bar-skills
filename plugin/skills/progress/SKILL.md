@@ -27,7 +27,11 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 ## Bar 1: Plan
 
-Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. A plan can also be an export of issues, a milestone file, or a ledger with a status per work item: each item is one leaf, finished when its status says closed, done or merged, open otherwise, and left out when cancelled or won't-fix. Tag each leaf task (one with no sub-tasks) by the anchors; changelog entries count as finished leaves, except one that matches a task already in the plan. Show finished weight over total weight. When every item is finished, show ~100% and add "nothing open is planned": the plan is spent, which does not mean the project is. If there is no plan file, say "no plan found" and invent nothing.
+Read the selected project’s TODO tree, roadmap, issue exports, milestone files, ledgers and only the unreleased changelog. Exclude fixtures, samples, examples, vendored copies, archived releases, saved results and nested projects unless selected. Count leaf tasks only. Ignore grouping parents and roadmap summaries with tracked children. Treat details and acceptance checks as part of the leaf.
+
+Group by stable project-qualified ID or explicit cross-reference. Keep distinct IDs even with identical titles. Without IDs, merge only demonstrably identical work. Prefer a current tracked task over an export or historical completion, then the newest explicit status. A reopened item is open. Exclude cancelled and won't-fix items. Count checked, done, closed, merged or unique unreleased entries as finished. Count other active items as open. Flag unresolved conflicts and withhold an overall percentage if they affect totals. Derive Plan sizes independently of Docs tags.
+
+Show finished weight over total weight. For a nonempty fully finished plan add "nothing open is planned". That describes the plan alone.
 
 > Login with a separate detail paragraph (M, done), Email template (S, done), Token expiry (S, open) yield done weight 3 of 4.
 > `Plan  █████████░░░  ~75%`
