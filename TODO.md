@@ -17,7 +17,7 @@
   - Done when: Test full, partial, malformed, declined and interrupted refreshes plus combined refresh and Vision. Failed or declined attempts preserve original bytes. Repeating a successful save produces no duplicate tags or Plan lines.
   - Depends on: FIX-048
 
-- [ ] **FIX-050** · P0 · high · Resolve the 67% versus 75% scoring conflict
+- [x] **FIX-050** · P0 · high · Resolve the 67% versus 75% scoring conflict
   - Scope: SKILL.md lines 14–16, 28–38 · tests/sample · tests/trial.md
   - Work: Define size by logical Markdown structure. A simple row or reflowed sentence is S, a distinct detail block is M and a dedicated section is L. Use explicit paragraph breaks for both Login details. Correct the worked example and the contradictory Token expiry text. Keep the original fixture for historical replay.
   - Done when: Reflow alone leaves sizes unchanged. A revised sample yields M/S/S and 3 of 4 on both bars. Three plain rows with two complete yield 2 of 3. Check both examples against independent expected counts.

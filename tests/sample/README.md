@@ -7,7 +7,8 @@ items and documents three capabilities, so both bars have something to count.
 
 What this project does.
 
-- Login: sign-in with a session cookie and a password-reset email. The code
-  under `src/login` has it.
-- Email template: the password-reset email template. `src/emails` has it.
-- Token expiry: sign-out when the session token is old. Not in the plan yet.
+- Login: sign in to the application.
+
+  The session uses a cookie and supports a password-reset email.
+- Email template: the password-reset email template.
+- Token expiry: sign out when a session token expires. Planned.

@@ -92,7 +92,7 @@ Plan ~69% · 2026-12-02 · the directory listings in the Roadmap are open (L); t
 - Saving in the project's natural place: a status doc, a roadmap list or the README itself. (M · built · 2026-12-01)
 - Output in the form that fits where it is seen: chat, README, pull request or one status line. (M · built · 2026-12-01)
 - Results you can check: a source line under each bar names the files and counts. (M · built · 2026-12-01)
-- Sizes from anchors on what the item is in its file, not judgment: a line is small, a paragraph or a block of lines is medium, a heading, page or section of its own is large. (M · built · 2026-12-01)
+- Sizes from anchors on what the item is in its file, not judgment: a simple item is small, a separate detail paragraph is medium, a heading, page or section of its own is large. (M · built · 2026-12-01)
 - A repeatable trial: the sample project, the protocol and the recorded runs. (M · built · 2026-12-01)
 
 ## Roadmap

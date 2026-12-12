@@ -1,5 +1,7 @@
 # The trial protocol
 
+For historical replay use `tests/sample-v0.4.0/`. The revised fixture uses explicit paragraph boundaries.
+
 How the trial in the README's Install section was run, so it can be run again
 and its results checked. It needs no network beyond the agent CLIs themselves.
 

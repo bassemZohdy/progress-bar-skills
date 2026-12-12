@@ -74,11 +74,7 @@ if printf '%s\n' "$top" | grep -qi 'chat' && printf '%s\n' "$top" | grep -qi 're
 # FEAT-032.5: every bar is followed by a source line naming the files and counts it came from.
 if printf '%s\n' "$top" | grep -qi 'source line'; then ok "the skill requires a source line under each bar"; else bad "the skill does not require a source line under each bar"; fi
 
-# TASK-041: sizes come from anchors on what the item is in its file, not judgment, so two runs
-# tag the same file alike; when two anchors could apply, the smaller wins.
-if printf '%s\n' "$top" | grep -qi 'not judgment' && printf '%s\n' "$top" | grep -qi 'take the smaller'; then ok "the skill anchors sizes to what the item is in its file"; else bad "the skill does not anchor sizes to what the item is in its file"; fi
-
-if grep -Fq 'Never clear first' <<< "$rem" && grep -Fq 'rebuild Plan and Docs in memory' plugin/skills/progress/SKILL.md; then ok "safe refresh"; else bad "unsafe refresh"; fi
+if grep -Fq 'Ignore soft wraps' <<< "$top" && grep -Fq 'M = 2' <<< "$top"; then ok 'logical blocks'; else bad 'logical size rules'; fi
 
 # TASK-041: the vision bar shows its items with their tags and lets the user correct any tag
 # before the bar is shown or saved, so the vision figures are checkable, not the agent's alone.

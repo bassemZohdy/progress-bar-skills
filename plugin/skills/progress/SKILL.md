@@ -12,7 +12,8 @@ metadata:
 Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do the reading, counting and thinking; nothing is installed or run.
 
 - Every figure is approximate: write it with a tilde (~62%). A few percent of drift is fine.
-- Sizes are the same everywhere: small = 1, medium = 2, large = 4. A share is weight over weight. A size is not judgment: tag an item by what it is in its file — one line in a list, a checkbox row or a table row is small; one paragraph, or a block of lines that belong to it, is medium; a heading of its own, or a whole page or section describing it, is large. When two anchors could apply, take the smaller, and the user may correct any tag.
+- Size by logical Markdown structure. Ignore soft wraps and line length. Use one consistent scale across bars. S = 1 for a simple list item, checkbox or table row. M = 2 for a standalone paragraph or an item with a separate detail paragraph or subordinate detail list. L = 4 for a dedicated feature section or page. A grouping heading adds no weight. Count each item once using its primary source. A user correction applies to that item and bar only.
+
 - Draw each bar as a row of block characters, any width (█ done or built, ▒ planned, ░ not planned or open; for Vision ▒ documented, ░ not documented), then the figures.
 - Fit the form to where the bars will be seen. In chat: the rows in a code block. In a README: the rows, or a small table, in the file's own style. In a pull request: a short comment with the rows and one line saying which files they came from. As a status line: one line, such as `Plan ~75% · Docs ~29% built`, with no block characters. Use chat unless the user names another.
 - Under each bar put one source line, so a reader can check it: the files read and the counts behind the figure, such as `from TODO.md, CHANGELOG.md · done weight 3 of 4`. Only the status line form leaves it out.
@@ -28,8 +29,10 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 Read the plan files the project has: a `TODO.md` tree, a roadmap, the unreleased part of the changelog. A plan can also be an export of issues, a milestone file, or a ledger with a status per work item: each item is one leaf, finished when its status says closed, done or merged, open otherwise, and left out when cancelled or won't-fix. Tag each leaf task (one with no sub-tasks) by the anchors; changelog entries count as finished leaves, except one that matches a task already in the plan. Show finished weight over total weight. When every item is finished, show ~100% and add "nothing open is planned": the plan is spent, which does not mean the project is. If there is no plan file, say "no plan found" and invent nothing.
 
-> `- [x] Login page` (M) + `- [x] Email template` (S) + `- [ ] Token expiry` (S): done weight 3 of 4.
-> `Plan  ███████░░░  ~75%`
+> Login with a separate detail paragraph (M, done), Email template (S, done), Token expiry (S, open) yield done weight 3 of 4.
+> `Plan  █████████░░░  ~75%`
+>
+> With three simple rows instead, the same two checks give 2 of 3, ~67%.
 
 ## Bar 2: Docs
 
