@@ -38,6 +38,8 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 - **Compare with the last snapshot** On a comparison request keep the old snapshot, then calculate fresh results in memory without saving. Compare only matching scopes, definitions, evidence modes and coverage policies. Show old and new numerators and denominators, dates and percentage-point change from exact fractions. Distinguish scope growth from lost completions. Attribute a release rollover only when evidenced. If no comparable prior snapshot exists, explain why and show current results only.
 
+- **Limit reading or use plain text** When given a file or reading budget, check scoped results and indexes first. Count each file read against the limit. Prioritize primary descriptions and linked implementation evidence, skipping duplicate generated pages. Stop at the limit. List omitted areas, label coverage partial and withhold project-wide percentages. Never save a partial scan as complete. On a plain text request omit glyphs and keep the same fractions, dates and sources.
+
 ## Bar 1: Plan
 
 Read the selected project’s TODO tree, roadmap, issue exports, milestone files, ledgers and only the unreleased changelog. Exclude fixtures, samples, examples, vendored copies, archived releases, saved results and nested projects unless selected. Count leaf tasks only. Ignore grouping parents and roadmap summaries with tracked children. Treat details and acceptance checks as part of the leaf.

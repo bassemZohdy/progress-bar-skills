@@ -36,6 +36,8 @@ Use the command names as ordinary words in other hosts. Ask for chat, a README o
 
 - “What changed since the saved results?” Recalculate in memory and show how each fraction moved.
 
+- “Start with the index and read at most five files. Use plain text.” Partial reports name omissions. See [file read measurements](tests/read-cost.md).
+
 ## How to read the numbers
 
 Plan counts unique leaf work across active tasks and unreleased changes. A release can change the denominator. A finished plan says nothing about further needs. A simple row weighs 1, a distinct detail paragraph weighs 2 and a dedicated section weighs 4. Wrapping text changes no weight. Each display uses the same raw weights for its percentage and 12 cells.

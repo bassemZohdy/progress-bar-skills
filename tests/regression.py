@@ -125,6 +125,11 @@ class Regression(unittest.TestCase):
         self.assertIn('without saving', SKILL)
         self.assertIn('no comparable prior snapshot', SKILL)
 
+    def test_feat_067(self):
+        self.assertIn('Stop at the limit', SKILL)
+        self.assertIn('omit glyphs', SKILL)
+        self.assertIn('Never save a partial scan as complete', SKILL)
+
     def test_contract(self):
         for phrase in ('Never infer consent', 'Write only with explicit approval in this interaction',
                        'separate approval for Vision', 'Never clear first', 'one atomic edit',

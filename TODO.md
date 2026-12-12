@@ -116,7 +116,7 @@
   - Done when: A new open task lowers the share without implying work was undone. No comparable prior snapshot yields a clear explanation. No history service, automatic save or extra file is needed.
   - Depends on: FIX-057, FEAT-064
 
-- [ ] **FEAT-067** · P3 · medium · Measure and reduce reading cost on larger repositories
+- [x] **FEAT-067** · P3 · medium · Measure and reduce reading cost on larger repositories
   - Scope: tests/trial.md · SKILL.md · README
   - Work: Measure files read, input tokens when available and elapsed time for cold, warm and refresh paths. Add an index-first option with explicit coverage limits and a plain-text alternative to block glyphs.
   - Done when: Publish repeated measurements on small and large fixtures. A warm hit reads no implementation files. A bounded scan identifies omitted areas. Text and block output agree on totals and dates, with no accuracy regression on fully scanned inputs.
