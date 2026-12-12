@@ -27,7 +27,7 @@
   - Work: Withdraw the unsupported 69% line or label a reproducible historical snapshot with its actual scope. Move TASK-041 into 0.4.0 with a correction note. Recount after backlog changes and exclude the snapshot itself.
   - Done when: A check against the cited revision finds exactly the named IDs and weights. Missing or impossible totals fail. Release notes agree with the v0.3.1 and v0.4.0 trees. No hard-coded replacement percentage.
 
-- [ ] **FIX-052** · P1 · medium · Make trial reporting match recorded responses
+- [x] **FIX-052** · P1 · medium · Make trial reporting match recorded responses
   - Scope: tests/trial-2026-12-01.md lines 42–149, 169–240 · tests/trial.md · README lines 51–54
   - Work: Keep raw transcripts and add an erratum. Separate field presence, exact arithmetic, visual fidelity, provenance and discovery. Label the earlier Pi series separately. Report six baselines, nine skill runs and one skipped baseline row.
   - Done when: The annotated v0.4.0 series reports Plan 8/9, Docs 5/9 and both 5/9. Runs 9, 10, 14, 15 and 16 receive explicit legend notes. No unobserved values or edits to public threads.
