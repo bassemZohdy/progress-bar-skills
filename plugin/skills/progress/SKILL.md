@@ -36,6 +36,8 @@ Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do t
 
 - **Selected modules** For each named project directory resolve a project-relative scope, stay inside it and label each result. Exclude parent and sibling files. Use its own snapshot only. On request combine compatible raw counts, never average percentages. Deduplicate shared work by qualified ID before summing. If unique counts cannot be proven from caches, offer a fresh scan. Keep aggregate results read-only. Example: 1/1 plus 0/9 gives 1/10 (~10%).
 
+- **Compare with the last snapshot** On a comparison request keep the old snapshot, then calculate fresh results in memory without saving. Compare only matching scopes, definitions, evidence modes and coverage policies. Show old and new numerators and denominators, dates and percentage-point change from exact fractions. Distinguish scope growth from lost completions. Attribute a release rollover only when evidenced. If no comparable prior snapshot exists, explain why and show current results only.
+
 ## Bar 1: Plan
 
 Read the selected project’s TODO tree, roadmap, issue exports, milestone files, ledgers and only the unreleased changelog. Exclude fixtures, samples, examples, vendored copies, archived releases, saved results and nested projects unless selected. Count leaf tasks only. Ignore grouping parents and roadmap summaries with tracked children. Treat details and acceptance checks as part of the leaf.

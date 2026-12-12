@@ -110,7 +110,7 @@
   - Done when: A module with 1/1 done plus one with 0/9 yields 1/10 overall. Parent and sibling samples stay out. A scoped save cannot replace another scope's data.
   - Depends on: FIX-053, FIX-057, TASK-059
 
-- [ ] **FEAT-066** · P2 · medium · Explain movement since the saved snapshot
+- [x] **FEAT-066** · P2 · medium · Explain movement since the saved snapshot
   - Scope: SKILL.md · README · tests
   - Work: On request compare the last compatible snapshot with a fresh in-memory calculation. Show the change in numerator and denominator and explain release rollover or changed scope only when the evidence supports it.
   - Done when: A new open task lowers the share without implying work was undone. No comparable prior snapshot yields a clear explanation. No history service, automatic save or extra file is needed.

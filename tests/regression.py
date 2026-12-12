@@ -119,6 +119,12 @@ class Regression(unittest.TestCase):
         self.assertIn('1/10 (~10%)', SKILL)
         self.assertIn('Exclude parent and sibling files', SKILL)
 
+    def test_feat_066(self):
+        self.assertIn('numerators and denominators', SKILL)
+        self.assertIn('percentage-point change', SKILL)
+        self.assertIn('without saving', SKILL)
+        self.assertIn('no comparable prior snapshot', SKILL)
+
     def test_contract(self):
         for phrase in ('Never infer consent', 'Write only with explicit approval in this interaction',
                        'separate approval for Vision', 'Never clear first', 'one atomic edit',
