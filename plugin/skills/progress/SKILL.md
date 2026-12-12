@@ -11,10 +11,14 @@ metadata:
 
 Up to three bars: **Plan**, **Docs**, and **Vision** (only on request). You do the reading, counting and thinking; nothing is installed or run.
 
-- Every figure is approximate: write it with a tilde (~62%). A few percent of drift is fine.
+- Report percentages with ~. Always derive them from exact state weights. Keep counts exact.
+
 - Size by logical Markdown structure. Ignore soft wraps and line length. Use one consistent scale across bars. S = 1 for a simple list item, checkbox or table row. M = 2 for a standalone paragraph or an item with a separate detail paragraph or subordinate detail list. L = 4 for a dedicated feature section or page. A grouping heading adds no weight. Count each item once using its primary source. A user correction applies to that item and bar only.
 
-- Draw each bar as a row of block characters, any width (█ done or built, ▒ planned, ░ not planned or open; for Vision ▒ documented, ░ not documented), then the figures.
+- For each bar allocate 100 percentage points and 12 cells independently. Multiply each raw weight by the target and divide by total weight. Floor each quota, then give one extra unit to each of the largest remainders until full. Break ties in display order. Never allocate to zero weight. Equal thirds give 34/33/33 and 4/4/4 cells. Check both sums.
+- Use █ done and ░ open for Plan. Use █ built, ▒ planned, ░ not planned for Docs. For Vision use █ built, ▒ documented only, ░ undocumented. Print every share including zero for Docs and Vision.
+- Never divide by zero. Omit the bar and percentage in that case. Distinguish "no plan found", "empty plan", "no eligible work", "no documented capabilities" and "no Vision goals".
+
 - Fit the form to where the bars will be seen. In chat: the rows in a code block. In a README: the rows, or a small table, in the file's own style. In a pull request: a short comment with the rows and one line saying which files they came from. As a status line: one line, such as `Plan ~75% · Docs ~29% built`, with no block characters. Use chat unless the user names another.
 - Under each bar put one source line, so a reader can check it: the files read and the counts behind the figure, such as `from TODO.md, CHANGELOG.md · done weight 3 of 4`. Only the status line form leaves it out.
 
@@ -43,7 +47,7 @@ Show finished weight over total weight. For a nonempty fully finished plan add "
 Read the docs: the README, a docs folder, a wiki folder, generated docs or whatever else the project documents itself in; for a large set, read the index pages first. List the capabilities they describe: a capability is a feature a user could name, not a page or a line. Tag each by the anchors and mark it **built** (the code has it), **planned** (not built, but in the plan files or marked as coming in the docs) or **not planned** (neither). If the folder holds no code, say so, and mark a capability built only where a plan file or the changelog marks it done, else planned. Show the weighted share of each state.
 
 > Search (M) built, Sync (L) planned, Offline mode (S) not planned: weight 2 + 4 + 1.
-> `Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%`
+> `Docs  ███▒▒▒▒▒▒▒░░  built ~29% · planned ~57% · not planned ~14%`
 
 ## Bar 3: Vision (estimate)
 
@@ -54,7 +58,7 @@ Only on request. Look for a vision section: a README section or a docs file unde
 
 Then list what the vision needs beyond the documented capabilities (bar 2's list, or the saved tags), taking only what the vision text itself implies and adding no ideas of your own. Tag each item by the anchors on its own words in the vision text, show the list with its tags, and let the user correct any tag before the bar is shown or saved. Then show three shares: built, documented but not built, not documented at all. Label the bar an estimate.
 
-> `Vision (estimate)  ██▒▒▒░░░  built ~25% · documented ~35% · not documented ~40%`
+> `Vision (estimate)  ███▒▒▒▒▒░░░░  built ~25% · documented ~42% · not documented ~33%`
 
 ## Remembering sizes
 

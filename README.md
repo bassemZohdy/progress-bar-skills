@@ -9,9 +9,9 @@ A skill that lets a coding agent show how far a project is, as up to three appro
 | **Vision** | Optional. How far is the project from what you want it to become? Always labeled an estimate. |
 
 ```text
-Plan  ███████░░░  ~75%   (as of 2026-11-29)
+Plan  █████████░░░  ~75%   (as of 2026-11-29)
       from TODO.md · done weight 3 of 4
-Docs  ██▒▒▒▒░  built ~29% · planned ~57% · not planned ~14%
+Docs  ███▒▒▒▒▒▒▒░░  built ~29% · planned ~57% · not planned ~14%
       from README.md, docs/ · 3 capabilities, weight 2 + 4 + 1
 ```
 

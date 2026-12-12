@@ -38,7 +38,7 @@
   - Done when: One reopened task mirrored in four sources counts once as open. Nested parents, cancelled work and duplicate completions contribute zero. The sample TODO has no effect on the root. Same title with distinct IDs stays separate.
   - Depends on: FIX-050
 
-- [ ] **FIX-054** · P1 · medium · Define empty inputs and consistent rounding
+- [x] **FIX-054** · P1 · medium · Define empty inputs and consistent rounding
   - Scope: SKILL.md lines 14–18, 28–49
   - Work: Distinguish missing plan, empty plan, no eligible work, all finished, no documented capabilities and empty Vision. Allocate integer percentages and cells separately by largest remainder with a fixed state order. Keep raw weights visible.
   - Done when: No zero denominator produces a percentage. A spent nonempty plan keeps the completion caveat. Equal thirds give 34/33/33. With 12 cells, 3/4 gives 9 filled. No zero-share state gets a cell. Only documented glyphs appear.
