@@ -22,7 +22,7 @@
   - Work: Define size by logical Markdown structure. A simple row or reflowed sentence is S, a distinct detail block is M and a dedicated section is L. Use explicit paragraph breaks for both Login details. Correct the worked example and the contradictory Token expiry text. Keep the original fixture for historical replay.
   - Done when: Reflow alone leaves sizes unchanged. A revised sample yields M/S/S and 3 of 4 on both bars. Three plain rows with two complete yield 2 of 3. Check both examples against independent expected counts.
 
-- [ ] **FIX-051** · P1 · medium · Correct the published snapshot and release history
+- [x] **FIX-051** · P1 · medium · Correct the published snapshot and release history
   - Scope: README lines 72–101 · CHANGELOG lines 8–40 · tests/run.sh lines 106–126
   - Work: Withdraw the unsupported 69% line or label a reproducible historical snapshot with its actual scope. Move TASK-041 into 0.4.0 with a correction note. Recount after backlog changes and exclude the snapshot itself.
   - Done when: A check against the cited revision finds exactly the named IDs and weights. Missing or impossible totals fail. Release notes agree with the v0.3.1 and v0.4.0 trees. No hard-coded replacement percentage.

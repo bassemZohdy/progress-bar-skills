@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Corrected
+
+- **FIX-051** Withdraw the untraceable Plan percentage and correct the release containing TASK-041. At 29ef71e, Unreleased contained TASK-044, TASK-045 and TASK-046, each S. The published calculation included six additional released items.
+
 ### Changed
 
 - **TASK-047** (fix): The plugin directory refuses images and fonts it cannot check, so plugin/ ships none: the icon of the Claude manifest and the icon of the Codex manifest are removed (with the assets folder), the Codex manifest loses composerIcon and logo, and the test now forbids image and font files under plugin/. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
@@ -29,6 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **TASK-039** (docs): Say in the README that `npx skills add` was run (it installed the skill unchanged) and that skills.sh lists the skill, instead of saying the command was not run. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-038** (docs): Tag the Roadmap line on the directory listings as planned instead of not planned, name the state of each directory in it, and make the Plan line show the one open item instead of "nothing open is planned". Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
 
+### Fixed
+
+- **TASK-041** (fix): Anchor the sizes to what the item is in its file (a line is small, a paragraph or block of lines is medium, a heading, page or section of its own is large; when two anchors could apply, take the smaller), say a saved tag wins on every later run and is never re-sized, and have the vision bar show its items with their tags and let the user correct any before the bar is shown or saved. Answers the Copilot rejection of issue 6644 on subjective model-selected weights and vision judgments. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
+Correction on 2026-12-13. The size anchors first shipped in 0.4.0. The earlier notes placed them in 0.3.1.
+
 ## [0.3.1] - 2026-11-29
 
 ### Changed
@@ -37,7 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **TASK-041** (fix): Anchor the sizes to what the item is in its file (a line is small, a paragraph or block of lines is medium, a heading, page or section of its own is large; when two anchors could apply, take the smaller), say a saved tag wins on every later run and is never re-sized, and have the vision bar show its items with their tags and let the user correct any before the bar is shown or saved. Answers the Copilot rejection of issue 6644 on subjective model-selected weights and vision judgments. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **FIX-036** (fix): Bar 2 gives one answer when the folder holds no code: the skill says so and marks a capability built only where a plan file or the changelog marks it done, else planned, so runs and agents agree. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
 
 ## [0.3.0] - 2026-11-29

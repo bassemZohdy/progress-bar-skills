@@ -72,9 +72,7 @@ Coming from 0.1.0: the `PROGRESS.md` capability map it wrote is no longer read o
 
 ## Features
 
-What the skill does today. Each line carries its size and state, so a plain `/progress` can show them without a new analysis.
-
-Plan ~69% · 2026-12-02 · the directory listings in the Roadmap are open (L); the nine unreleased changelog entries are done (S each)
+This list describes capabilities. For current progress request a fresh calculation against the active task tree and unreleased entries. A release moves completed items outside this reporting window.
 
 - Plan bar: finished weight over total weight of the plan files. (M · built · 2026-12-01)
 - Docs bar: the capabilities the docs describe, as built, planned or not planned. (M · built · 2026-12-01)

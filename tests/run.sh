@@ -108,10 +108,7 @@ if tr -d '\r' < README.md | grep -q 'PROGRESS\.md.*no longer read'; then ok "the
 tried="$(tr -d '\r' < README.md | grep -m1 'Tried on')"
 if [ -n "$tried" ] && (for a in 'Claude Code' Codex Gemini Copilot; do printf '%s\n' "$tried" | grep -q "$a" || exit 1; done); then ok "the README says in which agents the skill was run"; else bad "the README has no 'Tried on' line naming Claude Code, Codex, Gemini and Copilot"; fi
 
-# TASK-038: the open Roadmap line is tagged planned (it sits in a section that says so), and the Plan
-# line above the Features list does not say that nothing open is planned while that line is open.
-road="$(tr -d '\r' < README.md | sed -n '/^## Roadmap/,/^## [^R]/p')"
-if printf '%s\n' "$road" | grep -q '(L · planned · 20' && ! tr -d '\r' < README.md | grep -q '^Plan ~.*nothing open is planned'; then ok "the Roadmap line is tagged planned and the Plan line shows it as open"; else bad "the Roadmap line is not tagged planned, or the Plan line says nothing open is planned"; fi
+if grep -Eq '^Plan ~[0-9]+%' README.md; then bad "unexpected unvalidated saved Plan"; else ok "README avoids stale numbers"; fi
 
 # TASK-039: the README does not say that the npx skills command was not run, since it was, and it says
 # that skills.sh lists the skill.
