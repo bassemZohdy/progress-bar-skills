@@ -56,14 +56,12 @@ Read the README, docs, wiki and generated documentation. Start with indexes. Omi
 
 ## Bar 3: Vision (estimate)
 
-Only on request. Look for a vision section: a README section or a docs file under a clearly named heading such as "Vision".
+Only on request, read the named Vision section in the README or project docs. If missing or empty, offer an interview. If declined, stop without a score or edit. If accepted, ask at most seven questions, one at a time. Stop when clear. Summarize only what the user supplied. Saving a new Vision is optional and requires separate approval.
 
-- **Found:** read it.
-- **Missing:** ask whether the user wants to describe the vision now; if not, stop here. If yes, interview with at most seven questions, one at a time, and stop as soon as the vision is clear. Show a short summary and save it (as `## Vision` in the README, or in the docs file the project uses) only after the user approves.
+Count every distinct stated goal once, including achieved goals. Size by the Vision text. Match direct implementation evidence first (built), then documentation outside Vision (documented only), then neither (undocumented). A plan-only proxy cannot prove achievement. If evidence is incomplete, identify unknowns and withhold the full estimate. Show the goal list with sizes and evidence and let the user correct any tag before scoring. Apply corrections only to the named goal. Always label the result an estimate.
 
-Then list what the vision needs beyond the documented capabilities (bar 2's list, or the saved tags), taking only what the vision text itself implies and adding no ideas of your own. Tag each item by the anchors on its own words in the vision text, show the list with its tags, and let the user correct any tag before the bar is shown or saved. Then show three shares: built, documented but not built, not documented at all. Label the bar an estimate.
-
-> `Vision (estimate)  ███▒▒▒▒▒░░░░  built ~25% · documented ~42% · not documented ~33%`
+> Three S goals, one per state. Weight 1 + 1 + 1.
+> `Vision (estimate)  ████▒▒▒▒░░░░  built ~34% · documented only ~33% · undocumented ~33%`
 
 ## Remembering sizes
 

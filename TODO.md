@@ -50,7 +50,7 @@
   - Done when: A completed checkbox alone never becomes verified code. With no code or intent, a capability stays unverified. Stubs, stale claims, duplicate pages and inaccessible files do not inflate verified coverage. A docs-only sample labels its proxy explicitly.
   - Depends on: FIX-053, FIX-054
 
-- [ ] **FIX-056** · P1 · medium · Use the complete Vision as the denominator
+- [x] **FIX-056** · P1 · medium · Use the complete Vision as the denominator
   - Scope: SKILL.md lines 40–49
   - Work: List every distinct goal stated by the user, including achieved goals. Match against implementation and non-Vision documentation. Apply built first, then documented only, then undocumented. Keep the estimate label and the review step.
   - Done when: For three equal goals, one per state, report weights 1/1/1. Fully achieved goals give 100% built. Missing or declined Vision yields no invented score or write. A corrected size changes only its intended goal. Ask at most seven interview questions.
