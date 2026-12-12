@@ -73,7 +73,7 @@
   - Done when: Golden cases in the audit pass. Corrupt weights, reversed fraction, absent consent or refresh rules, bad snapshot, lost rows and changed fixture each fail a relevant check. Validators run offline without shipping a script.
   - Depends on: FIX-048, FIX-049, FIX-050, FIX-051, FIX-052, FIX-053, FIX-054, FIX-055, FIX-056, FIX-057
 
-- [ ] **TASK-060** · P1 · medium · Run repeatable checks on changes and release candidates
+- [x] **TASK-060** · P1 · medium · Run repeatable checks on changes and release candidates
   - Scope: tests/run.sh · tests/test-package.sh · new CI workflow
   - Work: Run syntax, fixture, package, manifest and documentation checks on pushes and pull requests with read-only access. Exercise a clean archive using the current validator. Surface skips, retain diagnostics and remove noisy early-pipe exits.
   - Done when: A failing control blocks the check. A clean checkout and candidate archive pass all required checks. A missing optional CLI is shown separately. No model credentials are needed for offline checks.
