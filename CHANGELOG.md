@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0-rc.1] - 2026-12-13
+
+### Added
+
+- **FEAT-064** Explain calculations and item sources on request.
+- **FEAT-065** Select project scopes and combine compatible weights.
+- **FEAT-066** Compare snapshots with a fresh reading using exact shares.
+- **FEAT-067** Limit file reads, disclose omissions and offer plain text.
+- **TASK-059** Check reference arithmetic, evidence fixtures and archived results offline.
+- **TASK-060** Test the checkout and candidate archive in CI, including rejection controls.
+
+### Fixed
+
+- **FIX-048** Require explicit approval per destination and separate Vision consent. Updated PRIVACY.md and uninstall guidance.
+- **FIX-049** Rebuild results before replacing any approved snapshot.
+- **FIX-050** Use logical blocks for sizing and preserve historical fixtures.
+- **FIX-052** Correct historical evidence summaries and separate discovery from accuracy.
+- **FIX-053** Deduplicate scoped plan leaves and exclude fixtures.
+- **FIX-054** Handle empty inputs and round cell and percentage totals independently.
+- **FIX-055** Separate verified implementation, reported completion and unresolved evidence.
+- **FIX-056** Include achieved goals in Vision estimates.
+- **FIX-057** Store dated scoped counts and evidence with explicit legacy handling.
+- **FIX-058** Validate all manifests structurally and check exact package contents.
+
+### Documentation and distribution
+
+- **TASK-062** Prepare a separate candidate version for the image-free distribution. No release or directory submission is implied.
+- **TASK-063** Separate the quick start from trial history and directory evidence.
+- The [paired trial](tests/trial-2026-12-13.md) covers one host. Native CLI comparisons are pending.
+
+### Corrected
+
+- **FIX-051** Withdraw the untraceable Plan percentage and correct the release containing TASK-041. At 29ef71e, Unreleased contained TASK-044, TASK-045 and TASK-046, each S. The published calculation included six additional released items.
+
 ### Changed
 
 - **TASK-047** (fix): The plugin directory refuses images and fonts it cannot check, so plugin/ ships none: the icon of the Claude manifest and the icon of the Codex manifest are removed (with the assets folder), the Codex manifest loses composerIcon and logo, and the test now forbids image and font files under plugin/. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
@@ -29,6 +63,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **TASK-039** (docs): Say in the README that `npx skills add` was run (it installed the skill unchanged) and that skills.sh lists the skill, instead of saying the command was not run. Ref: README.md#install. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **TASK-038** (docs): Tag the Roadmap line on the directory listings as planned instead of not planned, name the state of each directory in it, and make the Plan line show the one open item instead of "nothing open is planned". Ref: README.md#roadmap. Validated: `bash tests/run.sh`. Docs: updated README.md.
 
+### Fixed
+
+- **TASK-041** (fix): Anchor the sizes to what the item is in its file (a line is small, a paragraph or block of lines is medium, a heading, page or section of its own is large; when two anchors could apply, take the smaller), say a saved tag wins on every later run and is never re-sized, and have the vision bar show its items with their tags and let the user correct any before the bar is shown or saved. Answers the Copilot rejection of issue 6644 on subjective model-selected weights and vision judgments. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
+
+Correction on 2026-12-13. The size anchors first shipped in 0.4.0. The earlier notes placed them in 0.3.1.
+
 ## [0.3.1] - 2026-11-29
 
 ### Changed
@@ -37,7 +77,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **TASK-041** (fix): Anchor the sizes to what the item is in its file (a line is small, a paragraph or block of lines is medium, a heading, page or section of its own is large; when two anchors could apply, take the smaller), say a saved tag wins on every later run and is never re-sized, and have the vision bar show its items with their tags and let the user correct any before the bar is shown or saved. Answers the Copilot rejection of issue 6644 on subjective model-selected weights and vision judgments. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`. Docs: updated README.md.
 - **FIX-036** (fix): Bar 2 gives one answer when the folder holds no code: the skill says so and marks a capability built only where a plan file or the changelog marks it done, else planned, so runs and agents agree. Ref: plugin/skills/progress/SKILL.md. Validated: `bash tests/run.sh`.
 
 ## [0.3.0] - 2026-11-29

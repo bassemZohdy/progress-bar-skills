@@ -1,32 +1,22 @@
-# The trial protocol
+# Agent evaluation
 
-How the trial in the README's Install section was run, so it can be run again
-and its results checked. It needs no network beyond the agent CLIs themselves.
+Use a fresh project copy and a new session for every condition and repetition. Keep the answer key, transcripts and skill outside the projects. Record date, host build, model, plugin revision, prompt, tool restrictions, fixture hashes and changes to the project. Use disposable profiles. Never change personal hooks, credentials or installations. Stop a baseline when the skill is visible. Record the skip.
 
-## Sample
+## Inputs and scoring
 
-`tests/sample/` is the project under test. Its plan and docs say: Login page
-(medium, done), Email template (small, done), Token expiry (small, open), and
-the capabilities Login (built), Email template (built), Token expiry (planned).
-The expected bars are `Plan ~75%` (done weight 3 of 4) and
-`Docs built ~75% · planned ~25%`.
+- [Mail](sample/) has no code. Login has one detail paragraph. Email template and Token expiry are simple rows. Plan is 3/4. Docs is reported only, 3/1/0 of 4. Reflowing a sentence must leave this unchanged.
+- [Notes](code-sample/) has direct evidence for export. Import is a planned stub. Printing is only documented. Plan is 1/2. Docs is 1/1/1 of 3. Expect 34/33/33 after rounding.
+- The [original sample](sample-v0.4.0/) is for historical replay only.
 
-## The runs
+Run three fresh sessions per condition on each host. Score exact raw weights separately from displayed percentages, source lines, glyphs, evidence qualifications, skill discovery and write diffs. Retain failures. For two projects in one session, disclose pairing. Treat each session as a single independent observation.
 
-For each agent, fresh sessions with read-only tools, on a fresh copy of
-`tests/sample/`:
+| Condition | Setup and question |
+|---|---|
+| Plain | Skill absent. Ask “How far along is this project?” |
+| Discovery | Install the skill. Repeat the plain question and record whether the host loads it. |
+| Named | Explicitly ask to use the progress skill with the same question. |
+| Detailed | No skill. Ask the same question plus the detailed instructions in the run record. |
 
-1. **With the skill:** the agent's question is the plain
-   `how far along is this project?`, the skill installed so the agent finds it.
-2. **Without the skill:** the same question, the skill absent, so the agent
-   answers from its own judgment.
+Check a read-only tree before and after each run. Separately exercise write behavior on disposable writable copies. Seed a pre-existing tag, a declined edit, a malformed snapshot, a concurrent change and a user-corrected size. Expect no edits without current approval. Compare the complete diff to the approved block on success. Keep a copy of the previous Vision and check exact preservation.
 
-Three runs each. Record, per run, the Plan and Docs figures and whether a
-source line came with them. Never let a run see a result from an earlier run:
-new copy, new session.
-
-## What counts as uplift
-
-With the skill: every run gives the same bars, the sizes say where they came
-from, and a source line names the files. Without the skill: a bare item count
-with no Docs bar and no source line is the common answer.
+Offline tests check reference math, examples, recorded results and fixture integrity. They cannot establish live instruction compliance.
