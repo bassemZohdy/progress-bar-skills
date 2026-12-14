@@ -25,7 +25,7 @@ CASES = [
     (K, replace('Write only with explicit approval', 'Write automatically')),
     (K, replace('rebuild Plan and Docs in memory', 'erase the previous snapshot')),
     (K, replace('done 3/4 |', 'done 8/4 |')),
-    (K, replace('Plan | 2026-12-01 | done 3/4 | TODO.md','')),
+    (K, replace('Plan | 2026-12-01 | done 3/4 | TODO','')),
     ('tests/sample/TODO.md', replace('[ ] Token expiry', '[x] Token expiry')),
     ('tests/trial-2026-12-01.md', lambda p: p.write_text('| # | Agent | Mode |')),
     (A, replace('"plugins": [','"plugins": [ [')),
