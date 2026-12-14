@@ -1,11 +1,15 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "progress-bar-skills",
   "version": "0.5.0-rc.1",
   "description": "Up to three approximate progress bars for any project: how much of the plan is done, how much of what the docs describe is built, and, on request, how far the project is from its vision.",
-  "author": { "name": "Bassem Zohdy", "url": "https://github.com/bassemZohdy" },
-  "homepage": "https://github.com/bassemZohdy/progress-bar-skills#readme",
-  "repository": "https://github.com/bassemZohdy/progress-bar-skills",
+  "author": {
+    "name": "Bassem Zohdy"
+  },
   "license": "MIT",
-  "keywords": ["progress", "roadmap", "gap-analysis", "agent-skills"]
+  "keywords": [
+    "progress",
+    "roadmap",
+    "gap-analysis",
+    "agent-skills"
+  ]
 }

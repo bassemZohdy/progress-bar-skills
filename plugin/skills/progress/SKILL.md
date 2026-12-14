@@ -20,7 +20,7 @@ Show **Plan**, **Docs**, and **Vision** (only on request). Use read-only project
 - Never divide by zero. Omit the bar and percentage in that case. Distinguish "no plan found", "empty plan", "no eligible work", "no documented capabilities" and "no Vision goals".
 
 - Fit the form to where the bars will be seen. In chat: the rows in a code block. In a README: the rows, or a small table, in the file's own style. In a pull request: a short comment with the rows and one line saying which files they came from. As a status line: one line, such as `Plan ~75% · Docs ~29% built`, with no block characters. Use chat unless the user names another.
-- Under each bar put one source line, so a reader can check it: the files read and the counts behind the figure, such as `from TODO.md, CHANGELOG.md · done weight 3 of 4`. Only the status line form leaves it out.
+- Under each bar put one source line, so a reader can check it: the files read and the counts behind the figure, such as `from TODO, CHANGELOG · done weight 3 of 4`. Only the status line form leaves it out.
 
 ## Calls
 
@@ -76,17 +76,17 @@ Count every distinct stated goal once, including achieved goals. Size by the Vis
 
 ## Remembering sizes
 
-Look only in the user-named results document, or otherwise the scoped README, STATUS.md and docs/status.md. Ignore fenced examples. Select exactly one matching block for that scope. Show ambiguous candidates and ask which to read. Never substitute another scope. A dated snapshot describes only its original inputs.
+Look only in the user-named results document, or otherwise the scoped README, STATUS and docs/status. Ignore fenced examples. Select exactly one matching block for that scope. Show ambiguous candidates and ask which to read. Never substitute another scope. A dated snapshot describes only its original inputs.
 
 Use one delimited block per scope, with dated counts, sources, evidence mode, coverage, and one dated row per capability. Follow the exact line layout below, replacing sample values with actual data. Use a project-relative scope and real source locations. Inside the markers write only the Plan line, the Docs line and the capability rows, one per line. No headings, bullets, rendered bars, blank lines or extra columns. Separate multiple sources with commas. Keep reasons for unresolved rows in the source field. Display the bars in the response.
 
 ```text
 <!-- progress:start scope=. -->
-Plan | 2026-12-01 | done 3/4 | TODO.md
-Docs | 2026-12-01 | reported | covered 4/4 | README.md, TODO.md
-Login (M · built · 2026-12-01) | TODO.md#login
-Email template (S · built · 2026-12-01) | TODO.md#login
-Token expiry (S · planned · 2026-12-01) | TODO.md#login
+Plan | 2026-12-01 | done 3/4 | TODO
+Docs | 2026-12-01 | reported | covered 4/4 | README, TODO
+Login (M · built · 2026-12-01) | TODO#login
+Email template (S · built · 2026-12-01) | TODO#login
+Token expiry (S · planned · 2026-12-01) | TODO#login
 <!-- progress:end -->
 ```
 

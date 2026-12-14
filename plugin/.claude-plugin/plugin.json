@@ -3,11 +3,17 @@
   "displayName": "Progress Bars",
   "version": "0.5.0-rc.1",
   "description": "Up to three approximate progress bars for any project: how much of the plan is done, how much of what the docs describe is built, and, on request, how far the project is from its vision.",
-  "author": { "name": "Bassem Zohdy", "url": "https://github.com/bassemZohdy" },
+  "author": {
+    "name": "Bassem Zohdy"
+  },
   "homepage": "https://github.com/bassemZohdy/progress-bar-skills#readme",
   "repository": "https://github.com/bassemZohdy/progress-bar-skills",
   "license": "MIT",
-  "supportUrl": "https://github.com/bassemZohdy/progress-bar-skills/issues",
   "privacyPolicyUrl": "https://github.com/bassemZohdy/progress-bar-skills/blob/main/PRIVACY.md",
-  "keywords": ["progress", "roadmap", "gap-analysis", "agent-skills"]
+  "keywords": [
+    "progress",
+    "roadmap",
+    "gap-analysis",
+    "agent-skills"
+  ]
 }

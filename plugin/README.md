@@ -8,7 +8,7 @@ One skill, `/progress`, that lets a coding agent show how far a project is, as u
 | **Docs** | How much of what the documentation describes is built, planned, or not planned? |
 | **Vision** | Optional, an estimate: how far is the project from what you want it to become? |
 
-Install in Claude Code with `/plugin install progress-bar-skills --marketplace bassemZohdy/progress-bar-skills`; the command is then `/progress-bar-skills:progress`. In Codex: `codex plugin marketplace add bassemZohdy/progress-bar-skills`, then `codex plugin add progress-bar-skills@progress-bar-skills`.
+Add it from the directory listing or the repository marketplace; the host shows the exact steps for your setup.
 
 | Call | Does |
 |---|---|
@@ -20,4 +20,4 @@ This folder contains Markdown and JSON only. Results are read-only by default. S
 
 Removing this plugin leaves results in your documents. Delete the marked results block or historical tags separately to remove them.
 
-Full documentation and the tests are in the repository: https://github.com/bassemZohdy/progress-bar-skills. License: MIT.
+Full documentation and the tests are in the source repository. License: MIT.

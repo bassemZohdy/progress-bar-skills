@@ -44,28 +44,23 @@ class Package(unittest.TestCase):
 
     def test_manifests(self):
         claude, generic, codex = [read_json(PLUGIN / name) for name in MANIFESTS]
-        self.assertEqual(generic.pop('$schema'), 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
-        self.assertEqual(set(generic), set('name version description author homepage repository license keywords'.split()))
+        self.assertNotIn('$schema', generic)
+        self.assertEqual(set(generic), set('name version description author license keywords'.split()))
         self.assertEqual(generic['name'], NAME)
         self.assertRegex(generic['version'], r'^\d+\.\d+\.\d+(?:-[\w.-]+)?$')
-        self.assertEqual(generic['repository'], URL)
-        self.assertEqual(generic['homepage'], URL + '#readme')
         self.assertEqual(generic['license'], 'MIT')
         self.assertIn('MIT License', (ROOT / 'LICENSE').read_text())
-        self.assertEqual(generic['author'], {'name':'Bassem Zohdy', 'url': URL.rsplit('/', 1)[0]})
+        self.assertEqual(generic['author'], {'name':'Bassem Zohdy'})
         self.assertIsInstance(generic['keywords'], list)
         self.assertTrue(generic['keywords'] and all(re.fullmatch('[a-z0-9-]+', x) for x in generic['keywords']))
         self.assertTrue(generic['description'].strip())
         privacy = URL + '/blob/main/PRIVACY.md'
-        self.assertEqual(claude, dict(generic, displayName='Progress Bars',
-                         supportUrl=URL+'/issues', privacyPolicyUrl=privacy))
+        self.assertEqual(claude, dict(generic, displayName='Progress Bars', homepage=URL + '#readme',
+                         repository=URL, privacyPolicyUrl=privacy))
         ui = codex.pop('interface')
         self.assertEqual(codex, dict(generic, skills='./skills/'))
         self.assertEqual(ui['capabilities'], ['Interactive', 'Read', 'Write'])
         self.assertEqual(ui['displayName'], claude['displayName'])
-        self.assertEqual(ui['websiteURL'], URL)
-        self.assertEqual(ui['supportURL'], URL+'/issues')
-        self.assertEqual(ui['privacyPolicyURL'], privacy)
         for field in ('shortDescription','longDescription','developerName','category'):
             self.assertTrue(ui[field].strip(), field)
         self.assertIsInstance(ui['defaultPrompt'], list)
@@ -112,7 +107,7 @@ class Package(unittest.TestCase):
         for path in [PLUGIN / SKILL, PLUGIN / 'README.md', ROOT / 'README.md']:
             text = path.read_text()
             allowed = {'--refresh', '--vision'}
-            if path.name == 'README.md':
+            if path == ROOT / 'README.md':
                 allowed.add('--marketplace')
             self.assertEqual(set(re.findall(r'(?<![\w-])--[a-zA-Z][\w-]*', text)), allowed, path)
             if path.parent != ROOT:
@@ -124,8 +119,7 @@ class Package(unittest.TestCase):
                     f'npx skills add {slug}']
         for i, command in enumerate(commands):
             self.assertIn(chr(96)+command+chr(96), (ROOT / 'README.md').read_text())
-            if i < 3:
-                self.assertIn(chr(96)+command+chr(96), (PLUGIN / 'README.md').read_text())
+            self.assertNotIn(command, (PLUGIN / 'README.md').read_text())
 
 
 if __name__ == '__main__':
