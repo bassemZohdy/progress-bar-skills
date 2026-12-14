@@ -54,9 +54,7 @@ class Package(unittest.TestCase):
         self.assertIsInstance(generic['keywords'], list)
         self.assertTrue(generic['keywords'] and all(re.fullmatch('[a-z0-9-]+', x) for x in generic['keywords']))
         self.assertTrue(generic['description'].strip())
-        privacy = URL + '/blob/main/PRIVACY.md'
-        self.assertEqual(claude, dict(generic, displayName='Progress Bars', homepage=URL + '#readme',
-                         repository=URL, privacyPolicyUrl=privacy))
+        self.assertEqual(claude, dict(generic, displayName='Progress Bars', homepage=URL + '#readme'))
         ui = codex.pop('interface')
         self.assertEqual(codex, dict(generic, skills='./skills/'))
         self.assertEqual(ui['capabilities'], ['Interactive', 'Read', 'Write'])
