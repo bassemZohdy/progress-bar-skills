@@ -55,7 +55,10 @@ class Package(unittest.TestCase):
         self.assertIsInstance(generic['keywords'], list)
         self.assertTrue(generic['keywords'] and all(re.fullmatch('[a-z0-9-]+', x) for x in generic['keywords']))
         self.assertTrue(generic['description'].strip())
-        self.assertEqual(claude, dict(generic, displayName='Progress Bars'))
+        repo = 'https://github.com/bassemZohdy/' + NAME
+        links = dict(homepage=repo, repository=repo, documentationUrl=repo + '#readme', supportUrl=repo + '/issues',
+                     privacyPolicyUrl=repo + '/blob/main/PRIVACY.md')
+        self.assertEqual(claude, dict(generic, displayName='Progress Bars', **links))
         ui = codex.pop('interface')
         self.assertEqual(codex, dict(generic, skills='./skills/'))
         self.assertEqual(ui['capabilities'], ['Interactive', 'Read', 'Write'])

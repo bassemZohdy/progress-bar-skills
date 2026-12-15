@@ -12,5 +12,10 @@
     "roadmap",
     "gap-analysis",
     "agent-skills"
-  ]
+  ],
+  "homepage": "https://github.com/bassemZohdy/progress-bar-skills",
+  "repository": "https://github.com/bassemZohdy/progress-bar-skills",
+  "documentationUrl": "https://github.com/bassemZohdy/progress-bar-skills#readme",
+  "supportUrl": "https://github.com/bassemZohdy/progress-bar-skills/issues",
+  "privacyPolicyUrl": "https://github.com/bassemZohdy/progress-bar-skills/blob/main/PRIVACY.md"
 }
