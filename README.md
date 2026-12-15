@@ -64,7 +64,7 @@ In a year, `/progress` is the standard way any coding agent answers "how far alo
 
 ## Install
 
-The plugin is the folder `plugin/` of this repository: the skill, `plugin/skills/progress`, in the [Agent Skills](https://agentskills.io) format, and a manifest for each kind of agent. Use the row for your agent:
+The plugin is the folder `plugins/progress-bar-skills/` of this repository: the skill, `plugins/progress-bar-skills/skills/progress`, in the [Agent Skills](https://agentskills.io) format, and a manifest for each kind of agent. Use the row for your agent:
 
 | Agent | Install |
 |---|---|
@@ -72,13 +72,13 @@ The plugin is the folder `plugin/` of this repository: the skill, `plugin/skills
 | Codex | `codex plugin marketplace add bassemZohdy/progress-bar-skills`, then `codex plugin add progress-bar-skills@progress-bar-skills` |
 | GitHub Copilot CLI | `copilot plugin marketplace add bassemZohdy/progress-bar-skills`, then `copilot plugin install progress-bar-skills@progress-bar-skills` |
 | Any agent that reads skills | `npx skills add bassemZohdy/progress-bar-skills` |
-| Gemini CLI, Cursor, OpenCode and others, by hand | Copy `plugin/skills/progress` into the skills folder the agent reads: `~/.agents/skills/` for Codex, Gemini CLI, Copilot, Cursor and OpenCode, `~/.claude/skills/` for Claude Code |
+| Gemini CLI, Cursor, OpenCode and others, by hand | Copy `plugins/progress-bar-skills/skills/progress` into the skills folder the agent reads: `~/.agents/skills/` for Codex, Gemini CLI, Copilot, Cursor and OpenCode, `~/.claude/skills/` for Claude Code |
 
 By hand, for Claude Code:
 
 ```bash
 git clone https://github.com/bassemZohdy/progress-bar-skills
-mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugin/skills/progress ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r progress-bar-skills/plugins/progress-bar-skills/skills/progress ~/.claude/skills/
 ```
 
 - Claude Code older than 2.1.275 takes two steps: `/plugin marketplace add bassemZohdy/progress-bar-skills`, then `/plugin install progress-bar-skills@progress-bar-skills`.

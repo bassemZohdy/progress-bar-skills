@@ -6,7 +6,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / 'plugin'
+PLUGIN = ROOT / 'plugins/progress-bar-skills'
 MANIFESTS = ('.claude-plugin/plugin.json', 'plugin.json', '.codex-plugin/plugin.json')
 MARKETS = ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json',
            '.cursor-plugin/marketplace.json')
@@ -69,7 +69,7 @@ class Package(unittest.TestCase):
         self.assertIn('size tags', policy)
 
     def test_marketplaces(self):
-        for path, source in zip(MARKETS, ('./plugin', {'source':'local','path':'./plugin'}, 'plugin')):
+        for path, source in zip(MARKETS, ('./plugins/progress-bar-skills', {'source':'local','path':'./plugins/progress-bar-skills'}, 'plugins/progress-bar-skills')):
             with self.subTest(path=path):
                 market = read_json(ROOT / path)
                 self.assertEqual(market['name'], NAME)

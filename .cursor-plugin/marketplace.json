@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "progress-bar-skills",
-      "source": "plugin",
+      "source": "plugins/progress-bar-skills",
       "description": "Up to three approximate progress bars for any project: how much of the plan is done, how much of what the docs describe is built, and, on request, how far the project is from its vision."
     }
   ]

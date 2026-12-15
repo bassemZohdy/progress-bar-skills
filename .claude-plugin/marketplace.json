@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "progress-bar-skills",
-      "source": "./plugin",
+      "source": "./plugins/progress-bar-skills",
       "description": "Approximate progress bars: plan, docs and, on request, vision. One Markdown skill, no script."
     }
   ]
