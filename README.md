@@ -90,7 +90,7 @@ Install commands describe repository installation. A directory listing and autom
 
 | Host | Evidence | Directory status and follow-up |
 |---|---|---|
-| Claude Code | Prior local install. Plain question exercised on 0.4.0. | 0.3.1 request last reported pending on 29 Nov 2026. Check private decision before updating. |
+| Claude Code | Prior local install. Plain question exercised on 0.4.0. | 0.5.0-rc.1 published on 15 Dec 2026 from `plugins/progress-bar-skills` (portal shows it live). The earlier listing is delisted. Text updates to a live plugin are refused automatically. Use the portal's appeal. |
 | Codex | Local installation checked. Native discovery for this revision unverified. | OpenAI identity verification last reported pending on 2 Dec 2026. Confirm in the publisher account. |
 | Copilot CLI | 0.4.0 required naming the skill. | [6710](https://github.com/github/awesome-copilot/issues/6710) was open on 13 Dec 2026 for v0.4.0 at d8f4359. Verify review status before proposing a new SHA. |
 | Cursor | Marketplace metadata checked offline. | Application last reported on 2 Dec 2026. Version and outcome unknown. Check the publisher email. |
