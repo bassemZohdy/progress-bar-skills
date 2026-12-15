@@ -9,7 +9,7 @@ mkdir -p "$CODEX_HOME"
 name=progress-bar-skills
 selector="$name@$name"
 cache="$CODEX_HOME/plugins/cache/$name/$name"
-version="$(python3 -c 'import json;print(json.load(open("plugin/plugin.json"))["version"])')"
+version="$(python3 -c 'import json;print(json.load(open("plugins/progress-bar-skills/plugin.json"))["version"])')"
 codex --version
 for scenario in fresh upgrade; do
   export CODEX_HOME="$HOME/$scenario"

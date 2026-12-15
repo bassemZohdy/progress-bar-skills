@@ -6,7 +6,8 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / 'plugin'
+PLUGIN = ROOT / 'plugins/progress-bar-skills'
+ICON = '.claude-plugin/icon.png'
 MANIFESTS = ('.claude-plugin/plugin.json', 'plugin.json', '.codex-plugin/plugin.json')
 MARKETS = ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json',
            '.cursor-plugin/marketplace.json')
@@ -31,13 +32,13 @@ def read_json(path):
 
 class Package(unittest.TestCase):
     def test_inventory(self):
-        allowed = set(MANIFESTS) | {SKILL, 'README.md'}
+        allowed = set(MANIFESTS) | {SKILL, 'README.md', ICON}
         self.assertFalse(PLUGIN.is_symlink())
         paths = list(PLUGIN.rglob('*'))
         self.assertEqual([str(p) for p in paths if p.is_symlink()], [])
         self.assertEqual({p.relative_to(PLUGIN).as_posix() for p in paths if not p.is_dir()}, allowed)
         for p in paths:
-            if p.is_file():
+            if p.is_file() and p.suffix != '.png':
                 self.assertFalse(p.read_text(encoding='utf-8-sig').startswith('#!'), p)
         for name in ('skills', 'plugin.json', 'gemini-extension.json', '.claude-plugin/plugin.json'):
             self.assertFalse((ROOT / name).exists(), name)
@@ -69,7 +70,7 @@ class Package(unittest.TestCase):
         self.assertIn('size tags', policy)
 
     def test_marketplaces(self):
-        for path, source in zip(MARKETS, ('./plugin', {'source':'local','path':'./plugin'}, 'plugin')):
+        for path, source in zip(MARKETS, ('./plugins/progress-bar-skills', {'source':'local','path':'./plugins/progress-bar-skills'}, 'plugins/progress-bar-skills')):
             with self.subTest(path=path):
                 market = read_json(ROOT / path)
                 self.assertEqual(market['name'], NAME)

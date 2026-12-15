@@ -6,9 +6,9 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-K = 'plugin/skills/progress/SKILL.md'
+K = 'plugins/progress-bar-skills/skills/progress/SKILL.md'
 A = '.claude-plugin/marketplace.json'
-C = 'plugin/.codex-plugin/plugin.json'
+C = 'plugins/progress-bar-skills/.codex-plugin/plugin.json'
 
 
 def replace(old, new):
@@ -30,11 +30,11 @@ CASES = [
     ('tests/trial-2026-12-01.md', lambda p: p.write_text('| # | Agent | Mode |')),
     (A, replace('"plugins": [','"plugins": [ [')),
     (C, replace('"Interactive"', '"nonsense"')),
-    ('plugin/extra.md', lambda p: p.symlink_to('README.md')),
+    ('plugins/progress-bar-skills/extra.md', lambda p: p.symlink_to('README.md')),
     ('.cursor-plugin/marketplace.json', lambda p: p.unlink()),
-    ('plugin/README.md', replace('/progress --vision', '/progress --bogus')),
-    ('plugin/plugin.json', lambda p: p.write_text(json.dumps(dict(json.loads(p.read_text()),version='99.0.1')))),
-    ('plugin/extra.md', lambda p: p.write_text('extra')),
+    ('plugins/progress-bar-skills/README.md', replace('/progress --vision', '/progress --bogus')),
+    ('plugins/progress-bar-skills/plugin.json', lambda p: p.write_text(json.dumps(dict(json.loads(p.read_text()),version='99.0.1')))),
+    ('plugins/progress-bar-skills/extra.md', lambda p: p.write_text('extra')),
 ]
 
 
