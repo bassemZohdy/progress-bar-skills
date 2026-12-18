@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin folder moved from `plugin/` to `plugins/progress-bar-skills/` (2026-12-15), and the Claude manifest gained the listing links and an icon for the Claude plugin directory. The skill text did not change. `SECURITY.md` added.
+
 ## [0.5.0-rc.1] - 2026-12-13
 
 ### Added
